@@ -611,7 +611,7 @@
     var cv, ctx, bg = null, raf = 0, last = 0, running = false, started = false;
     var collab = null, pants = '#2a1f12';
     var L, R, st, fx = [];
-    var POPS = ['咚！', '啪！', '鏘！', '碰！', '叮！', '嘿！'];
+    var POPS = ['POW!', 'BAM!', 'WHAM!', 'BONK!', 'SMACK!', 'THUD!'];   // 2026-11-29 耗耗：打擊字改英文
     var ROUND_MAX = 30000;           // 一局 30 秒
     var CHAR_H = 58;                 // 角色高（邏輯像素）：比背景機車高一半多一點，兩人一樣高
     var PERSON_SCALE = 1.25;         // 沒角色圖的畫素小人放大到差不多 58 高
