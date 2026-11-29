@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "hao": {
   "name": "陳則皞",
   "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
@@ -10,130 +10,136 @@
     "title": "看netflix電影要搭餐",
     "trackId": "6G640YX5VpGKuE63vl9k7M",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "白熊效應",
     "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "製作人",
+     "編曲",
+     "混音",
+     "錄音",
+     "配唱",
+     "作詞",
+     "作曲",
+     "演唱"
     ]
    },
    {
     "title": "我的愛人已經是別人的愛人了",
     "trackId": "328MPHYljCzZQn8p72L27m",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "Crazy Girl",
     "trackId": "16GdFEDQLUdKg1Bq6bU8Kf",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "於是乎我忘了前奏",
     "trackId": "0WINYbctYz3CipUz3wD5jL",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "微風",
     "trackId": "3ko7cWGt5Jnda47cQOteSj",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "不是因為你喜歡我 所以我才喜歡你",
     "trackId": "76U4G7xYEcpnKyEE8NTgMg",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "製作人",
+     "編曲",
+     "混音",
+     "錄音",
+     "配唱",
+     "作詞",
+     "作曲",
+     "演唱"
     ]
    },
    {
     "title": "淡妝",
     "trackId": "0KIMnG4f5OmQVzQr3gmZvd",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人"
+     "演唱",
+     "作詞",
+     "作曲"
     ]
    },
    {
     "title": "土豆麵筋",
     "trackId": "1HnhLGNu9VXIluYZwfJf65",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "我喜歡你好嗎",
     "trackId": "7rleJFOLyWCLEQpXBWzgfR",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "又要等你喝醉之後才能說愛你",
     "trackId": "10HC8L6Wq5ZM6Opv714cv2",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    },
    {
     "title": "滔滔",
     "trackId": "6T5eDEHfFezad4Xc960Sys",
     "roles": [
-     "主要藝人",
-     "作詞人",
-     "作曲人",
-     "編曲人",
-     "製作人"
+     "演唱",
+     "作詞",
+     "作曲",
+     "製作人",
+     "編曲"
     ]
    }
   ]
@@ -149,15 +155,21 @@
      "title": "再見",
      "trackId": "7BfcYcONRXfbXLanSj6Fsk",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "一小時的車程",
      "trackId": "2pLsublVVjr63DY9RlS3jh",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -173,8 +185,11 @@
      "title": "我只要一生氣就想打翻牛奶",
      "trackId": "5rCDk1FtriiV5NGnVo3Qd8",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -190,9 +205,9 @@
      "title": "謝謝祢給我的心一個家",
      "trackId": "4Nwc2WaTPuTKy1pBREkchC",
      "roles": [
-      "編曲人",
       "製作人",
-      "混音師"
+      "編曲",
+      "混音"
      ]
     }
    ],
@@ -208,49 +223,77 @@
      "title": "SENAI",
      "trackId": "7MTylV6hjld8xttPJIVzeR",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "莫忘初衷",
      "trackId": "0LbSrhT7rvmnwXE69La5xP",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "一句話都沒說",
      "trackId": "2Lkj8aQhM0oPDZPvQCPEER",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "隔壁姐姐像妹妹",
      "trackId": "7wuzyWcSOCdc8WLdfHPmnI",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "夢鄉",
      "trackId": "5PLUCOkYOEzFvPRRWvExVA",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "魯凱小姑娘",
      "trackId": "6IDJEwqS4SDwLxiEiawvM2",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "衣角",
      "trackId": "1xJ5QMGbyomY9esyVXXHJb",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -266,24 +309,33 @@
      "title": "雙眼",
      "trackId": "7taGk43RWsUi0MqSgF3mn7",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "花落",
      "trackId": "6xTyabNsUvKjn6sjwfelei",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "血桐",
      "trackId": "3CuozXn4oOI0IAJpAK6ljg",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -299,9 +351,13 @@
      "title": "未信Unspoken Letter - Original version",
      "trackId": "0EQYRlzmgeSoZtiaW8NSmj",
      "roles": [
-      "編曲人",
       "製作人",
-      "混音工程師"
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ],
@@ -317,15 +373,22 @@
      "title": "海呀",
      "trackId": "6BXSHHgIoMoRi8QvOSK9bZ",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "莫哭",
      "trackId": "6kLKyDOR8kcOj0RKZ9M8uH",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -341,21 +404,32 @@
      "title": "飛雁",
      "trackId": "3QWdltpifevmllZnprfu4a",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "桃花醉",
      "trackId": "6LFYNQihRQD6fjJA9O4IlH",
      "roles": [
-      "製作人"
+      "製作人",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "旅程",
      "trackId": "1OEvMg0gIOXkjLAyH0G3tv",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -371,9 +445,13 @@
      "title": "好想放假",
      "trackId": "20dhDdG1Cy2ZIVQY13o1bi",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ],
@@ -389,20 +467,26 @@
      "title": "把我放在心裡的小事",
      "trackId": "5HkbyQWYvRY40R7gQwY3El",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     },
     {
      "title": "把我放在心裡的小事 - 告白版",
      "trackId": "5ZCEdJ87kHlVaU1wY6Hnxn",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ],
@@ -418,8 +502,11 @@
      "title": "偷偷想著你",
      "trackId": "6T6gTXeSnsnNHkNKPxia6B",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -435,9 +522,12 @@
      "title": "I found that",
      "trackId": "2PcoOllo3QaD3sy2I59u86",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "製作人"
+      "製作人",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ],
@@ -453,15 +543,22 @@
      "title": "優雅的殘缺",
      "trackId": "5G3RLRle3OlhnF8kzHmkha",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "當意識到時間",
      "trackId": "2plIdWqV3C8qJDHHVN6Yd0",
      "roles": [
-      "編曲人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -477,7 +574,11 @@
      "title": "點點",
      "trackId": "6BJ819lg8B3kCa1gu3XjME",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -493,14 +594,22 @@
      "title": "我迷失在沒有你的風景",
      "trackId": "2qkgPjN8HHTCNbYlx2t4DL",
      "roles": [
-      "錄音室製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "讀心侍衛",
      "trackId": "6vbNSwGPLpzwJoSXmQXC5r",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -516,14 +625,22 @@
      "title": "反派角色",
      "trackId": "2jj9T2JOyuYMsCyVM8V6Dn",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "內心戲",
      "trackId": "3oaZO6irDywijtYhXVvzEA",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -539,7 +656,11 @@
      "title": "花見山谷",
      "trackId": "4CaulJTEJeEU1Bg5JgRgjW",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -555,7 +676,11 @@
      "title": "玫瑰水",
      "trackId": "3cjHSOERHsY88mFEyhHaGT",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -571,8 +696,11 @@
      "title": "What's the Color in You",
      "trackId": "2A5nsEqPZALb8amyZl5ZNz",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -588,22 +716,33 @@
      "title": "12250",
      "trackId": "6bgbo40uiw3AGZhU9Y11YB",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "沙發呆",
      "trackId": "6quumuuza6DgzOhCadtYig",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "幻想那一天",
      "trackId": "5kLpmRP78wQYWxgOY0Pp6l",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -619,7 +758,9 @@
      "title": "理想型",
      "trackId": "6evj2hnmgNdBmHZU41N9FS",
      "roles": [
-      "製作人"
+      "製作人",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -635,8 +776,11 @@
      "title": "未成",
      "trackId": "5DPQV0FsJZtXT6W5qEUv0H",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -652,16 +796,22 @@
      "title": "七夕之遙",
      "trackId": "1gDlFwlZSQVgckISb9LupS",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "三月裡的風",
      "trackId": "7JFvXf0zmi6Hw3FsLK0QVr",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -677,7 +827,11 @@
      "title": "想望",
      "trackId": "7yVedFLZSr0wT2iiznaVHN",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -693,8 +847,11 @@
      "title": "愛呀",
      "trackId": "3D7VGozTITABA3wAPcKofr",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -710,9 +867,13 @@
      "title": "底囡仔時",
      "trackId": "17devg65DO7i4fziLjlF8S",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ],
@@ -728,14 +889,22 @@
      "title": "關．心",
      "trackId": "2LRiqSQrS2saPsiM1KgzA2",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "真的假的",
      "trackId": "2H8v4tZFXsqIMtXZjycT30",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -751,7 +920,11 @@
      "title": "沒機會跟你完整的道別",
      "trackId": "4AXKS6w8U7cjGhoq6FnzMf",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -767,7 +940,9 @@
      "title": "錯過",
      "trackId": "1TdqwifKeqM4hjcz80ZyCb",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "配唱"
      ]
     }
    ],
@@ -783,7 +958,9 @@
      "title": "模糊",
      "trackId": "26pHydVXgZHFMbzlQl0n3N",
      "roles": [
-      "製作人"
+      "製作人",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -799,7 +976,11 @@
      "title": "Lofi-Beat",
      "trackId": "4MdVEdRCpe1pmdL5IafFbj",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -815,14 +996,22 @@
      "title": "我在",
      "trackId": "3fwipkMnRSLb6wREz4D0Vy",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     },
     {
      "title": "是你",
      "trackId": "7aYn6qf9VAmgPbk3PBoU2E",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -838,7 +1027,11 @@
      "title": "世界就是這樣",
      "trackId": "3tWM270xciah1gk895Nov5",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -854,8 +1047,11 @@
      "title": "你說你不懂我說我懂你的感受",
      "trackId": "3gl04E2D9mDqwIp3mnqskI",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -871,7 +1067,11 @@
      "title": "為什麼",
      "trackId": "4D7Qnvxswzdgj4u3SJRGaV",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -887,7 +1087,11 @@
      "title": "一起走Be with You",
      "trackId": "4xddYiB5ZIaod2MOxrY6x4",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -903,8 +1107,11 @@
      "title": "笑話",
      "trackId": "6aKxIgT9t5En16Yo0Wxxdx",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ],
@@ -935,10 +1142,14 @@
      "title": "白熊效應",
      "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲",
+      "演唱"
      ]
     }
    ]
@@ -968,8 +1179,13 @@
      "title": "比例",
      "trackId": "1X60D10hB8GG91FwNkoV9p",
      "roles": [
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲"
      ]
     }
    ]
@@ -999,10 +1215,14 @@
      "title": "不是因為你喜歡我 所以我才喜歡你",
      "trackId": "76U4G7xYEcpnKyEE8NTgMg",
      "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲",
+      "演唱"
      ]
     }
    ]
@@ -1032,10 +1252,11 @@
      "title": "Passerby",
      "trackId": "0JeezDLnxv4Pulvd50pATy",
      "roles": [
-      "編曲人",
-      "混音工程師",
-      "錄音室製作人",
-      "母帶後期處理工程師"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ]
@@ -1065,7 +1286,11 @@
      "title": "發光的人",
      "trackId": "4x0IylEeWS1EcoI0O6lmdo",
      "roles": [
-      "製作人"
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
      ]
     }
    ]
@@ -1095,7 +1320,9 @@
      "title": "Serenade",
      "trackId": "6YtuGgDY5E2UBFTXstPrYL",
      "roles": [
-      "製作人"
+      "製作人",
+      "錄音",
+      "配唱"
      ]
     }
    ]

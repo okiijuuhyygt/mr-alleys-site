@@ -737,3 +737,59 @@
   .hp__trail, .hp__fill { transition: none; }
   .vs-timer.is-low { animation: none; }
 }
+
+/* =========================================================
+   角色標籤（2026-11-30：「巷弄在這首做了什麼」當主角）
+   製作類＝銅棕底；詞曲演唱類＝藍底。字型沿用 Cubic 11
+   ========================================================= */
+.role-chips { display: flex; flex-wrap: wrap; gap: 7px 7px; padding: 2px; }
+.role-chip {
+  display: inline-block;
+  font-family: var(--pixel-tc);
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: .06em;
+  padding: 5px 7px 4px;
+  color: #fff4cf;
+  background: var(--brass-deep);
+  box-shadow: 0 0 0 2px var(--ink), 2px 2px 0 2px rgba(42,31,18,.35);
+  -webkit-font-smoothing: none;
+  white-space: nowrap;
+}
+.role-chip--write { background: var(--quest); }
+.role-chips--sm { gap: 6px; }
+.role-chips--sm .role-chip { font-size: 12px; padding: 4px 6px 3px; box-shadow: 0 0 0 2px var(--ink); }
+.role-chips--lg { gap: 9px 10px; }
+.role-chips--lg .role-chip { font-size: 16px; padding: 7px 10px 6px; box-shadow: 0 0 0 2px #0b0705, inset 0 2px 0 rgba(255,255,255,.16), 3px 3px 0 2px rgba(0,0,0,.45); }
+
+/* 選歌手面板：合作幾首＋角色聯集 */
+.cr-panel__count { margin: 2px 0 0; font-family: var(--pixel-tc); font-size: 15px; color: var(--ink-soft); letter-spacing: .06em; -webkit-font-smoothing: none; }
+.cr-panel__count b { font-family: var(--pixel-en); font-weight: 400; font-size: 18px; color: var(--rec-red); margin: 0 2px; }
+.cr-panel__roles { display: grid; gap: 6px; margin-top: 2px; }
+.cr-panel__roles-label { font-family: var(--pixel-tc); font-size: 12px; color: var(--ink-mute); letter-spacing: .08em; }
+
+/* 對戰畫面正下方：「這首巷弄做了：」 */
+.vs-did {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin-top: 8px;
+  padding: 12px 12px 12px 14px;
+  background: #1a130c;
+  box-shadow: inset 0 0 0 2px #3a2c1a;
+}
+.vs-did__label { font-family: var(--pixel-tc); font-size: 15px; letter-spacing: .06em; color: #ffd21f; -webkit-font-smoothing: none; white-space: nowrap; }
+
+/* 勝利畫面：歌名下面一排角色 */
+.vs-win__chips { margin: -6px 0 16px; }
+.vs-win__chips:empty { display: none; }
+.vs-win__chips .role-chip { font-size: 14px; }
+
+@media (max-width: 600px) {
+  .vs-did { padding: 10px; gap: 8px; margin-top: 5px; }
+  .vs-did__label { font-size: 14px; width: 100%; }
+  .role-chips--lg { gap: 8px; }
+  .role-chips--lg .role-chip { font-size: 14px; padding: 6px 8px 5px; }
+  .cr-panel__count { font-size: 14px; }
+  .role-chip { font-size: 12px; padding: 4px 6px 3px; }
+  .vs-win__chips { margin: -2px 0 10px; }
+  .vs-win__chips .role-chip { font-size: 11px; padding: 3px 5px 2px; }
+}

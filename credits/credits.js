@@ -71,12 +71,27 @@
     return loadJSON(DATA_URL).catch(function () { return loadJSON(SAMPLE_URL); });
   }
 
+  // 角色詞照 collabs.json 字面顯示（2026-11-30 起是耗耗給的短詞：製作人、編曲、混音、錄音、配唱、作詞、作曲、演唱），不轉換
+  // ROLE_ORDER 只管排序；不在表裡的新詞照原順序排在後面。ROLE_WRITE＝詞曲演唱類（chip 換色），其餘算製作類
+  var ROLE_ORDER = ['製作人', '編曲', '混音', '錄音', '配唱', '作詞', '作曲', '演唱'];
+  var ROLE_WRITE = { '作詞': 1, '作曲': 1, '演唱': 1 };
+  function sortRoles(list) {
+    var seen = {}, out = [];
+    (list || []).forEach(function (r) { r = String(r || '').trim(); if (r && !seen[r]) { seen[r] = 1; out.push(r); } });
+    return out.map(function (r, i) { var k = ROLE_ORDER.indexOf(r); return { r: r, k: k < 0 ? 100 + i : k }; })
+      .sort(function (a, b) { return a.k - b.k; }).map(function (o) { return o.r; });
+  }
+  // 這位歌手所有歌的角色聯集
   function haoRoles(c) {
-    var count = {}, order = [];
-    (c.songs || []).forEach(function (s) {
-      (s.roles || []).forEach(function (r) { if (!(r in count)) { count[r] = 0; order.push(r); } count[r]++; });
-    });
-    return order.sort(function (a, b) { return count[b] - count[a] || order.indexOf(a) - order.indexOf(b); });
+    var all = [];
+    (c.songs || []).forEach(function (s) { all = all.concat(s.roles || []); });
+    return sortRoles(all);
+  }
+  // 像素小標籤一排；size：sm（曲目清單）／md（選歌手面板、勝利畫面）／lg（對戰頁「這首巷弄做了」）
+  function roleChips(list, size) {
+    var box = el('span', 'role-chips role-chips--' + (size || 'md'));
+    sortRoles(list).forEach(function (r) { box.appendChild(el('span', 'role-chip' + (ROLE_WRITE[r] ? ' role-chip--write' : ''), r)); });
+    return box;
   }
   // 同一首歌（例：〈比例〉林語千＋林育儒）會出現在兩位歌手底下：統計照 trackId 去重
   function songKey(s) { return s.trackId ? 'id:' + s.trackId : 't:' + (s.title || ''); }
@@ -423,16 +438,19 @@
 
     var nm = el('h2', 'cr-panel__name' + (isLongName(c.name) ? ' is-long' : ''), c.name);
     info.appendChild(nm);
-    var dl = el('dl', 'cr-stats');
-    var r1 = el('div'); r1.appendChild(el('dt', null, c.isHao ? '自己的歌' : '合作'));
-    var dd1 = el('dd'); dd1.appendChild(el('b', null, String((c.songs || []).length))); dd1.appendChild(document.createTextNode('首'));
-    r1.appendChild(dd1); dl.appendChild(r1);
+    // 第一眼：合作幾首＋巷弄在這位歌手的歌裡做了什麼（所有歌的角色聯集）
+    var cnt = el('p', 'cr-panel__count');
+    cnt.appendChild(document.createTextNode(c.isHao ? '自己的歌 ' : '合作 '));
+    cnt.appendChild(el('b', null, String((c.songs || []).length)));
+    cnt.appendChild(document.createTextNode(' 首'));
+    info.appendChild(cnt);
     var roles = haoRoles(c);
     if (roles.length) {
-      var r2 = el('div'); r2.appendChild(el('dt', null, 'Hao 負責'));
-      r2.appendChild(el('dd', null, roles.join('・'))); dl.appendChild(r2);
+      var rl = el('div', 'cr-panel__roles');
+      rl.appendChild(el('span', 'cr-panel__roles-label', '巷弄做了'));
+      rl.appendChild(roleChips(roles, 'md'));
+      info.appendChild(rl);
     }
-    info.appendChild(dl);
     var titles = (c.songs || []).slice(0, 3).map(function (s) { return '《' + s.title + '》'; }).join('');
     if (titles) info.appendChild(el('p', 'cr-panel__hint cr-panel__songs', titles + ((c.songs || []).length > 3 ? '⋯⋯' : '')));
     if (!locked) {
@@ -537,7 +555,7 @@
       b.appendChild(el('span', 'vs-song__title', s.title));
       b.appendChild(el('span', 'vs-song__state', ''));
       var roles = el('span', 'vs-song__roles');
-      (s.roles || []).forEach(function (r, j) { roles.appendChild(el('span', 'vs-role' + (j === 0 ? ' vs-role--lead' : ''), r)); });
+      roles.appendChild(roleChips(s.roles, 'sm'));
       b.appendChild(roles);
       b.addEventListener('click', function () { playSong(c, i); });
       li.appendChild(b);
@@ -691,6 +709,10 @@
       if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       b.querySelector('.vs-song__state').textContent = on ? '▶ 這一局' : '▷ 換這首';
     });
+    // 對戰畫面正下方：「這首巷弄做了：」＋這首的角色
+    var did = $('vsDidChips'); did.textContent = '';
+    if (s && s.roles && s.roles.length) { did.appendChild(roleChips(s.roles, 'lg')); $('vsDid').hidden = false; }
+    else $('vsDid').hidden = true;
     var full = $('vsFull');
     if (s && s.trackId) { full.href = 'https://open.spotify.com/track/' + encodeURIComponent(s.trackId); full.hidden = false; }
     else full.hidden = true;
@@ -1164,6 +1186,8 @@
       // 組隊裡有陳則皞本人（跟他合唱的歌）→「合唱〈歌名〉」；其他照原句
       var withHao = c.team && c.members && c.members.some(function (m) { return m.id === 'hao' || m.name === hao; });
       $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : withHao ? '合唱' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
+      var wch = $('vsWinChips'); wch.textContent = '';
+      if (song.roles && song.roles.length) wch.appendChild(roleChips(song.roles, 'md'));
       // 勝利角色：左邊那位放大（角色圖直接用原尺寸畫，CSS 縮到舞台高度、硬邊）
       var wc = $('vsWinChar'), side = SIDE.L, g;
       if (SIDE.L2 && SIDE.L.kind === 'sprite' && SIDE.L2.kind === 'sprite') {
