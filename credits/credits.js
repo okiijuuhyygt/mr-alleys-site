@@ -75,7 +75,15 @@
     });
     return order.sort(function (a, b) { return count[b] - count[a] || order.indexOf(a) - order.indexOf(b); });
   }
-  function songKey(s) { return (s.trackId || '') + '|' + (s.title || ''); }
+  // 同一首歌（例：〈比例〉林語千＋林育儒）會出現在兩位歌手底下：統計照 trackId 去重
+  function songKey(s) { return s.trackId ? 'id:' + s.trackId : 't:' + (s.title || ''); }
+  // 血條等窄處用的短名：名字裡有中文就只取中文那段（「未知過敏原 Unknown Allergies」→「未知過敏原」、「MIChelle 米咻」→「米咻」）
+  function shortName(name) {
+    name = String(name || '');
+    var parts = name.split(/\s+/).filter(Boolean), cjk = parts.filter(function (t) { return /[\u3400-\u9fff]/.test(t); });
+    return cjk.length && cjk.length < parts.length ? cjk.join(' ') : name;
+  }
+  function isLongName(name) { return Array.from(String(name || '')).length > 8; }
 
   /* ---------------- pixel faces ---------------- */
   function initials(name) {
@@ -104,12 +112,15 @@
   function prepFace(c) {
     if (FACES[c.id]) return FACES[c.id];
     var f = { img: null, cors: false };
-    if (c.isHao && !c.img) {
-      // 耗耗本人的頭像格：裁他的畫素角色圖頭部（圖面向右，臉在右上）
-      f.ready = loadImg(c.sprite || HAO_SPRITE, false).then(function (im) {
-        var w = im.naturalWidth, h = im.naturalHeight, s = Math.round(h * 0.34);
-        f.img = im; f.crop = [Math.max(0, Math.min(w - s, Math.round(w * 0.67 - s / 2))), Math.round(h * 0.03), s];
-      }).catch(function () {}).then(function () { return f; });
+    if (c.sprite) {
+      // 有畫素角色圖：頭像一律從角色圖裁頭部（不用 Spotify 照片）
+      f.ready = loadImg(c.sprite, false).then(function (im) {
+        f.img = im; f.sprite = true; f.crop = headCrop(im);
+      }).catch(function () {
+        f.img = null; f.sprite = false;
+        // 角色圖載不到才退回照片
+        if (c.img) return loadImg(c.img, false).then(function (im) { f.img = im; }).catch(function () {});
+      }).then(function () { return f; });
       FACES[c.id] = f; return f;
     }
     if (!c.img) { f.ready = Promise.resolve(f); FACES[c.id] = f; return f; }
@@ -123,11 +134,45 @@
     return f;
   }
 
+  // 頭部範圍：透明區域的外框，取最上面約 33% 當頭；兩個人並排的（寬圖）就把兩顆頭都框進來
+  function headCrop(im) {
+    var w = im.naturalWidth, h = im.naturalHeight;
+    try {
+      var g = document.createElement('canvas'); g.width = w; g.height = h;
+      var gc = g.getContext('2d'); gc.drawImage(im, 0, 0);
+      var d = gc.getImageData(0, 0, w, h).data, top = -1, bot = -1, x, y;
+      for (y = 0; y < h && top < 0; y++) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { top = y; break; }
+      for (y = h - 1; y >= 0 && bot < 0; y--) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { bot = y; break; }
+      if (top < 0) throw 0;
+      // 頭的左右範圍只看最上面 20%（避開吉他琴頭、舉起的手）；兩個人並排時會比較寬
+      var s = Math.round((bot - top) * 0.33), minX = w, maxX = 0;
+      for (y = top; y < Math.min(h, top + Math.round((bot - top) * 0.2)); y++) for (x = 0; x < w; x++) if (d[(y * w + x) * 4 + 3] > 40) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+      s = Math.min(Math.max(s, maxX - minX + 4), w, h);
+      var cx = (minX + maxX) / 2;
+      return [Math.round(Math.max(0, Math.min(w - s, cx - s / 2))), Math.max(0, top - 2), s];
+    } catch (e) {
+      var s2 = Math.round(h * 0.34);
+      return [Math.round((w - s2) / 2), 0, s2];
+    }
+  }
+
   // 畫成 n×n 的小像素臉；放大交給 CSS image-rendering: pixelated
   function drawFace(canvas, c, n) {
+    var f = FACES[c.id];
+    if (f && f.img && f.sprite) {
+      // 角色圖頭部：原尺寸畫（不重新取樣），交給 CSS 硬邊縮放
+      var k = f.crop, sz = k[2];
+      canvas.width = canvas.height = sz;
+      var hc = canvas.getContext('2d');
+      hc.imageSmoothingEnabled = false;
+      hc.fillStyle = '#4a3a26'; hc.fillRect(0, 0, sz, sz);
+      var u = Math.max(1, Math.round(sz / 24));
+      hc.fillStyle = 'rgba(255,255,255,.12)'; hc.fillRect(0, 0, sz, u); hc.fillRect(0, 0, u, sz);
+      hc.drawImage(f.img, k[0], k[1], sz, sz, 0, Math.round(sz * 0.04), sz, sz);
+      return;
+    }
     canvas.width = n; canvas.height = n;
     var ctx = canvas.getContext('2d');
-    var f = FACES[c.id];
     if (f && f.img) {
       var im = f.img, s = Math.min(im.naturalWidth, im.naturalHeight);
       var sx = (im.naturalWidth - s) / 2, sy = (im.naturalHeight - s) / 2;
@@ -193,6 +238,10 @@
   /* ---------------- VIEW 1：選歌手 ---------------- */
   var tiles = [];
 
+  var tileIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (ents) {
+    ents.forEach(function (e) { if (e.isIntersecting) { tileIO.unobserve(e.target); if (e.target._load) e.target._load(); } });
+  }, { rootMargin: '80px 0px' }) : null;
+
   function buildSelect() {
     var songs = {};
     LIST.forEach(function (c) { (c.songs || []).forEach(function (s) { songs[songKey(s)] = 1; }); });
@@ -218,13 +267,16 @@
       cv.setAttribute('aria-hidden', 'true');
       drawFace(cv, c, 24);
       b.appendChild(cv);
-      prepFace(c).ready.then(function (f) { if (f.img) drawFace(cv, c, 24); });
+      b._load = function () { prepFace(c).ready.then(function (f) { if (f.img) drawFace(cv, c, 24); }); };
+      if (!tileIO) b._load();
       b.addEventListener('click', function () { onTile(i); });
       b.addEventListener('mouseenter', function () { setCursor(i, false); });
       b.addEventListener('focus', function () { setCursor(i, false); });
       grid.appendChild(b);
       return b;
     });
+    // 頭像只載「已進入視窗」的格子（47 張角色圖不一次全載）
+    if (tileIO) tiles.forEach(function (t) { tileIO.observe(t); });
     grid.addEventListener('keydown', onGridKey);
     setCursor(0, false);
     renderPanel(false, CAN_HOVER ? LIST[0] : null);
@@ -315,13 +367,22 @@
       p.appendChild(face); p.appendChild(info);
       return;
     }
-    var cv = el('canvas');
+    var cv = el('canvas', 'cr-panel__head');
     cv.setAttribute('aria-hidden', 'true');
     drawFace(cv, c, 32);
     prepFace(c).ready.then(function (f) { if (f.img && cv.isConnected) drawFace(cv, c, 32); });
     face.appendChild(cv);
+    if (c.sprite) {
+      // 電腦：面板放全身角色圖；手機面板小，只放頭（CSS 切換）
+      var body = el('img', 'cr-panel__body');
+      body.alt = ''; body.decoding = 'async';
+      body.src = c.sprite;
+      face.appendChild(body);
+      face.classList.add('has-body');
+    }
 
-    info.appendChild(el('h2', 'cr-panel__name', c.name));
+    var nm = el('h2', 'cr-panel__name' + (isLongName(c.name) ? ' is-long' : ''), c.name);
+    info.appendChild(nm);
     var dl = el('dl', 'cr-stats');
     var r1 = el('div'); r1.appendChild(el('dt', null, c.isHao ? '自己的歌' : '合作'));
     var dd1 = el('dd'); dd1.appendChild(el('b', null, String((c.songs || []).length))); dd1.appendChild(document.createTextNode('首'));
@@ -406,10 +467,13 @@
     var haoName = (DATA.hao && DATA.hao.name) || '陳則皞';
     document.title = c.name + ' VS ' + haoName + '｜選歌手｜巷弄故事館 MR. ALLEYS';
     var vt = $('vsTitle'); vt.textContent = '';
-    vt.appendChild(document.createTextNode(c.name));
+    // 名字各自一塊、不從中間斷（長名字縮小）
+    vt.classList.toggle('is-long', isLongName(c.name));
+    vt.appendChild(el('span', 'vs-title__n', c.name));
     vt.appendChild(el('i', null, 'VS'));
-    vt.appendChild(document.createTextNode(haoName));
-    $('vsNameL').textContent = c.name;     // 左（1P）＝歌手
+    vt.appendChild(el('span', 'vs-title__n', haoName));
+    $('vsNameL').textContent = shortName(c.name);     // 左（1P）＝歌手（長名只取中文那段）
+    $('vsNameL').title = c.name;
     $('vsNameR').textContent = haoName;    // 右＝陳則皞
     $('arena').setAttribute('aria-label', c.name + ' 與 ' + haoName + ' 的像素小人對打動畫');
     renderSongs(c);
@@ -992,6 +1056,7 @@
       var c = collab, hao = (DATA.hao && DATA.hao.name) || '陳則皞';
       var song = (c.songs || [])[st.track] || {};
       $('vsWinName').textContent = c.isHao ? hao + ' 2P' : c.name;
+      $('vsWinName').classList.toggle('is-long', !c.isHao && isLongName(c.name));
       $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
       // 勝利角色：左邊那位放大（角色圖直接用原尺寸畫，CSS 縮到舞台高度、硬邊）
       var wc = $('vsWinChar'), side = SIDE.L, g;

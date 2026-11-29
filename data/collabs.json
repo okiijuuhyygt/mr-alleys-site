@@ -1,0 +1,1092 @@
+{
+ "updated": "2026-11-29",
+ "hao": {
+  "name": "陳則皞",
+  "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
+  "sprite": "/credits/sprites/sprite-hao.png",
+  "songs": [
+   {
+    "title": "看netflix電影要搭餐",
+    "trackId": "6G640YX5VpGKuE63vl9k7M",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "白熊效應",
+    "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "我的愛人已經是別人的愛人了",
+    "trackId": "328MPHYljCzZQn8p72L27m",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "Crazy Girl",
+    "trackId": "16GdFEDQLUdKg1Bq6bU8Kf",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "於是乎我忘了前奏",
+    "trackId": "0WINYbctYz3CipUz3wD5jL",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "微風",
+    "trackId": "3ko7cWGt5Jnda47cQOteSj",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "不是因為你喜歡我 所以我才喜歡你",
+    "trackId": "76U4G7xYEcpnKyEE8NTgMg",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "淡妝",
+    "trackId": "0KIMnG4f5OmQVzQr3gmZvd",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人"
+    ]
+   },
+   {
+    "title": "土豆麵筋",
+    "trackId": "1HnhLGNu9VXIluYZwfJf65",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "我喜歡你好嗎",
+    "trackId": "7rleJFOLyWCLEQpXBWzgfR",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "又要等你喝醉之後才能說愛你",
+    "trackId": "10HC8L6Wq5ZM6Opv714cv2",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   },
+   {
+    "title": "滔滔",
+    "trackId": "6T5eDEHfFezad4Xc960Sys",
+    "roles": [
+     "主要藝人",
+     "作詞人",
+     "作曲人",
+     "編曲人",
+     "製作人"
+    ]
+   }
+  ]
+ },
+ "collaborators": [
+  {
+   "id": "6r97ZfWTrw6Q58WF1iXUru",
+   "name": "肆月",
+   "uri": "spotify:artist:6r97ZfWTrw6Q58WF1iXUru",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174341f1a13c1caf0f540b7cb6f",
+   "songs": [
+    {
+     "title": "再見",
+     "trackId": "7BfcYcONRXfbXLanSj6Fsk",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "一小時的車程",
+     "trackId": "2pLsublVVjr63DY9RlS3jh",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-00.png"
+  },
+  {
+   "id": "7gcXRUDnm1Q7s97xYUhQLd",
+   "name": "杏仁茶",
+   "uri": "spotify:artist:7gcXRUDnm1Q7s97xYUhQLd",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174be34f9288c09706113a69cd3",
+   "songs": [
+    {
+     "title": "我只要一生氣就想打翻牛奶",
+     "trackId": "5rCDk1FtriiV5NGnVo3Qd8",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-01.png"
+  },
+  {
+   "id": "60h7n8pGMi68i1JYQ64HvD",
+   "name": "jiMMY CHYN",
+   "uri": "spotify:artist:60h7n8pGMi68i1JYQ64HvD",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174b723d738b9816dcf8aa49108",
+   "songs": [
+    {
+     "title": "白熊效應",
+     "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-02.png"
+  },
+  {
+   "id": "49R7jXqTHeNFYzhBalHeAs",
+   "name": "陳奇恩",
+   "uri": "spotify:artist:49R7jXqTHeNFYzhBalHeAs",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517414f1a430093bf269a1883e5a",
+   "songs": [
+    {
+     "title": "謝謝祢給我的心一個家",
+     "trackId": "4Nwc2WaTPuTKy1pBREkchC",
+     "roles": [
+      "編曲人",
+      "製作人",
+      "混音師"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-03.png"
+  },
+  {
+   "id": "7KIzn3tg67leMQdeRlHmbm",
+   "name": "林語千",
+   "uri": "spotify:artist:7KIzn3tg67leMQdeRlHmbm",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
+   "songs": [
+    {
+     "title": "比例",
+     "trackId": "1X60D10hB8GG91FwNkoV9p",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-04.png"
+  },
+  {
+   "id": "1DFSwnDzWf1sE807qxisKF",
+   "name": "林育儒",
+   "uri": "spotify:artist:1DFSwnDzWf1sE807qxisKF",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
+   "songs": [
+    {
+     "title": "比例",
+     "trackId": "1X60D10hB8GG91FwNkoV9p",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-05.png"
+  },
+  {
+   "id": "5wMtREsw0GNlRNP8KMe1PL",
+   "name": "高柔恩",
+   "uri": "spotify:artist:5wMtREsw0GNlRNP8KMe1PL",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0210102d90aca539056ce664f2",
+   "songs": [
+    {
+     "title": "SENAI",
+     "trackId": "7MTylV6hjld8xttPJIVzeR",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "莫忘初衷",
+     "trackId": "0LbSrhT7rvmnwXE69La5xP",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "一句話都沒說",
+     "trackId": "2Lkj8aQhM0oPDZPvQCPEER",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "隔壁姐姐像妹妹",
+     "trackId": "7wuzyWcSOCdc8WLdfHPmnI",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "夢鄉",
+     "trackId": "5PLUCOkYOEzFvPRRWvExVA",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "魯凱小姑娘",
+     "trackId": "6IDJEwqS4SDwLxiEiawvM2",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "衣角",
+     "trackId": "1xJ5QMGbyomY9esyVXXHJb",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-06.png"
+  },
+  {
+   "id": "6I39DFO29JNvqWodQWQP2Q",
+   "name": "陳沅澧",
+   "uri": "spotify:artist:6I39DFO29JNvqWodQWQP2Q",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c73e0b7c6fa79f5a53484b3f",
+   "songs": [
+    {
+     "title": "雙眼",
+     "trackId": "7taGk43RWsUi0MqSgF3mn7",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "花落",
+     "trackId": "6xTyabNsUvKjn6sjwfelei",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "血桐",
+     "trackId": "3CuozXn4oOI0IAJpAK6ljg",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-07.png"
+  },
+  {
+   "id": "0f2TE9imsgJZ76jZ5aJwWh",
+   "name": "知知",
+   "uri": "spotify:artist:0f2TE9imsgJZ76jZ5aJwWh",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c14321a972b49668823c8b7a",
+   "songs": [
+    {
+     "title": "未信Unspoken Letter - Original version",
+     "trackId": "0EQYRlzmgeSoZtiaW8NSmj",
+     "roles": [
+      "編曲人",
+      "製作人",
+      "混音工程師"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-08.png"
+  },
+  {
+   "id": "65aiK5hErJ6Z5Sfp3T93QZ",
+   "name": "孟君",
+   "uri": "spotify:artist:65aiK5hErJ6Z5Sfp3T93QZ",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174ee476e2b31eab64dddaa17c6",
+   "songs": [
+    {
+     "title": "不是因為你喜歡我 所以我才喜歡你",
+     "trackId": "76U4G7xYEcpnKyEE8NTgMg",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "海呀",
+     "trackId": "6BXSHHgIoMoRi8QvOSK9bZ",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "莫哭",
+     "trackId": "6kLKyDOR8kcOj0RKZ9M8uH",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-09.png"
+  },
+  {
+   "id": "0mTFM2tZjpuMTe5oQH4cox",
+   "name": "雷仔",
+   "uri": "spotify:artist:0mTFM2tZjpuMTe5oQH4cox",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051748b1de8d6b2a0000bf2bfe6bb",
+   "songs": [
+    {
+     "title": "飛雁",
+     "trackId": "3QWdltpifevmllZnprfu4a",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "Passerby",
+     "trackId": "0JeezDLnxv4Pulvd50pATy",
+     "roles": [
+      "編曲人",
+      "混音工程師",
+      "錄音室製作人",
+      "母帶後期處理工程師"
+     ]
+    },
+    {
+     "title": "桃花醉",
+     "trackId": "6LFYNQihRQD6fjJA9O4IlH",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    },
+    {
+     "title": "旅程",
+     "trackId": "1OEvMg0gIOXkjLAyH0G3tv",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-10.png"
+  },
+  {
+   "id": "0mutKCcWv2TZsuc1LSgdCf",
+   "name": "VVVVV",
+   "uri": "spotify:artist:0mutKCcWv2TZsuc1LSgdCf",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff751590cab3ea83bbbb256e",
+   "songs": [
+    {
+     "title": "發光的人",
+     "trackId": "4x0IylEeWS1EcoI0O6lmdo",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-11.png"
+  },
+  {
+   "id": "6ZR4xjJ1L3NDS46BJDLFlt",
+   "name": "吳佩庭",
+   "uri": "spotify:artist:6ZR4xjJ1L3NDS46BJDLFlt",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027a5f6ee796122f500b9db21b",
+   "songs": [
+    {
+     "title": "發光的人",
+     "trackId": "4x0IylEeWS1EcoI0O6lmdo",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-12.png"
+  },
+  {
+   "id": "50G2WftJaxNYmHGM1428DW",
+   "name": "LunLun",
+   "uri": "spotify:artist:50G2WftJaxNYmHGM1428DW",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051745a69b267c589a0b80b94863a",
+   "songs": [
+    {
+     "title": "好想放假",
+     "trackId": "20dhDdG1Cy2ZIVQY13o1bi",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-13.png"
+  },
+  {
+   "id": "21XtkRs9hOgQx5rphEBPnQ",
+   "name": "寶妮.H",
+   "uri": "spotify:artist:21XtkRs9hOgQx5rphEBPnQ",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174949128b8b49d9eadd8eb0315",
+   "songs": [
+    {
+     "title": "把我放在心裡的小事",
+     "trackId": "5HkbyQWYvRY40R7gQwY3El",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "把我放在心裡的小事 - 告白版",
+     "trackId": "5ZCEdJ87kHlVaU1wY6Hnxn",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-14.png"
+  },
+  {
+   "id": "2Ks6v1ssFQCcXGgrg1zz61",
+   "name": "江泓均",
+   "uri": "spotify:artist:2Ks6v1ssFQCcXGgrg1zz61",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022337d1035777c1a3a2000ab9",
+   "songs": [
+    {
+     "title": "偷偷想著你",
+     "trackId": "6T6gTXeSnsnNHkNKPxia6B",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-15.png"
+  },
+  {
+   "id": "4nq3JaJE8H4B4xUBP6M3HE",
+   "name": "Hsuan",
+   "uri": "spotify:artist:4nq3JaJE8H4B4xUBP6M3HE",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517483c3321fbda14e8b5631f906",
+   "songs": [
+    {
+     "title": "I found that",
+     "trackId": "2PcoOllo3QaD3sy2I59u86",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-17.png"
+  },
+  {
+   "id": "2tnvgu0c2qecihHiDV27zw",
+   "name": "鄢子倫",
+   "uri": "spotify:artist:2tnvgu0c2qecihHiDV27zw",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051743adafee3baae69e157a88898",
+   "songs": [
+    {
+     "title": "優雅的殘缺",
+     "trackId": "5G3RLRle3OlhnF8kzHmkha",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "當意識到時間",
+     "trackId": "2plIdWqV3C8qJDHHVN6Yd0",
+     "roles": [
+      "編曲人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-18.png"
+  },
+  {
+   "id": "5FTu9WAEQQSkIF8AoD9kIu",
+   "name": "郭品函",
+   "uri": "spotify:artist:5FTu9WAEQQSkIF8AoD9kIu",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517418450671dc257f5970207db0",
+   "songs": [
+    {
+     "title": "點點",
+     "trackId": "6BJ819lg8B3kCa1gu3XjME",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-19.png"
+  },
+  {
+   "id": "2dHCufszvpX2fZAf435Etw",
+   "name": "MIChelle 米咻",
+   "uri": "spotify:artist:2dHCufszvpX2fZAf435Etw",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c325f9544192eef9ca585442",
+   "songs": [
+    {
+     "title": "我迷失在沒有你的風景",
+     "trackId": "2qkgPjN8HHTCNbYlx2t4DL",
+     "roles": [
+      "錄音室製作人"
+     ]
+    },
+    {
+     "title": "讀心侍衛",
+     "trackId": "6vbNSwGPLpzwJoSXmQXC5r",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "Passerby",
+     "trackId": "0JeezDLnxv4Pulvd50pATy",
+     "roles": [
+      "編曲人",
+      "混音工程師",
+      "錄音室製作人",
+      "母帶後期處理工程師"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-20.png"
+  },
+  {
+   "id": "55oUiCm7xD1WSFdVE2xPNJ",
+   "name": "Cyan",
+   "uri": "spotify:artist:55oUiCm7xD1WSFdVE2xPNJ",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174740307689fd01923e7f5a35d",
+   "songs": [
+    {
+     "title": "反派角色",
+     "trackId": "2jj9T2JOyuYMsCyVM8V6Dn",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "內心戲",
+     "trackId": "3oaZO6irDywijtYhXVvzEA",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-21.png"
+  },
+  {
+   "id": "6RvJ59Dn4kWB52O0sSrjWj",
+   "name": "博皓",
+   "uri": "spotify:artist:6RvJ59Dn4kWB52O0sSrjWj",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023e6fdeefd697463d99ca7f7d",
+   "songs": [
+    {
+     "title": "花見山谷",
+     "trackId": "4CaulJTEJeEU1Bg5JgRgjW",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-22.png"
+  },
+  {
+   "id": "1UDoxhyk1Jk8tAD3ZH654p",
+   "name": "徐瑋璐",
+   "uri": "spotify:artist:1UDoxhyk1Jk8tAD3ZH654p",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051743872d9e0ad618481fb7d8d95",
+   "songs": [
+    {
+     "title": "玫瑰水",
+     "trackId": "3cjHSOERHsY88mFEyhHaGT",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-23.png"
+  },
+  {
+   "id": "2nPlUo8o11VONJdqe2F1Ro",
+   "name": "臥底芬達",
+   "uri": "spotify:artist:2nPlUo8o11VONJdqe2F1Ro",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174f5c726080a454e3963c47a8d",
+   "songs": [
+    {
+     "title": "What's the Color in You",
+     "trackId": "2A5nsEqPZALb8amyZl5ZNz",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-24.png"
+  },
+  {
+   "id": "4InmurXGQyztOBXHCJHnYd",
+   "name": "黃晧慈",
+   "uri": "spotify:artist:4InmurXGQyztOBXHCJHnYd",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517496e1ca59db1c2ccbf9695c0c",
+   "songs": [
+    {
+     "title": "12250",
+     "trackId": "6bgbo40uiw3AGZhU9Y11YB",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "沙發呆",
+     "trackId": "6quumuuza6DgzOhCadtYig",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    },
+    {
+     "title": "幻想那一天",
+     "trackId": "5kLpmRP78wQYWxgOY0Pp6l",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-25.png"
+  },
+  {
+   "id": "03G0pgSMl6CCgwDE5pIEes",
+   "name": "若禾",
+   "uri": "spotify:artist:03G0pgSMl6CCgwDE5pIEes",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051748fe0fb666496977b945d98e3",
+   "songs": [
+    {
+     "title": "理想型",
+     "trackId": "6evj2hnmgNdBmHZU41N9FS",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-26.png"
+  },
+  {
+   "id": "6RuMgXfQxzDi4TMcl33lic",
+   "name": "Lumi Wu",
+   "uri": "spotify:artist:6RuMgXfQxzDi4TMcl33lic",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517484801a540e23d8b12940abba",
+   "songs": [
+    {
+     "title": "未成",
+     "trackId": "5DPQV0FsJZtXT6W5qEUv0H",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-27.png"
+  },
+  {
+   "id": "7xmcnUxkesSfMTm3N3EuQU",
+   "name": "James Cheang",
+   "uri": "spotify:artist:7xmcnUxkesSfMTm3N3EuQU",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024d4c2ce45f8904f8676e2ba3",
+   "songs": [
+    {
+     "title": "七夕之遙",
+     "trackId": "1gDlFwlZSQVgckISb9LupS",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    },
+    {
+     "title": "三月裡的風",
+     "trackId": "7JFvXf0zmi6Hw3FsLK0QVr",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-28.png"
+  },
+  {
+   "id": "656qgsXXbpyX9NtRi7Xxyd",
+   "name": "CHIEH",
+   "uri": "spotify:artist:656qgsXXbpyX9NtRi7Xxyd",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174513d1e54dfa8377673069039",
+   "songs": [
+    {
+     "title": "想望",
+     "trackId": "7yVedFLZSr0wT2iiznaVHN",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-29.png"
+  },
+  {
+   "id": "31AD6N9FtlqnuGEGnhwcf1",
+   "name": "崴崴",
+   "uri": "spotify:artist:31AD6N9FtlqnuGEGnhwcf1",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023df604e5bf163ff4295333b5",
+   "songs": [
+    {
+     "title": "愛呀",
+     "trackId": "3D7VGozTITABA3wAPcKofr",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-30.png"
+  },
+  {
+   "id": "1MUidKZaRGI9EcK0D0nrKI",
+   "name": "翁玟萱",
+   "uri": "spotify:artist:1MUidKZaRGI9EcK0D0nrKI",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517414ab9df1bff4c045a33d42a2",
+   "songs": [
+    {
+     "title": "底囡仔時",
+     "trackId": "17devg65DO7i4fziLjlF8S",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-31.png"
+  },
+  {
+   "id": "6J3QVBMgYHYt4ha0IomorI",
+   "name": "江小魚",
+   "uri": "spotify:artist:6J3QVBMgYHYt4ha0IomorI",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051748c09045d24d43f640e20ec2a",
+   "songs": [
+    {
+     "title": "關．心",
+     "trackId": "2LRiqSQrS2saPsiM1KgzA2",
+     "roles": [
+      "製作人"
+     ]
+    },
+    {
+     "title": "真的假的",
+     "trackId": "2H8v4tZFXsqIMtXZjycT30",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-32.png"
+  },
+  {
+   "id": "27KGmvp0ItbR4Fh5IbeQBr",
+   "name": "陳語哲",
+   "uri": "spotify:artist:27KGmvp0ItbR4Fh5IbeQBr",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174344480333c2683eb294c7bf8",
+   "songs": [
+    {
+     "title": "沒機會跟你完整的道別",
+     "trackId": "4AXKS6w8U7cjGhoq6FnzMf",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-33.png"
+  },
+  {
+   "id": "3UCcycJQ8ivx47j18DEyZ2",
+   "name": "段芸芸 Cloudie",
+   "uri": "spotify:artist:3UCcycJQ8ivx47j18DEyZ2",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517438e699365a106e1ede19fd13",
+   "songs": [
+    {
+     "title": "錯過",
+     "trackId": "1TdqwifKeqM4hjcz80ZyCb",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-34.png"
+  },
+  {
+   "id": "5xnNn2FDB4Ko4tS4c5KC8F",
+   "name": "曾英倫",
+   "uri": "spotify:artist:5xnNn2FDB4Ko4tS4c5KC8F",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02044be217a5856e872fa3980a",
+   "songs": [
+    {
+     "title": "Serenade",
+     "trackId": "6YtuGgDY5E2UBFTXstPrYL",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-35.png"
+  },
+  {
+   "id": "6tzAqeAYezC3uc04PkyVil",
+   "name": "張紘譯",
+   "uri": "spotify:artist:6tzAqeAYezC3uc04PkyVil",
+   "img": null,
+   "songs": [
+    {
+     "title": "Serenade",
+     "trackId": "6YtuGgDY5E2UBFTXstPrYL",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-36.png"
+  },
+  {
+   "id": "0lwAefDQY5JUMcnJOuLE1V",
+   "name": "未知過敏原 Unknown Allergies",
+   "uri": "spotify:artist:0lwAefDQY5JUMcnJOuLE1V",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051740b6abaf21baa6ead2e99fa5c",
+   "songs": [
+    {
+     "title": "模糊",
+     "trackId": "26pHydVXgZHFMbzlQl0n3N",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-37.png"
+  },
+  {
+   "id": "3U73ClGpW7JUMcYLIE8TWY",
+   "name": "陳怡萱",
+   "uri": "spotify:artist:3U73ClGpW7JUMcYLIE8TWY",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a855a30e9c9020d2ceca2ea2",
+   "songs": [
+    {
+     "title": "模糊",
+     "trackId": "26pHydVXgZHFMbzlQl0n3N",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-38.png"
+  },
+  {
+   "id": "6jy719zdjdpgko3lPTeU8G",
+   "name": "黃楷翔",
+   "uri": "spotify:artist:6jy719zdjdpgko3lPTeU8G",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a855a30e9c9020d2ceca2ea2",
+   "songs": [
+    {
+     "title": "模糊",
+     "trackId": "26pHydVXgZHFMbzlQl0n3N",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-39.png"
+  },
+  {
+   "id": "6EtIJfcOh0PKuFM6FlepiZ",
+   "name": "Homix 齁米",
+   "uri": "spotify:artist:6EtIJfcOh0PKuFM6FlepiZ",
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051742a8886bed207aa459b10c218",
+   "songs": [
+    {
+     "title": "Lofi-Beat",
+     "trackId": "4MdVEdRCpe1pmdL5IafFbj",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-40.png"
+  },
+  {
+   "id": "27hQBDHt29JiCGZQ03aAYH",
+   "name": "曲曲CHUCHU",
+   "uri": "spotify:artist:27hQBDHt29JiCGZQ03aAYH",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174658537c6894859a7ceae0779",
+   "songs": [
+    {
+     "title": "我在",
+     "trackId": "3fwipkMnRSLb6wREz4D0Vy",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    },
+    {
+     "title": "是你",
+     "trackId": "7aYn6qf9VAmgPbk3PBoU2E",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-41.png"
+  },
+  {
+   "id": "0wbtES6qmv2wqxoLcQhN13",
+   "name": "黃仲廷",
+   "uri": "spotify:artist:0wbtES6qmv2wqxoLcQhN13",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022c0f736434f603d98e959754",
+   "songs": [
+    {
+     "title": "世界就是這樣",
+     "trackId": "3tWM270xciah1gk895Nov5",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-42.png"
+  },
+  {
+   "id": "4C04FlGSAbwGFbZB0mms2E",
+   "name": "Sad but true",
+   "uri": "spotify:artist:4C04FlGSAbwGFbZB0mms2E",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517482c3d835a62f3c414517c485",
+   "songs": [
+    {
+     "title": "你說你不懂我說我懂你的感受",
+     "trackId": "3gl04E2D9mDqwIp3mnqskI",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-43.png"
+  },
+  {
+   "id": "4z4HDL4bjWrMyKSqgpkPsR",
+   "name": "林筱涵 Lannie",
+   "uri": "spotify:artist:4z4HDL4bjWrMyKSqgpkPsR",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051741fa3e27455b27b9fe40c90a7",
+   "songs": [
+    {
+     "title": "為什麼",
+     "trackId": "4D7Qnvxswzdgj4u3SJRGaV",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-44.png"
+  },
+  {
+   "id": "7unN7DisIfePg9evWcmq5p",
+   "name": "Vivian",
+   "uri": "spotify:artist:7unN7DisIfePg9evWcmq5p",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174ed6d94d6fed9a4c15ddbb133",
+   "songs": [
+    {
+     "title": "一起走Be with You",
+     "trackId": "4xddYiB5ZIaod2MOxrY6x4",
+     "roles": [
+      "巷弄故事館製作"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-45.png"
+  },
+  {
+   "id": "51WsYums84rzy34KTvZOWF",
+   "name": "Nini",
+   "uri": "spotify:artist:51WsYums84rzy34KTvZOWF",
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174055801a9f785c22bdf2b2d66",
+   "songs": [
+    {
+     "title": "笑話",
+     "trackId": "6aKxIgT9t5En16Yo0Wxxdx",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ],
+   "sprite": "/credits/sprites/sprite-46.png"
+  }
+ ]
+}
