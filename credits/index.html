@@ -26,7 +26,7 @@
 <link rel="preload" href="/assets/Cubic_11_1.013_R.ttf" as="font" type="font/ttf" crossorigin>
 
 <link rel="stylesheet" href="/css/styles.css?v=20261126h">
-<link rel="stylesheet" href="/credits/credits.css?v=20261129d">
+<link rel="stylesheet" href="/credits/credits.css?v=20261129e">
 </head>
 <body class="cr" data-view="select">
 
@@ -91,6 +91,18 @@
         </div>
         <canvas id="arena" width="288" height="192" role="img" aria-label="像素小人對打動畫"></canvas>
         <div class="vs-fx" id="arenaFx" aria-hidden="true"></div>
+        <div class="vs-ko" id="vsKo" hidden aria-hidden="true"><span>K.O.</span></div>
+        <div class="vs-win" id="vsWin" hidden>
+          <div class="vs-win__stage"><canvas class="vs-win__char" id="vsWinChar" aria-hidden="true"></canvas></div>
+          <div class="vs-win__info">
+            <p class="vs-win__title"><span class="vs-win__name" id="vsWinName">—</span> <b class="vs-win__en">WIN!</b></p>
+            <p class="vs-win__song" id="vsWinSong"></p>
+            <div class="vs-win__btns">
+              <button type="button" class="btn btn--primary vs-win__btn" id="vsAgain">▶ 再打一場</button>
+              <button type="button" class="btn btn--ghost vs-win__btn" id="vsPick">◀ 選別的歌手</button>
+            </div>
+          </div>
+        </div>
         <div class="vs-prompt" id="vsPrompt" hidden><span class="vs-prompt__arrow" aria-hidden="true">▶</span><span>按下面播放，開打！</span></div>
       </div>
       <!-- Spotify 播放器緊貼舞台下方：按播放＝開打（Spotify iFrame API；載不到就退回一般 iframe） -->
@@ -119,6 +131,6 @@
   <p>© 2026 巷弄故事館 · MR. ALLEYS · 音樂製作 / 詞曲 / 全流程</p>
 </footer>
 
-<script src="/credits/credits.js?v=20261129d" defer></script>
+<script src="/credits/credits.js?v=20261129e" defer></script>
 </body>
 </html>

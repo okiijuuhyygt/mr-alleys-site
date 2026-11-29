@@ -354,7 +354,7 @@
   overflow: hidden;
 }
 .vs-arena.is-nophoto { background-image: none; }
-.vs-arena canvas {
+.vs-arena > canvas {
   display: block;
   width: 100%;
   height: auto;
@@ -452,6 +452,100 @@
 .vs-full__note { margin: 0; font-family: var(--pixel-tc); font-size: 13px; letter-spacing: .04em; color: #cdb98d; }
 .vs-full .btn.vs-full__btn {
   font-family: var(--pixel-tc); font-size: 14px; letter-spacing: .06em; text-transform: none;
+  padding: 10px 14px 9px; width: auto; margin: 0 4px 4px 0;
+  box-shadow: var(--px) var(--px) 0 #000, inset -4px -4px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.18);
+}
+
+/* 0 秒：K.O.（自己的像素字樣式）＋閃白＋震動 */
+.vs-ko {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.vs-ko span {
+  font-family: var(--pixel-en);
+  font-size: clamp(34px, 9vw, 84px);
+  letter-spacing: .08em;
+  line-height: 1;
+  color: #fff4cf;
+  text-shadow:
+    4px 0 0 #0b0705, -4px 0 0 #0b0705, 0 4px 0 #0b0705, 0 -4px 0 #0b0705,
+    4px 4px 0 #0b0705, -4px 4px 0 #0b0705, 4px -4px 0 #0b0705, -4px -4px 0 #0b0705,
+    8px 8px 0 #b83a2a;
+  animation: vs-ko-in .3s steps(3);
+}
+@keyframes vs-ko-in { 0% { transform: scale(2.2); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.vs-arena.is-ko { animation: vs-shake .42s steps(6); }
+.vs-arena.is-ko::after {
+  content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: #fff8e0; animation: vs-flash .38s steps(3) forwards;
+}
+@keyframes vs-shake {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-6px, 3px); } 33% { transform: translate(5px, -4px); }
+  50% { transform: translate(-4px, 2px); } 67% { transform: translate(3px, -2px); } 83% { transform: translate(-2px, 1px); } 100% { transform: translate(0, 0); }
+}
+@keyframes vs-flash { 0% { opacity: .9; } 100% { opacity: 0; } }
+
+/* 勝利畫面：整個舞台換成黑底 */
+.vs-win {
+  position: absolute; inset: 0; z-index: 7;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 100%;
+  align-items: center;
+  gap: 4%;
+  padding: 5% 6%;
+  background: #0b0705;
+  line-height: 1.3;
+  animation: vs-win-in .3s steps(3);
+}
+@keyframes vs-win-in { 0% { opacity: 0; } 100% { opacity: 1; } }
+.vs-win__stage {
+  height: 100%;
+  min-height: 0;
+  display: flex; align-items: flex-end; justify-content: center;
+  border-bottom: 4px solid #3a2c1a;      /* 站的地板 */
+  box-shadow: 0 4px 0 #1a130c;
+}
+.vs-win__char {
+  width: 100%;
+  height: 94%;
+  object-fit: contain;
+  object-position: 50% 100%;     /* 腳踩在地板上 */
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  animation: vs-win-bounce .9s steps(1) infinite;
+}
+@keyframes vs-win-bounce { 0% { transform: translateY(0); } 25% { transform: translateY(-6%); } 50% { transform: translateY(0); } 75% { transform: translateY(-3%); } }
+.vs-win__info { min-width: 0; }
+.vs-win__title { margin: 0 0 10px; color: #fff4cf; -webkit-font-smoothing: none; }
+.vs-win__name {
+  display: block;
+  font-family: var(--pixel-tc);
+  font-size: clamp(18px, 3.6vw, 34px);
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.vs-win__en {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--pixel-en);
+  font-weight: 400;
+  font-size: clamp(22px, 5.4vw, 52px);
+  color: #ffd21f;
+  text-shadow: 4px 4px 0 #b83a2a;
+}
+.vs-win__song {
+  margin: 0 0 16px;
+  font-family: var(--pixel-tc);
+  font-size: clamp(12px, 1.8vw, 17px);
+  color: #cdb98d;
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.vs-win__btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.vs-win .btn.vs-win__btn {
+  font-family: var(--pixel-tc); font-size: clamp(12px, 1.7vw, 15px); letter-spacing: .06em; text-transform: none;
   padding: 10px 14px 9px; width: auto; margin: 0 4px 4px 0;
   box-shadow: var(--px) var(--px) 0 #000, inset -4px -4px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.18);
 }
@@ -573,7 +667,7 @@
   }
   .vs-timer { font-size: 22px; margin-top: -2px; }
   .vs-arena { background-image: url("/credits/stage-alley-768.jpg"); background-position: 38% 50%; }
-  .vs-arena canvas { aspect-ratio: 4 / 3; }
+  .vs-arena > canvas { aspect-ratio: 4 / 3; }
   .vs-cabinet { padding: 5px; margin: 0 8px; box-shadow: 0 0 0 var(--px) var(--brass-deep), 0 0 0 calc(var(--px) * 2) var(--ink), 5px 5px 0 calc(var(--px) * 2) var(--paper-edge); }
   .vs-actions { gap: 14px; }
   .vs-actions .btn { width: 100%; }
@@ -581,6 +675,12 @@
   .vs-full { padding: 8px 2px 2px; }
   .vs-full .btn.vs-full__btn { width: calc(100% - 8px); }
   .vs-full__note { font-size: 12px; }
+  .vs-win { padding: 4% 4%; gap: 3%; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+  .vs-win__title { margin-bottom: 6px; }
+  .vs-win__en { margin-top: 4px; text-shadow: 3px 3px 0 #b83a2a; }
+  .vs-win__song { margin-bottom: 10px; }
+  .vs-win__btns { gap: 8px; flex-direction: column; align-items: flex-start; }
+  .vs-win .btn.vs-win__btn { padding: 8px 10px 7px; width: auto; }
   .vs-song { padding: 11px 12px; grid-template-columns: 30px minmax(0, 1fr) auto; }
   .vs-song__title { font-size: 16px; }
 }
@@ -588,6 +688,8 @@
 @media (prefers-reduced-motion: reduce) {
   .cr-tile.is-cursor::after, .cr-strip__arrow, .cr-panel__face--empty span { animation: none; }
   .cr-panel.is-locked .cr-panel__face, .vs-banner.is-in, .vs-pop, .vs-prompt__arrow { animation: none; }
+  .vs-ko span, .vs-arena.is-ko, .vs-arena.is-ko::after, .vs-win, .vs-win__char { animation: none; }
+  .vs-arena.is-ko::after { display: none; }
   .hp__trail, .hp__fill { transition: none; }
   .vs-timer.is-low { animation: none; }
 }

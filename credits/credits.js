@@ -14,14 +14,17 @@
  *   對戰站位：左（1P）＝歌手、右＝陳則皞。選耗耗本人＝鏡像對戰：右邊原色，左邊同一隻換 2P 色（色相轉 180°）。
  *
  *   選填角色圖（之後換成全身畫素角色用）：歌手 "sprite": "/credits/sprites/xxx.png"、"hao": { "sprite": … }。
- *     有 sprite 就用那張當角色（透明背景最好；純色背景會從四邊把同色去掉），沒有才用現在的畫素小人＋頭像／黃狗。
+ *     有 sprite 就用那張當角色（透明背景最好；純色背景會從四邊把同色去掉），沒有才用畫素小人＋頭像。
  *     spriteFlip 的意思：「這張圖原本面向哪邊跟預設相反，就設 true」。
  *       歌手（左邊、要面向右）：預設圖面向右、照原樣畫；圖原本面向左 → "spriteFlip": true。
  *       耗耗（右邊、要面向左）：hao.spriteFlip 預設 true＝把面向右的圖翻成面向左；圖原本就面向左 → 設 false。
  *       鏡像對戰時左邊那隻耗耗自動反過來（面向右）。
  *
- * 音樂：用 Spotify 官方 iFrame API。按播放＝開打、暫停＝定格、中間倒數＝這首歌剩幾秒、歌放完＝這局結束。
- *   iFrame API 載不到／出錯 → 退回純 iframe ＋ 對打自己循環（倒數 99）。
+ * 音樂：用 Spotify 官方 iFrame API。按播放＝開打（playback_started 或 playback_update 的 isPaused=false／position 往前走，
+ *   哪個先到就用哪個；點進播放器時先進「準備」）、暫停＝定格。一局固定 30 秒（歌比 30 秒短就用歌長），倒數跟著播放位置走。
+ *   劇本：右邊陳則皞被打到沒血，0 秒 K.O. → 0.8 秒後切勝利畫面（左邊歌手 WIN!；鏡像對戰＝陳則皞 2P WIN!）。
+ *   iFrame API 載不到／出錯 → 退回純 iframe ＋ 對打自己跑一個 30 秒時鐘。
+ *   角色：右邊陳則皞用 hao.sprite（沒填就用 /credits/sprites/sprite-hao.png）；歌手有 sprite 用 sprite，沒有用畫素小人＋頭像。
  *
  * 兩個畫面同一頁：#（選歌手）／#vs/<id>（對戰）。用 history.pushState，瀏覽器上一頁會回到選歌手。
  * 不自動播任何聲音；prefers-reduced-motion 時對戰畫面停在靜態姿勢。
@@ -31,7 +34,6 @@
 
   var DATA_URL = '/data/collabs.json';
   var SAMPLE_URL = '/data/collabs.sample.json';
-  var SPRITE_URL = '/assets/mascot-hao.png?v=20260502walk2';
   var CAN_HOVER = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -43,14 +45,8 @@
     return n;
   };
 
-  var MASCOT = null;   // 黃狗 sprite sheet（耗耗本人的頭像格／對戰角色共用）
-  var mascotReady = new Promise(function (res) {
-    var im = new Image();
-    im.onload = function () { MASCOT = im; res(im); };
-    im.onerror = function () { res(null); };
-    im.src = SPRITE_URL;
-  });
   var HAO_ID = 'hao';
+  var HAO_SPRITE = '/credits/sprites/sprite-hao.png';   // 沒填 hao.sprite 時用這張
   var DATA = null;
   var LIST = [];          // sorted collaborators
   var BY_ID = {};
@@ -108,7 +104,14 @@
   function prepFace(c) {
     if (FACES[c.id]) return FACES[c.id];
     var f = { img: null, cors: false };
-    if (c.isHao && !c.img) { f.ready = mascotReady.then(function () { return f; }); FACES[c.id] = f; return f; }
+    if (c.isHao && !c.img) {
+      // 耗耗本人的頭像格：裁他的畫素角色圖頭部（圖面向右，臉在右上）
+      f.ready = loadImg(c.sprite || HAO_SPRITE, false).then(function (im) {
+        var w = im.naturalWidth, h = im.naturalHeight, s = Math.round(h * 0.34);
+        f.img = im; f.crop = [Math.max(0, Math.min(w - s, Math.round(w * 0.67 - s / 2))), Math.round(h * 0.03), s];
+      }).catch(function () {}).then(function () { return f; });
+      FACES[c.id] = f; return f;
+    }
     if (!c.img) { f.ready = Promise.resolve(f); FACES[c.id] = f; return f; }
     var small = smallVariant(c.img);
     var tries = [[small, true], [c.img, true], [small, false], [c.img, false]];
@@ -122,24 +125,13 @@
 
   // 畫成 n×n 的小像素臉；放大交給 CSS image-rendering: pixelated
   function drawFace(canvas, c, n) {
-    if (c.isHao && !c.img && MASCOT) {
-      // 耗耗本人：用黃狗第 1 格，整數倍放大（格子 32、面板 64）
-      var m = n >= 32 ? 64 : 32, k = m / 32;
-      canvas.width = canvas.height = m;
-      var hc = canvas.getContext('2d');
-      hc.imageSmoothingEnabled = false;
-      hc.fillStyle = '#1f5b8b'; hc.fillRect(0, 0, m, m);
-      hc.fillStyle = 'rgba(255,255,255,.22)'; hc.fillRect(0, 0, m, k); hc.fillRect(0, 0, k, m);
-      hc.fillStyle = 'rgba(0,0,0,.28)'; hc.fillRect(0, m - k, m, k); hc.fillRect(m - k, 0, k, m);
-      hc.drawImage(MASCOT, 2, 4, 25, 16, Math.round((m - 25 * k) / 2), Math.round((m - 16 * k) / 2) + k, 25 * k, 16 * k);
-      return;
-    }
     canvas.width = n; canvas.height = n;
     var ctx = canvas.getContext('2d');
     var f = FACES[c.id];
     if (f && f.img) {
       var im = f.img, s = Math.min(im.naturalWidth, im.naturalHeight);
       var sx = (im.naturalWidth - s) / 2, sy = (im.naturalHeight - s) / 2;
+      if (f.crop) { sx = f.crop[0]; sy = f.crop[1]; s = f.crop[2]; }
       // 兩段縮小，邊緣比較乾淨
       var mid = document.createElement('canvas');
       mid.width = mid.height = n * 4;
@@ -504,18 +496,25 @@
       if (window.console) console.info('[credits] Spotify iFrame API 用不了，改用一般播放器：', why && why.message);
     }
 
-    // Spotify 的 playback_update → 換算成「在播嗎／剩幾秒／放完了沒」交給對打
+    // Spotify 的 playback_update → 換算成「在播嗎／播到哪／放完了沒」交給對打
+    // 開打要快：isPaused=false（就算還在 buffering）或 position 有往前走，都算「在播」
     function onUpdate(e) {
       var d = (e && e.data) || {};
       if (!want || (d.playingURI && String(d.playingURI).indexOf(want.trackId) < 0)) return;  // 舊歌的殘餘事件
       var dur = Number(d.duration) || 0, pos = Number(d.position) || 0;
+      var advancing = pos > 0 && pos > lastPos + 20;
       // 放完：Spotify 會停下來，位置停在結尾，或跳回 0
       var atEnd = dur > 0 && (pos >= dur - 1200 || (pos === 0 && lastPos >= dur - 2500));
-      var isEnd = !!d.isPaused && atEnd;
-      if (!d.isPaused && !d.isBuffering) ended = false;
-      if (isEnd) ended = true;
+      var isEnd = !!d.isPaused && atEnd && !advancing;
       lastPos = pos;
-      handle({ playing: !d.isPaused && !d.isBuffering && !isEnd, buffering: !!d.isBuffering && !d.isPaused, pos: isEnd ? dur : pos, dur: dur, ended: isEnd });
+      handle({ playing: (!d.isPaused || advancing) && !isEnd, pos: isEnd ? dur : pos, dur: dur, ended: isEnd });
+    }
+    // playback_started 比 playback_update 早：一收到就開打
+    function onStarted(e) {
+      var d = (e && e.data) || {};
+      if (!want || (d.playingURI && String(d.playingURI).indexOf(want.trackId) < 0)) return;
+      lastPos = 0;
+      handle({ playing: true, pos: 0 });
     }
     function handle(m) { Fight.music(m); }   // 測試時可以直接餵假事件：window.__creditsMusic(m)
 
@@ -530,6 +529,7 @@
           if (myGen !== gen) { try { c.destroy(); } catch (e) {} return; }
           ctrl = c; ctrlUri = uri;
           c.addListener('playback_update', onUpdate);
+          try { c.addListener('playback_started', onStarted); } catch (e) {}
           if (want && 'spotify:track:' + want.trackId !== uri) load(want);
         });
       } catch (e) { clearTimeout(to); fallback(e); }
@@ -560,8 +560,19 @@
       if (mode === 'api') mode = 'loading';  // 下次進來重新建播放器；plain 就維持 plain
     }
 
+    // 再打一場：播放器重建回到開頭（不自動播，讓使用者自己按）
+    function reload() {
+      var s = want;
+      if (!s || !s.trackId) return;
+      if (mode === 'plain') { blankPlayer(); setPlayer('https://open.spotify.com/embed/track/' + encodeURIComponent(s.trackId) + '?utm_source=generator&theme=0'); return; }
+      if (ctrl) { try { ctrl.destroy(); } catch (e) {} }
+      ctrl = null; ctrlUri = null;
+      gen++;
+      load(s);
+    }
+
     window.__creditsMusic = handle;
-    return { load: load, stop: stop, mode: function () { return mode; }, controller: function () { return ctrl; } };
+    return { load: load, stop: stop, reload: reload, mode: function () { return mode; }, controller: function () { return ctrl; } };
   })();
 
   function playSong(c, i, initial) {
@@ -585,36 +596,55 @@
   }
 
   /* ---------------- VIEW 2：對打動畫 ---------------- */
+  // 一局固定 30 秒（＝沒登入 Spotify 的試聽長度；歌比 30 秒短就用歌長），倒數跟著播放位置走、暫停就停。
+  // 劇本：右邊的陳則皞被打到沒血——血量依播放位置一路掉，0 秒剛好見底 → 「K.O.」＋閃白震動 → 0.8 秒後切勝利畫面。
+  // 左邊歌手最多掉一點點血。倒數到 0 兩人立刻停手。
   var Fight = (function () {
-    // 舞台邏輯像素：高 192 固定（背景圖 1024 高 → 1 邏輯像素≈5.3 圖像素，機車≈33、音箱≈27，角色比例對得上）
+    // 舞台邏輯像素：高 192 固定（背景圖 1024 高 → 1 邏輯像素≈5.3 圖像素，機車≈33、音箱≈27）
     // 寬依舞台比例：電腦 3:2＝288、手機 4:3＝256。GY＝腳底線，在畫面高 83%（背景下 1/3 的路面）
-    var H = 192, GY = Math.round(192 * 0.83), W = 288;
+    // 畫布實際解析度＝邏輯 × S（整數倍，貼近螢幕實際像素），角色圖用最近鄰縮放，才不會糊
+    var H = 192, GY = Math.round(192 * 0.83), W = 288, S = 1;
     var MQ_MOBILE = window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
     var STAGE_FULL = '/credits/stage-alley.jpg', STAGE_SMALL = '/credits/stage-alley-768.jpg';
+    var HAO_SPRITE_DEFAULT = '/credits/sprites/sprite-hao.png';
     var stagePhoto = null, stageTried = {};   // stagePhoto=false → 圖載不到，改畫 canvas 備援背景
-    var cv, ctx, bg = null, sprite = null, raf = 0, last = 0;
-    var collab = null, head = null, shirt = '#1f5b8b', pants = '#2a1f12';
-    var L, R, st, fx = [], notes = [];
+    var cv, ctx, bg = null, raf = 0, last = 0, running = false, started = false;
+    var collab = null, pants = '#2a1f12';
+    var L, R, st, fx = [];
     var POPS = ['咚！', '啪！', '鏘！', '碰！', '叮！', '嘿！'];
-    var running = false, started = false;
-    // mode：'music' 跟著 Spotify 播放走（預設）；'auto' iFrame API 用不了時自己循環
+    var ROUND_MAX = 30000;           // 一局 30 秒
+    var CHAR_H = 58;                 // 角色高（邏輯像素）：比背景機車高一半多一點，兩人一樣高
+    var PERSON_SCALE = 1.25;         // 沒角色圖的畫素小人放大到差不多 58 高
+    var LUNGE = 11, ATK_MS = 260, HIT_AT = 70;   // 前衝距離／一次出手長度／出手後幾毫秒打中
+    // mode：'music' 跟著 Spotify 播放走（預設）；'auto' iFrame API 用不了時自己跑一個 30 秒時鐘
     var mode = 'music';
-    var mus = { playing: false, pos: 0, dur: 0, at: 0, track: 0 };
-    var PROMPT_START = '按下面播放，開打！', PROMPT_AGAIN = '再按一次播放，再來一局！';
-    // 兩邊角色：L＝歌手（面向右）、R＝陳則皞（面向左）
-    // kind：'person'（畫素小人＋頭像）／'dog'（黃狗 sheet）／'sprite'（選填角色圖，已翻好方向）
-    var SIDE = { L: { kind: 'person', faceRight: true, glove: '#1f5b8b' }, R: { kind: 'dog', faceRight: false, glove: '#b83a2a' } };
-    var sheet2P = null;              // 2P 色的黃狗 sheet（鏡像對戰用）
-    var lastTimerText = '';
+    var mus = { playing: false, pos: 0, dur: 0, at: 0 };
+    var PROMPT_START = '按下面播放，開打！', PROMPT_READY = '準備⋯⋯';
+    var SIDE = { L: null, R: null };
+    var lastTimerText = '', armTimer = 0, koTimer = 0, autoTimer = 0;
+    var spriteCache = {};
+    var nowMs = function () { return performance.now(); };
 
     function rnd(a, b) { return a + Math.random() * (b - a); }
+    function roundMs() { return Math.min(ROUND_MAX, mus.dur > 0 ? mus.dur : ROUND_MAX); }
+    function posNow() { return Math.max(0, mus.pos + (mus.playing ? nowMs() - mus.at : 0)); }
+    function frac() { return Math.min(1, posNow() / roundMs()); }
+
+    function homes() {
+      var gap = Math.round((SIDE.L.w + SIDE.R.w) * 0.36) + 8;
+      return [Math.round(W / 2 - gap / 2), Math.round(W / 2 + gap / 2)];
+    }
+    function fighter(x) { return { home: x, x: x, lunge: 0, push: 0, hp: 100, flash: 0, lean: 0, leanT: 0, pose: 'idle', ph: Math.random() * 6 }; }
 
     function reset() {
-      L = { x: Math.round(W * 0.2), hp: 100, flash: 0, kb: 0, pose: 'idle', frame: 0, jump: 0 };
-      R = { x: Math.round(W * 0.8), hp: 100, flash: 0, kb: 0, pose: 'idle', frame: 0, jump: 0 };
-      st = { phase: mode === 'music' ? 'waiting' : 'intro', t: 0, timer: 99, tick: 0, next: 900, atk: null, track: (st && st.track != null) ? st.track : 0 };
+      var h = homes();
+      L = fighter(h[0]); R = fighter(h[1]);
+      st = { phase: 'waiting', atk: null, cool: 0, clock: 0, track: (st && st.track != null) ? st.track : 0, lastHpSec: -1 };
       fx = [];
+      clearTimeout(koTimer); clearTimeout(armTimer); clearTimeout(autoTimer);
       if ($('arenaFx')) clearFx();
+      $('vsKo').hidden = true; $('vsWin').hidden = true;
+      $('arenaWrap').classList.remove('is-ko');
       setHP(true);
       setTimer();
     }
@@ -629,24 +659,13 @@
         if (instant) { void f.offsetWidth; f.style.transition = tr.style.transition = ''; }
       });
     }
-    // 音樂模式：倒數＝這首歌剩下幾秒（duration − position，向上取整；播放中用時間差補間）
-    function remaining() {
-      if (!mus.dur) return null;
-      var pos = mus.pos + (mus.playing ? performance.now() - mus.at : 0);
-      return Math.max(0, Math.ceil((mus.dur - pos) / 1000));
-    }
+    // 倒數＝這一局剩幾秒（30 秒或歌長，減掉播放位置，向上取整）
     function setTimer() {
-      var t = $('vsTimer'), txt, low;
-      if (mode === 'music') {
-        var r = remaining();
-        txt = r == null ? '--' : String(r).padStart(2, '0');
-        low = r != null && r <= 10 && mus.playing;
-      } else {
-        txt = String(Math.max(0, st.timer)).padStart(2, '0');
-        low = st.timer <= 10;
-      }
+      var t = $('vsTimer');
+      var r = st && (st.phase === 'ko' || st.phase === 'win') ? 0 : Math.max(0, Math.ceil((roundMs() - posNow()) / 1000));
+      var txt = String(r).padStart(2, '0');
       if (txt !== lastTimerText) { t.textContent = txt; lastTimerText = txt; }
-      t.classList.toggle('is-low', !!low);
+      t.classList.toggle('is-low', r <= 10 && mus.playing && st && st.phase === 'fight');
     }
     function prompt(text) {
       var p = $('vsPrompt');
@@ -729,335 +748,29 @@
       return b;
     }
 
-    /* ----- fighters ----- */
-    // 選填角色圖：腳底對齊地面；出拳時往前衝幾格；被打時整張閃白
-    function drawSpriteFighter(c, f, spr, dir) {
-      var lunge = f.pose === 'punch' ? 4 * dir : 0;
-      var bob = f.pose === 'idle' && ((f.frame | 0) % 2) ? 1 : 0;
-      var x = Math.round(f.x - spr.width / 2 + lunge), y = GY - spr.height - Math.round(f.jump) + bob;
-      if (f.flash > 0) {
-        var tmp = document.createElement('canvas'); tmp.width = spr.width; tmp.height = spr.height;
-        var t = tmp.getContext('2d'); t.drawImage(spr, 0, 0);
-        t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, tmp.width, tmp.height);
-        c.drawImage(tmp, x, y);
-      } else c.drawImage(spr, x, y);
-    }
-
-    // 把原生朝向畫好的小畫布貼到舞台；要反方向就左右鏡射（ax＝角色中心在小畫布裡的 x）
-    function blit(c, tmp, cx, top, ax, mirror) {
-      if (!mirror) { c.drawImage(tmp, Math.round(cx) - ax, top); return; }
-      c.save(); c.translate(Math.round(cx) + (tmp.width - ax), 0); c.scale(-1, 1); c.drawImage(tmp, 0, top); c.restore();
-    }
-
-    // 黃狗（sheet 原生面向右）
-    function drawDog(c, f, side) {
-      var sheet = side.sheet || sprite;
-      var fr = f.frame | 0;
-      var tmp = document.createElement('canvas'); tmp.width = 72; tmp.height = 64;
-      var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
-      if (sheet) t.drawImage(sheet, fr * 32, 0, 32, 32, 0, 0, 64, 64);
-      else { t.fillStyle = '#d4a13a'; t.fillRect(6, 10, 44, 28); }
-      var g = side.glove || '#b83a2a';
-      // 拳擊手套（前方）
-      if (f.pose === 'punch') {
-        t.fillStyle = '#2a1f12'; t.fillRect(50, 24, 8, 2);
-        t.fillStyle = '#2a1f12'; t.fillRect(57, 19, 12, 11);
-        t.fillStyle = g; t.fillRect(58, 20, 10, 9);
-        t.fillStyle = 'rgba(255,255,255,.35)'; t.fillRect(59, 21, 4, 2);
-        t.fillStyle = '#f3ead4'; t.fillRect(56, 27, 3, 3);
-      } else {
-        t.fillStyle = '#2a1f12'; t.fillRect(42, 27, 9, 8);
-        t.fillStyle = g; t.fillRect(43, 28, 7, 6);
-        t.fillStyle = 'rgba(255,255,255,.35)'; t.fillRect(44, 29, 3, 1);
-      }
-      if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 72, 64); }
-      blit(c, tmp, f.x, GY - 40 - Math.round(f.jump), 29, !side.faceRight);   // sheet 腳底在第 20 列 ×2 = 40
-    }
-
-    // 畫素小人＋頭像（原生面向左）
-    function drawPerson(c, f, side) {
-      var cx = Math.round(f.x), gy = GY - Math.round(f.jump);
-      var tmp = document.createElement('canvas'); tmp.width = 48; tmp.height = 52;
-      var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
-      var ox = 24, oy = 50;  // feet anchor inside tmp
-      function r(x, y, w, h, col) { t.fillStyle = col; t.fillRect(ox + x, oy + y, w, h); }
-      var step = f.pose === 'walk' ? ((f.frame | 0) % 2) : 0;
-      var bob = f.pose === 'idle' ? (((f.frame | 0) % 2) ? 1 : 0) : 0;
-      // legs + shoes
-      r(-5, -11 + step, 4, 10 - step, pants); r(1, -11, 4, 10 - (1 - step), pants);
-      r(-7, -2, 6, 2, '#2a1f12'); r(1, -2, 6, 2, '#2a1f12');
-      // torso
-      r(-8, -24 + bob, 16, 14, '#2a1f12'); r(-7, -23 + bob, 14, 12, shirt);
-      r(-7, -23 + bob, 14, 2, 'rgba(255,255,255,.25)');
-      // back arm
-      r(5, -22 + bob, 4, 9, '#2a1f12'); r(6, -21 + bob, 2, 7, shirt);
-      // front arm (faces left)
-      if (f.pose === 'punch') {
-        r(-20, -21 + bob, 14, 4, '#2a1f12'); r(-19, -20 + bob, 12, 2, shirt);
-        r(-24, -23 + bob, 6, 7, '#2a1f12'); r(-23, -22 + bob, 4, 5, '#e8c39a');
-      } else if (f.pose === 'cheer') {
-        r(-10, -34 + bob, 4, 12, '#2a1f12'); r(-9, -33 + bob, 2, 10, shirt); r(-11, -37 + bob, 5, 4, '#e8c39a');
-      } else {
-        r(-11, -22 + bob, 4, 9, '#2a1f12'); r(-10, -21 + bob, 2, 7, shirt);
-        r(-12, -14 + bob, 5, 4, '#2a1f12'); r(-11, -13 + bob, 3, 2, '#e8c39a');
-      }
-      // head = pixelated face
-      var hx = ox - 9, hy = oy - 43 + bob;
-      t.fillStyle = '#2a1f12'; t.fillRect(hx, hy, 18, 18);
-      if (head) t.drawImage(head, hx + 1, hy + 1, 16, 16);
-      // headphones
-      r(-9, -45 + bob, 18, 2, '#2a1f12');
-      r(-11, -37 + bob, 3, 7, '#2a1f12'); r(-10, -36 + bob, 1, 5, '#b8801f');
-      r(8, -37 + bob, 3, 7, '#2a1f12'); r(9, -36 + bob, 1, 5, '#b8801f');
-      if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 48, 52); }
-      blit(c, tmp, cx, gy - oy, ox, side.faceRight);
-    }
-
-    function drawFighter(c, f, side) {
-      if (side.kind === 'sprite' && side.spr) drawSpriteFighter(c, f, side.spr, side.faceRight ? 1 : -1);
-      else if (side.kind === 'dog') drawDog(c, f, side);
-      else drawPerson(c, f, side);
-    }
-    function halfW(side) { return side.kind === 'sprite' && side.spr ? side.spr.width / 2 : side.kind === 'dog' ? 25 : 9; }
-    function shadowW(side) { return side.kind === 'sprite' && side.spr ? Math.round(side.spr.width * 0.8) : side.kind === 'dog' ? 40 : 20; }
-
-    // 2P 色：色相轉 180°（黃狗變藍狗；角色圖也適用）
-    function hueShift(src, deg) {
-      var out = document.createElement('canvas'); out.width = src.width || src.naturalWidth; out.height = src.height || src.naturalHeight;
-      var g = out.getContext('2d'); g.drawImage(src, 0, 0);
-      try {
-        var d = g.getImageData(0, 0, out.width, out.height), p = d.data, rot = deg / 360;
-        for (var i = 0; i < p.length; i += 4) {
-          if (!p[i + 3]) continue;
-          var r = p[i] / 255, gg = p[i + 1] / 255, b = p[i + 2] / 255;
-          var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, h = 0, s2 = 0;
-          if (mx !== mn) {
-            var dd = mx - mn; s2 = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn);
-            h = mx === r ? (gg - b) / dd + (gg < b ? 6 : 0) : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; h /= 6;
-          }
-          if (s2 < 0.12) continue;           // 白肚子、黑邊不動
-          h = (h + rot) % 1;
-          var q = l < .5 ? l * (1 + s2) : l + s2 - l * s2, pp = 2 * l - q;
-          var f2 = function (t) { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? pp + (q - pp) * 6 * t : t < .5 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; };
-          p[i] = Math.round(f2(h + 1 / 3) * 255); p[i + 1] = Math.round(f2(h) * 255); p[i + 2] = Math.round(f2(h - 1 / 3) * 255);
-        }
-        g.putImageData(d, 0, 0);
-      } catch (e) {}
-      return out;
-    }
-
-    function shadow(c, x, w) { c.fillStyle = 'rgba(20,12,16,.42)'; c.fillRect(Math.round(x - w / 2), GY - 1, w, 3); c.fillRect(Math.round(x - w / 2) + 3, GY + 2, w - 6, 1); }
-
-    var NOTE = ['..##', '..#.', '..#.', '###.', '##..'];
-    function drawNote(c, x, y, col) { NOTE.forEach(function (row, j) { for (var i = 0; i < row.length; i++) if (row[i] === '#') px(c, x + i, y + j, 1, 1, col); }); }
-    function spark(c, x, y, age) {
-      var s = age < 60 ? 3 : age < 120 ? 6 : 8, col = age < 120 ? '#fff3c4' : '#f3c96a';
-      for (var i = -s; i <= s; i++) { px(c, x + i, y, 1, 1, col); px(c, x, y + i, 1, 1, col); }
-      var d = Math.round(s * 0.6);
-      for (var j = 1; j <= d; j++) { px(c, x + j, y + j, 1, 1, '#e06a4f'); px(c, x - j, y - j, 1, 1, '#e06a4f'); px(c, x + j, y - j, 1, 1, '#e06a4f'); px(c, x - j, y + j, 1, 1, '#e06a4f'); }
-    }
-
-    function render() {
-      ctx.imageSmoothingEnabled = false;
-      if (stagePhoto === false) ctx.drawImage(bg, 0, 0, bg.width, bg.height, 0, 0, W, H);  // 備援：舊的 canvas 巷口
-      else ctx.clearRect(0, 0, W, H);
-      notes.forEach(function (n) { drawNote(ctx, Math.round(n.x), Math.round(n.y), n.col); });
-      shadow(ctx, L.x, shadowW(SIDE.L)); shadow(ctx, R.x, shadowW(SIDE.R));
-      drawFighter(ctx, L, SIDE.L);
-      drawFighter(ctx, R, SIDE.R);
-      fx.forEach(function (e) { if (e.type === 'spark') spark(ctx, e.x, e.y, e.age); });
-    }
-
-    /* ----- DOM overlays ----- */
-    function clearFx() { $('arenaFx').textContent = ''; }
-    function pop(text, x, y) {
-      var s = el('span', 'vs-pop', text);
-      s.style.left = (x / W * 100) + '%'; s.style.top = (y / H * 100) + '%';
-      $('arenaFx').appendChild(s);
-      setTimeout(function () { s.remove(); }, 750);
-    }
-    function banner(en, zh) {
-      var fxl = $('arenaFx');
-      var old = fxl.querySelector('.vs-banner'); if (old) old.remove();
-      if (!en) return;
-      var b = el('div', 'vs-banner is-in');
-      b.appendChild(el('span', 'vs-banner__en', en));
-      if (zh) b.appendChild(el('span', 'vs-banner__zh', zh));
-      fxl.appendChild(b);
-    }
-
-    /* ----- simulation ----- */
-    var GAP = 40;
-    function update(dt) {
-      st.t += dt;
-      [L, R].forEach(function (f) {
-        f.flash = Math.max(0, f.flash - dt);
-        if (f.kb) { var m = f.kb * Math.min(1, dt / 90); f.x += m; f.kb -= m; if (Math.abs(f.kb) < 0.3) f.kb = 0; }
-      });
-      notes.forEach(function (n) { n.y -= dt * 0.012; n.x += Math.sin((n.y + n.s) / 6) * 0.15; });
-      notes = notes.filter(function (n) { return n.y > GY - 70; });
-      if (Math.random() < dt / 1600 && notes.length < 3) notes.push({ x: rnd(W * 0.3, W * 0.7), y: GY - 34, s: rnd(0, 20), col: Math.random() < .5 ? '#ffd21f' : '#fff4cf' });
-      fx.forEach(function (e) { e.age += dt; });
-      fx = fx.filter(function (e) { return e.age < 180; });
-
-      var walkAnim = function (f) { f.frame = (f.frame + dt / 140) % 4; };
-      var idleAnim = function (f) { f.frame = (f.frame + dt / 380) % 4; };
-
-      if (st.phase === 'waiting' || st.phase === 'done') {
-        L.pose = R.pose = 'idle';
-      } else if (st.phase === 'intro') {
-        L.pose = R.pose = 'idle'; idleAnim(L); idleAnim(R);
-        if (st.t > 1500) { banner(null); st.phase = 'approach'; st.t = 0; }
-      } else if (st.phase === 'approach') {
-        L.pose = R.pose = 'walk'; walkAnim(L); walkAnim(R);
-        var mid = (L.x + R.x) / 2;
-        if (R.x - L.x > GAP) { L.x += dt * 0.03; R.x -= dt * 0.03; }
-        else { st.phase = 'fight'; st.t = 0; st.next = 350; L.pose = R.pose = 'idle'; }
-        void mid;
-      } else if (st.phase === 'fight') {
-        if (mode === 'auto') tickTimer(dt);
-        var a = st.atk;
-        if (!a) {
-          // drift back toward spacing
-          [L, R].forEach(function (f) { f.pose = 'idle'; idleAnim(f); });
-          var gap = R.x - L.x;
-          if (gap > GAP + 2) { L.x += dt * 0.02; R.x -= dt * 0.02; L.pose = R.pose = 'walk'; walkAnim(L); walkAnim(R); }
-          if (st.t > st.next) {
-            var who = (st.lastAtk === 'L' ? Math.random() < 0.7 : Math.random() < 0.3) ? 'R' : 'L';
-            st.atk = { who: who, t: 0, hit: false };
-            st.lastAtk = who;
-          }
-        } else {
-          a.t += dt;
-          var A = a.who === 'L' ? L : R, D = a.who === 'L' ? R : L, dir = a.who === 'L' ? 1 : -1;
-          if (a.t < 110) { A.x += dir * dt * 0.06; A.pose = 'walk'; walkAnim(A); }
-          else if (a.t < 300) { A.pose = 'punch'; }
-          else { A.pose = 'idle'; }
-          if (!a.hit && a.t >= 140) {
-            a.hit = true;
-            var dmg = Math.round(rnd(7, 14));
-            D.hp = Math.max(0, D.hp - dmg);
-            D.flash = 140; D.kb = dir * 9;
-            var hx = D.x - dir * Math.round(halfW(a.who === 'L' ? SIDE.R : SIDE.L) * 0.8), hy = GY - 20;
-            fx.push({ type: 'spark', x: Math.round(hx), y: hy, age: 0 });
-            pop(POPS[(Math.random() * POPS.length) | 0], hx, hy - 16);
-            setHP(false);
-          }
-          if (a.t >= 420) { st.atk = null; st.t = 0; st.next = rnd(500, 950); }
-        }
-        var hl = halfW(SIDE.L), hr = halfW(SIDE.R);
-        L.x = Math.max(hl + 4, Math.min(W - hr - 44, L.x)); R.x = Math.max(hl + 44, Math.min(W - hr - 4, R.x));
-        if (R.x - L.x < 30) { var push = (30 - (R.x - L.x)) / 2; L.x -= push; R.x += push; }
-        if (mode === 'auto') {
-          if (!st.atk && (L.hp <= 0 || R.hp <= 0 || st.timer <= 0)) finish();
-        } else if (!st.atk && (L.hp <= 0 || R.hp <= 0)) {
-          // 音樂模式：歌還沒完就有人見底 → 兩邊回滿，繼續打到歌放完
-          L.hp = R.hp = 100; setHP(false);
-          pop('安可！', (L.x + R.x) / 2, GY - 58);
-        }
-      } else if (st.phase === 'finish') {
-        // 兩個一起開心跳
-        var ph = st.t / 160;
-        L.jump = Math.max(0, Math.sin(ph) * 8); R.jump = Math.max(0, Math.sin(ph + 1.2) * 8);
-        L.pose = 'cheer'; R.pose = 'cheer'; idleAnim(L); idleAnim(R);
-        if (st.t > 2800) {
-          L.jump = R.jump = 0;
-          if (mode === 'auto') { st.track = (st.track + 1) % Math.max(1, (collab.songs || []).length); restart(); }
-          else { st.phase = 'done'; L.pose = 'idle'; R.pose = 'idle'; banner(null); prompt(PROMPT_AGAIN); }
-        }
-      }
-    }
-    function tickTimer(dt) {
-      st.tick += dt;
-      while (st.tick >= 300 && st.timer > 0) { st.tick -= 300; st.timer--; setTimer(); }
-    }
-    function finish() {
-      st.phase = 'finish'; st.t = 0; st.atk = null;
-      banner('DUET!', '合奏完成！');
-      // 合奏完成＝兩邊一起回滿
-      setTimeout(function () { if (st.phase === 'finish') { L.hp = R.hp = 100; setHP(false); } }, 500);
-    }
-    function restart() {
-      reset();
-      st.phase = 'intro';
-      banner('TRACK ' + String(st.track + 1).padStart(2, '0'), '準備⋯⋯開唱！');
-    }
-
-    /* ----- 跟音樂綁在一起 ----- */
-    // m = { playing, pos(ms), dur(ms), ended }（由 Music 的 playback_update 換算）
-    function music(m) {
-      if (m.dur) { mus.dur = m.dur; mus.pos = m.pos || 0; mus.at = performance.now(); }
-      var wasPlaying = mus.playing;
-      mus.playing = !!m.playing;
-      if (mode !== 'music' || !started) return;
-      if (m.ended) {
-        mus.playing = false; setPaused(false); prompt(null);
-        if (st.phase !== 'finish' && st.phase !== 'done') finish();
-      } else if (m.playing) {
-        if (st.phase === 'finish' || st.phase === 'done') { reset(); }   // 放完又按播放＝新的一局
-        setPaused(false); prompt(null);
-        if (st.phase === 'waiting') restart();
-      } else if (wasPlaying || m.buffering) {
-        setPaused(st.phase !== 'waiting');   // 暫停＝整個畫面定格
-      }
-      setTimer();
-      if (REDUCED) { if (L) placeStatic(); render(); }
-    }
-    function newTrack(i) {
-      if (st) st.track = i; else st = { track: i };
-      mus = { playing: false, pos: 0, dur: 0, at: 0, track: i };
-      lastTimerText = '';
-      if (!started) return;
-      reset();
-      setPaused(false);
-      if (mode === 'music') prompt(PROMPT_START);
-      else restart();
-      if (REDUCED) { placeStatic(); render(); }
-    }
-    function setMode(m) {
-      if (mode === m) return;
-      mode = m;
-      prompt(null); setPaused(false);
-      if (!started) return;
-      reset();
-      if (mode === 'auto') {
-        if (REDUCED) { placeStatic(); render(); return; }
-        restart();
-        if (!running) { running = true; last = 0; raf = requestAnimationFrame(loop); }
-      }
-    }
-    function placeStatic() { L.x = Math.round(W / 2 - 28); R.x = Math.round(W / 2 + 30); L.pose = 'idle'; R.pose = 'idle'; }
-
-    // 選填角色圖：讀進來 → 純色背景從四邊去掉 → 縮成舞台用的高度（硬邊）
-    function loadFighterSprite(url, targetH, flip) {
-      if (!url) return Promise.resolve(null);
-      return new Promise(function (res) {
+    /* ----- 角色 ----- */
+    // 角色圖讀進來 → 純色背景從四邊去掉 → （鏡像對戰左邊那隻）換 2P 色 → 另做一張全白剪影（被打閃白用）
+    function prepSprite(url, recolor) {
+      var key = url + (recolor ? '#2p' : '');
+      if (spriteCache[key]) return spriteCache[key];
+      return (spriteCache[key] = new Promise(function (res) {
         var im = new Image();
         im.onload = function () {
           try {
-            var w0 = im.naturalWidth, h0 = im.naturalHeight;
-            var src = document.createElement('canvas'); src.width = w0; src.height = h0;
+            var w = im.naturalWidth, h = im.naturalHeight;
+            var src = document.createElement('canvas'); src.width = w; src.height = h;
             var g = src.getContext('2d'); g.drawImage(im, 0, 0);
-            try { keyOutBackground(g, w0, h0); } catch (e) { /* 跨網域圖：保持原樣 */ }
-            var th = targetH, tw = Math.max(1, Math.round(w0 * th / h0));
-            var mid = document.createElement('canvas'); mid.width = tw * 4; mid.height = th * 4;
-            var mg = mid.getContext('2d'); mg.imageSmoothingEnabled = true; mg.imageSmoothingQuality = 'high';
-            mg.drawImage(src, 0, 0, tw * 4, th * 4);
-            var out = document.createElement('canvas'); out.width = tw; out.height = th;
-            var og = out.getContext('2d'); og.imageSmoothingEnabled = true; og.imageSmoothingQuality = 'high';
-            if (flip) { og.translate(tw, 0); og.scale(-1, 1); }
-            og.drawImage(mid, 0, 0, tw, th);
-            try {
-              var d = og.getImageData(0, 0, tw, th), p = d.data;
-              for (var i = 3; i < p.length; i += 4) p[i] = p[i] > 120 ? 255 : 0;
-              og.putImageData(d, 0, 0);
-            } catch (e) {}
-            res(out);
+            try { keyOutBackground(g, w, h); } catch (e) { /* 跨網域圖：保持原樣 */ }
+            if (recolor) recolor2P(g, w, h);
+            var white = document.createElement('canvas'); white.width = w; white.height = h;
+            var wg = white.getContext('2d'); wg.drawImage(src, 0, 0);
+            wg.globalCompositeOperation = 'source-atop'; wg.fillStyle = '#fff8e0'; wg.fillRect(0, 0, w, h);
+            res({ src: src, white: white, sw: w, sh: h });
           } catch (e) { res(null); }
         };
         im.onerror = function () { res(null); };
         im.src = url;
-      });
+      }));
     }
     function keyOutBackground(g, w, h) {
       var d = g.getImageData(0, 0, w, h), p = d.data;
@@ -1080,34 +793,298 @@
       }
       g.putImageData(d, 0, 0);
     }
+    // 2P 色：皮膚不動；白衣服染淺藍；其他有顏色的地方（頭髮、褲子…）色相轉 180°
+    function recolor2P(g, w, h) {
+      try {
+        var d = g.getImageData(0, 0, w, h), p = d.data;
+        for (var i = 0; i < p.length; i += 4) {
+          if (!p[i + 3]) continue;
+          var r = p[i] / 255, gg = p[i + 1] / 255, b = p[i + 2] / 255;
+          var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, hh = 0, s2 = 0;
+          if (mx !== mn) {
+            var dd = mx - mn; s2 = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+            hh = mx === r ? (gg - b) / dd + (gg < b ? 6 : 0) : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; hh /= 6;
+          }
+          if (l > 0.68 && s2 < 0.3) {          // 白／淺色衣服 → 淺藍
+            p[i] = Math.round(p[i] * 0.55 + 120 * 0.45); p[i + 1] = Math.round(p[i + 1] * 0.55 + 175 * 0.45); p[i + 2] = Math.round(p[i + 2] * 0.55 + 235 * 0.45);
+            continue;
+          }
+          if (hh > 0.015 && hh < 0.13 && l > 0.5 && s2 > 0.25) continue;   // 皮膚
+          if (s2 < 0.08) continue;             // 黑線、灰
+          hh = (hh + 0.5) % 1; s2 = Math.min(1, s2 * 1.15);
+          var q = l < .5 ? l * (1 + s2) : l + s2 - l * s2, pp = 2 * l - q;
+          var f2 = function (t) { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? pp + (q - pp) * 6 * t : t < .5 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; };
+          p[i] = Math.round(f2(hh + 1 / 3) * 255); p[i + 1] = Math.round(f2(hh) * 255); p[i + 2] = Math.round(f2(hh - 1 / 3) * 255);
+        }
+        g.putImageData(d, 0, 0);
+      } catch (e) {}
+    }
+
+    // srcFacesRight：這張圖原本面向右嗎；faceRight：在舞台上要面向右嗎（左邊 true、右邊 false）
+    function spriteSide(s, faceRight, srcFacesRight) {
+      return { kind: 'sprite', s: s, h: CHAR_H, w: Math.round(s.sw * CHAR_H / s.sh), faceRight: faceRight, mirror: faceRight !== srcFacesRight };
+    }
+    function personSide(faceRight, headCanvas, shirt) {
+      return { kind: 'person', head: headCanvas, shirt: shirt, w: Math.round(20 * PERSON_SCALE), h: CHAR_H, faceRight: faceRight };
+    }
+
+    // 待機呼吸：上下 1px（跟著對打時鐘走，暫停時一起停）
+    function bobOf(f) { return st && (st.phase === 'fight' || st.phase === 'waiting') ? (Math.sin(st.clock / 520 + f.ph) > 0.2 ? 1 : 0) : 0; }
+
+    function drawSprite(c, f, side) {
+      c.save();
+      c.translate(Math.round(f.x), GY - bobOf(f));
+      if (f.lean) c.rotate(f.lean);                 // 被打後仰（以腳底為軸）
+      if (side.mirror) c.scale(-1, 1);
+      c.drawImage(f.flash > 0 ? side.s.white : side.s.src, -side.w / 2, -side.h, side.w, side.h);
+      c.restore();
+    }
+
+    // 畫素小人＋頭像（原生面向左；沒有角色圖的歌手用）
+    function drawPerson(c, f, side, footY) {
+      var tmp = document.createElement('canvas'); tmp.width = 48; tmp.height = 52;
+      var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
+      var ox = 24, oy = 50, shirt = side.shirt, head = side.head;
+      function r(x, y, w, h, col) { t.fillStyle = col; t.fillRect(ox + x, oy + y, w, h); }
+      var bob = bobOf(f) ? -1 : 0;
+      r(-5, -11, 4, 10, pants); r(1, -11, 4, 10, pants);
+      r(-7, -2, 6, 2, '#2a1f12'); r(1, -2, 6, 2, '#2a1f12');
+      r(-8, -24 + bob, 16, 14, '#2a1f12'); r(-7, -23 + bob, 14, 12, shirt);
+      r(-7, -23 + bob, 14, 2, 'rgba(255,255,255,.25)');
+      r(5, -22 + bob, 4, 9, '#2a1f12'); r(6, -21 + bob, 2, 7, shirt);
+      if (f.pose === 'punch') {
+        r(-20, -21 + bob, 14, 4, '#2a1f12'); r(-19, -20 + bob, 12, 2, shirt);
+        r(-24, -23 + bob, 6, 7, '#2a1f12'); r(-23, -22 + bob, 4, 5, '#e8c39a');
+      } else {
+        r(-11, -22 + bob, 4, 9, '#2a1f12'); r(-10, -21 + bob, 2, 7, shirt);
+        r(-12, -14 + bob, 5, 4, '#2a1f12'); r(-11, -13 + bob, 3, 2, '#e8c39a');
+      }
+      var hx = ox - 9, hy = oy - 43 + bob;
+      t.fillStyle = '#2a1f12'; t.fillRect(hx, hy, 18, 18);
+      if (head) t.drawImage(head, hx + 1, hy + 1, 16, 16);
+      r(-9, -45 + bob, 18, 2, '#2a1f12');
+      r(-11, -37 + bob, 3, 7, '#2a1f12'); r(-10, -36 + bob, 1, 5, '#b8801f');
+      r(8, -37 + bob, 3, 7, '#2a1f12'); r(9, -36 + bob, 1, 5, '#b8801f');
+      if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 48, 52); }
+      c.save();
+      c.translate(Math.round(f.x), footY == null ? GY : footY);
+      if (f.lean) c.rotate(f.lean);
+      c.scale((side.faceRight ? -1 : 1) * PERSON_SCALE, PERSON_SCALE);
+      c.drawImage(tmp, -ox, -oy);
+      c.restore();
+    }
+    function drawFighter(c, f, side) { if (side.kind === 'sprite') drawSprite(c, f, side); else drawPerson(c, f, side); }
+
+    function shadow(c, x, w) { c.fillStyle = 'rgba(20,12,16,.42)'; c.fillRect(Math.round(x - w / 2), GY - 1, w, 3); c.fillRect(Math.round(x - w / 2) + 3, GY + 2, w - 6, 1); }
+    function spark(c, x, y, age) {
+      var s = age < 60 ? 3 : age < 120 ? 6 : 8, col = age < 120 ? '#fff3c4' : '#f3c96a';
+      for (var i = -s; i <= s; i++) { px(c, x + i, y, 1, 1, col); px(c, x, y + i, 1, 1, col); }
+      var d = Math.round(s * 0.6);
+      for (var j = 1; j <= d; j++) { px(c, x + j, y + j, 1, 1, '#e06a4f'); px(c, x - j, y - j, 1, 1, '#e06a4f'); px(c, x + j, y - j, 1, 1, '#e06a4f'); px(c, x - j, y + j, 1, 1, '#e06a4f'); }
+    }
+
+    function render() {
+      ctx.setTransform(S, 0, 0, S, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      if (stagePhoto === false) ctx.drawImage(bg, 0, 0, bg.width, bg.height, 0, 0, W, H);  // 備援：舊的 canvas 巷口
+      else ctx.clearRect(0, 0, W, H);
+      shadow(ctx, L.x, Math.round(SIDE.L.w * 0.8)); shadow(ctx, R.x, Math.round(SIDE.R.w * 0.8));
+      drawFighter(ctx, L, SIDE.L);
+      drawFighter(ctx, R, SIDE.R);
+      fx.forEach(function (e) { if (e.type === 'spark') spark(ctx, e.x, e.y, e.age); });
+    }
+
+    /* ----- DOM overlays ----- */
+    function clearFx() { $('arenaFx').textContent = ''; }
+    function pop(text, x, y) {
+      var s = el('span', 'vs-pop', text);
+      s.style.left = (x / W * 100) + '%'; s.style.top = (y / H * 100) + '%';
+      $('arenaFx').appendChild(s);
+      setTimeout(function () { s.remove(); }, 750);
+    }
+
+    /* ----- 一局的流程 ----- */
+    function begin() {
+      if (st.phase !== 'waiting') return;
+      st.phase = 'fight';
+      clearTimeout(armTimer);
+      prompt(null); setPaused(false);
+      startAttack('L');                 // 0 延遲：事件一到，左邊歌手馬上出手
+      st.firstAt = nowMs();
+    }
+    function startAttack(who) { st.atk = { who: who, t: 0, hit: false }; }
+
+    function update(dt) {
+      st.clock += dt;
+      [L, R].forEach(function (f) {
+        f.flash = Math.max(0, f.flash - dt);
+        f.push *= Math.exp(-dt / 110); if (Math.abs(f.push) < 0.2) f.push = 0;
+        if (f.leanT > 0) { f.leanT = Math.max(0, f.leanT - dt); f.lean = f.leanDir * 0.17 * Math.sin(Math.PI * f.leanT / 220); } else f.lean = 0;
+        f.lunge = 0; f.pose = 'idle';
+      });
+      fx.forEach(function (e) { e.age += dt; });
+      fx = fx.filter(function (e) { return e.age < 180; });
+      if (st.phase !== 'fight') { L.x = L.home + L.push; R.x = R.home + R.push; return; }
+
+      var remMs = roundMs() - posNow();
+      if (remMs <= 0) { ko(); return; }
+
+      if (REDUCED) {                    // 不動畫：只讓血量跟著時間掉
+        var sec = Math.floor(posNow() / 1000);
+        if (sec !== st.lastHpSec) { st.lastHpSec = sec; R.hp = Math.max(1, Math.round(100 * (1 - frac()))); L.hp = Math.max(90, Math.round(100 - sec * 0.3)); setHP(false); }
+        L.x = L.home; R.x = R.home;
+        return;
+      }
+
+      var a = st.atk;
+      if (a) {
+        a.t += dt;
+        var A = a.who === 'L' ? L : R, D = a.who === 'L' ? R : L, dir = a.who === 'L' ? 1 : -1;
+        A.lunge = dir * LUNGE * Math.sin(Math.PI * Math.min(1, a.t / ATK_MS));
+        A.pose = a.t > 30 && a.t < 200 ? 'punch' : 'idle';
+        if (!a.hit && a.t >= HIT_AT) {
+          a.hit = true;
+          D.flash = 130; D.push += dir * 6; D.leanT = 220; D.leanDir = dir;
+          if (a.who === 'L') {
+            // 耗耗的血：照播放位置換算，一路往 0 掉（0 秒才會真的見底）
+            R.hp = Math.max(1, Math.min(R.hp - 1, Math.round(100 * (1 - frac()))));
+          } else {
+            L.hp = Math.max(86, L.hp - Math.round(rnd(1, 3)));
+          }
+          setHP(false);
+          var hx = Math.round(D.home + D.push - dir * (a.who === 'L' ? SIDE.R : SIDE.L).w * 0.3), hy = GY - Math.round(CHAR_H * 0.62);
+          fx.push({ type: 'spark', x: hx, y: hy, age: 0 });
+          pop(POPS[(Math.random() * POPS.length) | 0], hx, hy - 14);
+          if (!st.firstHitAt) st.firstHitAt = nowMs();
+        }
+        if (a.t >= ATK_MS) {
+          st.atk = null;
+          st.cool = remMs < 2500 || R.hp - 100 * (1 - frac()) > 8 ? rnd(140, 240) : rnd(330, 650);   // 最後兩秒半（或血落後時）連打
+        }
+      } else {
+        st.cool -= dt;
+        // 耗耗的血落後時間太多（例如中間跳轉）→ 一定換歌手出手追上
+        var lag = R.hp - 100 * (1 - frac());
+        if (st.cool <= 0) startAttack(remMs < 2500 || lag > 8 || Math.random() < 0.7 ? 'L' : 'R');
+      }
+      L.x = L.home + L.lunge + L.push;
+      R.x = R.home + R.lunge + R.push;
+    }
+
+    function ko() {
+      if (st.phase === 'ko' || st.phase === 'win') return;
+      st.phase = 'ko'; st.atk = null;
+      L.lunge = R.lunge = 0; L.pose = R.pose = 'idle';
+      R.hp = 0; setHP(false);
+      R.flash = 160; R.leanT = 220; R.leanDir = 1;
+      var hx = Math.round(R.home - SIDE.R.w * 0.3), hy = GY - Math.round(CHAR_H * 0.62);
+      fx.push({ type: 'spark', x: hx, y: hy, age: 0 });
+      lastTimerText = ''; setTimer();
+      $('vsKo').hidden = false;
+      var aw = $('arenaWrap'); aw.classList.remove('is-ko'); void aw.offsetWidth; aw.classList.add('is-ko');
+      render();
+      koTimer = setTimeout(showWin, 800);
+    }
+
+    function showWin() {
+      st.phase = 'win';
+      $('vsKo').hidden = true;
+      var c = collab, hao = (DATA.hao && DATA.hao.name) || '陳則皞';
+      var song = (c.songs || [])[st.track] || {};
+      $('vsWinName').textContent = c.isHao ? hao + ' 2P' : c.name;
+      $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
+      // 勝利角色：左邊那位放大（角色圖直接用原尺寸畫，CSS 縮到舞台高度、硬邊）
+      var wc = $('vsWinChar'), side = SIDE.L, g;
+      if (side.kind === 'sprite') {
+        wc.width = side.s.sw; wc.height = side.s.sh; g = wc.getContext('2d');
+        g.save(); if (side.mirror) { g.translate(side.s.sw, 0); g.scale(-1, 1); } g.drawImage(side.s.src, 0, 0); g.restore();
+      } else {
+        // 畫素小人：畫到 64×72 小畫布，CSS 放大（硬邊）
+        wc.width = 64; wc.height = 72; g = wc.getContext('2d'); g.imageSmoothingEnabled = false;
+        drawPerson(g, { x: 32, flash: 0, lean: 0, pose: 'idle', ph: 0 }, side, 70);
+      }
+      $('vsWin').hidden = false;
+      $('arenaWrap').classList.remove('is-ko');
+    }
+
+    /* ----- 跟音樂綁在一起 ----- */
+    // m = { playing, pos(ms), dur(ms), ended }（由 Music 從 playback_update／playback_started 換算）
+    function music(m) {
+      if (m.dur) mus.dur = m.dur;
+      if (m.pos != null) { mus.pos = m.pos; mus.at = nowMs(); }
+      mus.playing = !!m.playing;
+      if (mode !== 'music' || !started) return;
+      if (st.phase === 'ko' || st.phase === 'win') {
+        // 勝利畫面時又從頭播 → 直接開新的一局
+        if (st.phase === 'win' && m.playing && !m.ended && (m.pos || 0) < 1500) { reset(); begin(); }
+        return;
+      }
+      if (m.ended) { if (st.phase === 'fight') ko(); return; }
+      if (m.playing) { setPaused(false); if (st.phase === 'waiting') begin(); }
+      else if (st.phase === 'fight') setPaused(true);   // 暫停＝定格
+      setTimer();
+    }
+    // 使用者點進播放器（還沒收到事件）：先進「準備」狀態
+    function arm() {
+      if (mode !== 'music' || !started || !st || st.phase !== 'waiting') return;
+      prompt(PROMPT_READY);
+      clearTimeout(armTimer);
+      armTimer = setTimeout(function () { if (st.phase === 'waiting') prompt(PROMPT_START); }, 6000);
+    }
+    function newTrack(i) {
+      if (st) st.track = i; else st = { track: i };
+      mus = { playing: false, pos: 0, dur: 0, at: 0 };
+      lastTimerText = '';
+      if (!started) return;
+      reset();
+      setPaused(false);
+      if (mode === 'music') prompt(PROMPT_START); else startAuto();
+    }
+    function rematch() {
+      mus = { playing: false, pos: 0, dur: mus.dur, at: 0 };
+      lastTimerText = '';
+      reset(); setPaused(false);
+      if (mode === 'music') { prompt(PROMPT_START); Music.reload(); } else startAuto();
+    }
+    // 退回模式：沒有播放事件，自己跑 30 秒
+    function startAuto() {
+      clearTimeout(autoTimer);
+      prompt(null);
+      autoTimer = setTimeout(function () {
+        if (mode !== 'auto' || !started || st.phase !== 'waiting') return;
+        mus = { playing: true, pos: 0, dur: ROUND_MAX, at: nowMs() };
+        begin();
+      }, 1000);
+    }
+    function setMode(m) {
+      if (mode === m) return;
+      mode = m;
+      prompt(null); setPaused(false);
+      if (!started) return;
+      reset();
+      if (mode === 'auto') startAuto();
+    }
 
     function loop(now) {
       if (!running) return;
       var dt = Math.min(64, now - (last || now));
       last = now;
       if (!document.hidden) {
-        var go = mode === 'auto' || mus.playing || st.phase === 'finish';
-        if (go) update(dt);
-        if (mode === 'music') setTimer();
-        render();
+        // 對打中只有「正在播」才往前走；暫停＝整個定格
+        if (st.phase === 'waiting' || st.phase === 'ko' || (st.phase === 'fight' && mus.playing)) update(dt);
+        if (st.phase === 'fight' || st.phase === 'waiting') setTimer();
+        if (st.phase !== 'win') render();
       }
       raf = requestAnimationFrame(loop);
     }
 
-    function loadSprite() {
-      if (sprite) return Promise.resolve();
-      return new Promise(function (res) {
-        var im = new Image();
-        im.onload = function () { sprite = im; res(); };
-        im.onerror = function () { res(); };
-        im.src = SPRITE_URL;
-      });
-    }
-
     function sizeStage() {
       W = MQ_MOBILE && MQ_MOBILE.matches ? 256 : 288;
-      if (cv.width !== W) cv.width = W;
-      if (cv.height !== H) cv.height = H;
+      var dpr = window.devicePixelRatio || 1;
+      var cssW = cv.getBoundingClientRect().width || W;
+      S = Math.max(1, Math.min(6, Math.round(cssW * dpr / W)));
+      if (cv.width !== W * S) cv.width = W * S;
+      if (cv.height !== H * S) cv.height = H * S;
     }
     // 跟 CSS 用同一張圖（電腦 1536、手機 768），先預載確認載得到；載不到就換 canvas 備援
     function loadStage() {
@@ -1120,11 +1097,16 @@
         im.src = url;
       }));
     }
-    if (MQ_MOBILE && MQ_MOBILE.addEventListener) MQ_MOBILE.addEventListener('change', function () {
-      if (!cv) return;
-      sizeStage(); loadStage();
-      if (L) { L.x = Math.min(L.x, W - 40); R.x = Math.min(R.x, W - 28); }
-      if (REDUCED && L) render();
+    var resizeT = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeT);
+      resizeT = setTimeout(function () {
+        if (!cv || !started) return;
+        var oldW = W;
+        sizeStage(); loadStage();
+        if (oldW !== W && L) { var h = homes(); L.home = h[0]; R.home = h[1]; }
+        if (st.phase !== 'win') render();
+      }, 120);
     });
 
     function start(c) {
@@ -1134,33 +1116,30 @@
       sizeStage();
       if (!bg) bg = buildBg();
       collab = c;
-      // 衣服顏色：跟沒照片時的字首方塊錯開，頭跟身體才分得出來
+      var hao = DATA.hao || {};
+      var haoUrl = hao.sprite || HAO_SPRITE_DEFAULT;
+      var haoSrcRight = hao.spriteFlip !== false;   // 見檔頭：hao.spriteFlip 預設 true＝圖面向右，放右邊時翻成面向左
+      var mirror = !!c.isHao;
+      // 沒角色圖的歌手：畫素小人，衣服顏色跟字首方塊錯開
       var faceCol = PALETTE[hash(c.id || c.name) % PALETTE.length];
       var SHIRTS = ['#1f5b8b', '#b83a2a', '#4a8b3a', '#3d83b8', '#8a5a2b'].filter(function (x) { return x !== faceCol; });
-      shirt = SHIRTS[hash(c.id + '/shirt') % SHIRTS.length];
-      head = document.createElement('canvas');
-      drawFace(head, c, 16);
-      var hao = DATA.hao || {};
-      var mirror = !!c.isHao;                       // 選耗耗本人＝鏡像對戰
-      var haoFlipR = hao.spriteFlip !== false;      // 耗耗在右邊：預設把（面向右的）圖翻成面向左
-      var sprL = null, sprR = null;
+      var headL = document.createElement('canvas'); drawFace(headL, c, 16);
       Promise.all([
-        loadSprite(), loadStage(),
-        (mirror ? loadFighterSprite(hao.sprite, 48, !haoFlipR).then(function (x) { return x && hueShift(x, 180); })
-                : loadFighterSprite(c.sprite, 52, c.spriteFlip === true)).then(function (x) { sprL = x; }),
-        loadFighterSprite(hao.sprite, 48, haoFlipR).then(function (x) { sprR = x; })
-      ]).then(function () {
+        loadStage(),
+        prepSprite(haoUrl, false),
+        mirror ? prepSprite(haoUrl, true) : (c.sprite ? prepSprite(c.sprite, false) : Promise.resolve(null))
+      ]).then(function (res) {
         if (collab !== c) return;
-        if (mirror && sprite && !sheet2P) sheet2P = hueShift(sprite, 180);
-        SIDE.L = { kind: sprL ? 'sprite' : (mirror ? 'dog' : 'person'), spr: sprL, sheet: mirror ? sheet2P : null, faceRight: true, glove: '#1f5b8b' };
-        SIDE.R = { kind: sprR ? 'sprite' : 'dog', spr: sprR, sheet: null, faceRight: false, glove: '#b83a2a' };
+        var hs = res[1], ls = res[2];
+        SIDE.R = hs ? spriteSide(hs, false, haoSrcRight) : personSide(false, null, '#b83a2a');
+        SIDE.L = ls ? spriteSide(ls, true, mirror ? haoSrcRight : c.spriteFlip !== true)
+                    : personSide(true, headL, SHIRTS[hash(c.id + '/shirt') % SHIRTS.length]);
+        SIDE.L.side = 'L'; SIDE.R.side = 'R';
         started = true;
         reset();
-        if (REDUCED) placeStatic();
         if (mode === 'music') {
-          if (mus.playing) { restart(); } else prompt(PROMPT_START);
-        } else if (!REDUCED) restart();
-        if (REDUCED) { render(); return; }
+          if (mus.playing) begin(); else prompt(PROMPT_START);
+        } else startAuto();
         running = true; last = 0;
         raf = requestAnimationFrame(loop);
       });
@@ -1170,10 +1149,15 @@
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
       collab = null;
+      clearTimeout(koTimer); clearTimeout(armTimer); clearTimeout(autoTimer);
       if ($('arenaFx')) clearFx();
       prompt(null); setPaused(false);
+      $('vsKo').hidden = true; $('vsWin').hidden = true;
+      $('arenaWrap').classList.remove('is-ko');
     }
-    return { start: start, stop: stop, music: music, newTrack: newTrack, setMode: setMode };
+    // 測試用：量延遲
+    function stats() { return st ? { phase: st.phase, firstAt: st.firstAt || 0, firstHitAt: st.firstHitAt || 0, hpL: L && L.hp, hpR: R && R.hp } : null; }
+    return { start: start, stop: stop, music: music, newTrack: newTrack, setMode: setMode, arm: arm, rematch: rematch, stats: stats };
   })();
 
   /* ---------------- global keys ---------------- */
@@ -1183,6 +1167,16 @@
     else if (currentView === 'select' && lockedId) { e.preventDefault(); unlock(); if (tiles[cursor]) tiles[cursor].focus(); }
   });
   $('vsBack').addEventListener('click', backToSelect);
+  $('vsAgain').addEventListener('click', function () { Fight.rematch(); });
+  $('vsPick').addEventListener('click', backToSelect);
+  // 點進 Spotify 播放器（iframe 拿走焦點）→ 先進「準備」狀態，播放事件一到就 0 延遲開打
+  window.addEventListener('blur', function () {
+    setTimeout(function () {
+      var a = document.activeElement;
+      if (a && a.tagName === 'IFRAME' && $('vsPlayerWrap').contains(a)) Fight.arm();
+    }, 0);
+  });
+  window.__creditsFight = Fight;   // 測試用
   window.addEventListener('popstate', route);
   window.addEventListener('hashchange', route);
 
@@ -1203,7 +1197,7 @@
     if (Array.isArray(hao.songs) && hao.songs.length) {
       var hid = HAO_ID;
       while (LIST.some(function (c) { return c.id === hid; })) hid += '-self';
-      LIST.unshift({ id: hid, name: hao.name || '陳則皞', img: hao.img || null, songs: hao.songs, isHao: true });
+      LIST.unshift({ id: hid, name: hao.name || '陳則皞', img: hao.img || null, sprite: hao.sprite || HAO_SPRITE, songs: hao.songs, isHao: true });
     }
     LIST.forEach(function (c) { BY_ID[c.id] = c; });
     buildSelect();
