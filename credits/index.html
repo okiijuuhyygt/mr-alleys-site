@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>合作對象｜陳則皞的合作歌手與作品｜巷弄故事館 MR. ALLEYS</title>
+<meta name="description" content="製作人陳則皞（巷弄故事館）合作過的歌手與創作者：挑一位，看我們一起做了哪些歌、我在每首歌負責什麼，直接在頁面上試聽。">
+<!-- 2026-11-29 建：/credits/ 合作對象頁（選角＋對戰兩個畫面，同一頁切換）。先不放 sitemap。
+     資料：/data/collabs.json（讀不到就退回 /data/collabs.sample.json），格式見 credits/credits.js 開頭。 -->
+<link rel="canonical" href="https://mralleys.com/credits/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="巷弄故事館 · MR. ALLEYS">
+<meta property="og:title" content="合作對象｜SELECT YOUR DUET">
+<meta property="og:description" content="挑一位合作對象，看我們一起做了哪些歌。">
+<meta property="og:url" content="https://mralleys.com/credits/">
+<meta property="og:image" content="https://mralleys.com/assets/og-image-v8.jpg?v=20261030">
+<meta property="og:locale" content="zh_TW">
+<meta name="theme-color" content="#14100c">
+<link rel="icon" type="image/png" href="/favicon.png?v=20260621d">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20260621d">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/Cubic_11_1.013_R.ttf" as="font" type="font/ttf" crossorigin>
+
+<link rel="stylesheet" href="/css/styles.css?v=20261126h">
+<link rel="stylesheet" href="/credits/credits.css?v=20261129c">
+</head>
+<body class="cr" data-view="select">
+
+<header class="console-bar cr-bar">
+  <div class="console-bar__left">
+    <a class="cr-bar__home" href="/">◀ 巷弄故事館</a>
+  </div>
+  <div class="console-bar__right">
+    <span class="rec-dot" aria-hidden="true"></span>
+    <span class="console-bar__brand">MR. ALLEYS</span>
+    <span class="console-bar__sep">/</span>
+    <span class="console-bar__ver">CREDITS</span>
+  </div>
+</header>
+
+<main class="cr-main">
+
+  <!-- ============ VIEW 1：選角 ============ -->
+  <section class="cr-view cr-select" id="viewSelect" aria-labelledby="selTitle">
+    <div class="cr-head">
+      <span class="section__rule" aria-hidden="true"></span>
+      <h1 class="cr-title" id="selTitle">
+        <span class="cr-title__en">SELECT YOUR DUET</span>
+        <span class="cr-title__zh">合作對象</span>
+      </h1>
+      <p class="cr-count" id="selCount">讀取中…</p>
+    </div>
+
+    <div class="cr-stage">
+      <aside class="cr-panel" id="panel" aria-live="polite"></aside>
+
+      <div class="cr-board">
+        <div class="cr-grid" id="grid" role="group" aria-label="合作對象列表"></div>
+        <div class="cr-strip" id="strip" aria-hidden="true">
+          <span class="cr-strip__arrow">▶</span>
+          <span class="cr-strip__name" id="stripName">—</span>
+          <span class="cr-strip__meta" id="stripMeta"></span>
+        </div>
+        <p class="cr-keys">方向鍵移動・Enter 選定／確認・Esc 取消</p>
+      </div>
+    </div>
+
+    <p class="cr-updated" id="selUpdated"></p>
+  </section>
+
+  <!-- ============ VIEW 2：對戰 ============ -->
+  <section class="cr-view cr-vs" id="viewVs" aria-labelledby="vsTitle" hidden>
+    <h1 class="vs-title" id="vsTitle">陳則皞 × —</h1>
+
+    <div class="vs-cabinet">
+      <div class="vs-arena" id="arenaWrap">
+        <div class="vs-hud">
+          <div class="vs-side vs-side--l">
+            <div class="hp" aria-hidden="true"><div class="hp__trail" id="hpTrailL"></div><div class="hp__fill" id="hpFillL"></div></div>
+            <div class="vs-name" id="vsNameL">陳則皞</div>
+          </div>
+          <div class="vs-timer" id="vsTimer" aria-hidden="true">99</div>
+          <div class="vs-side vs-side--r">
+            <div class="hp" aria-hidden="true"><div class="hp__trail" id="hpTrailR"></div><div class="hp__fill" id="hpFillR"></div></div>
+            <div class="vs-name" id="vsNameR">—</div>
+          </div>
+        </div>
+        <canvas id="arena" width="288" height="192" role="img" aria-label="像素小人對打動畫"></canvas>
+        <div class="vs-fx" id="arenaFx" aria-hidden="true"></div>
+        <div class="vs-prompt" id="vsPrompt" hidden><span class="vs-prompt__arrow" aria-hidden="true">▶</span><span>按下面播放，開打！</span></div>
+      </div>
+      <!-- Spotify 播放器緊貼舞台下方：按播放＝開打（Spotify iFrame API；載不到就退回一般 iframe） -->
+      <div class="vs-player" id="vsPlayerWrap"><div id="vsPlayer"></div></div>
+      <div class="vs-full">
+        <p class="vs-full__note">沒登入 Spotify 只能試聽 30 秒</p>
+        <a class="btn btn--ghost vs-full__btn" id="vsFull" href="https://open.spotify.com/" target="_blank" rel="noopener">在 Spotify 聽完整首 ↗</a>
+      </div>
+    </div>
+
+    <div class="vs-actions">
+      <button type="button" class="btn btn--ghost vs-back" id="vsBack">◀ 重新選角</button>
+      <a class="btn btn--ghost vs-dna" href="https://open.spotify.com/artist/2td4gZxQongsxOty2EnlB5/dna" target="_blank" rel="noopener">在 Spotify 看 SongDNA ↗</a>
+    </div>
+
+    <div class="vs-music">
+      <h2 class="vs-music__head"><span class="vs-music__en">TRACK LIST</span><span class="vs-music__zh" id="vsSongCount">合作曲目</span></h2>
+      <ol class="vs-songs" id="vsSongs"></ol>
+    </div>
+  </section>
+
+  <noscript><p class="cr-noscript">這一頁需要開啟 JavaScript 才能看到合作對象。</p></noscript>
+</main>
+
+<footer class="site-footer cr-foot">
+  <p>© 2026 巷弄故事館 · MR. ALLEYS · 音樂製作 / 詞曲 / 全流程</p>
+</footer>
+
+<script src="/credits/credits.js?v=20261129c" defer></script>
+</body>
+</html>

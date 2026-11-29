@@ -688,6 +688,10 @@
     "courseOnline.trailer": {
       "label": "線上課預購頁（/course-online/）：最上面的課程預告影片（33 秒「動機就是第一句」）",
       "enabled": false
+    },
+    "home.creditsEntry": {
+      "label": "首頁（/）：「已上線」歌單下面的「▶ 合作對象」按鈕（連到 /credits/ 合作對象頁）",
+      "enabled": false
     }
   },
   "_hideOnlineBackup": {
