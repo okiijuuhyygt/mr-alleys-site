@@ -204,6 +204,10 @@ def head(title, desc, url, extra='', image=None):
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
 <link rel="stylesheet" href="/css/blog.css?v=20260904d">
 {extra}</head>'''
+# 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
+GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
+<script data-goatcounter="https://haohao.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>'''
 FOOT = f'<footer class="foot"><a href="/">回首頁</a> ｜ <a href="/blog/">專欄</a> ｜ <a href="/blog/all/">目錄</a></footer>'
 def article_page(p, prev, nxt):
     url = f'{BASE}/blog/{p["id"]}/'
@@ -247,6 +251,7 @@ def article_page(p, prev, nxt):
 </div>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
+{GC}
 </body>
 </html>'''
 # 2026-10-09 耗耗：目錄進得去還是找不到那篇 → 加標題搜尋（只過濾本頁清單，無外部依賴）
@@ -276,6 +281,7 @@ def all_page(posts):
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var q=document.getElementById('q'),none=document.getElementById('qNone'),secs=document.querySelectorAll('.series');q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase(),hit=0;secs.forEach(function(sec){{var n=0;sec.querySelectorAll('li').forEach(function(li){{var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;li.hidden=!ok;if(ok)n++;}});sec.hidden=n===0;hit+=n;}});none.hidden=hit>0;}});}})();</script>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
+{GC}
 </body>
 </html>'''
 
@@ -308,6 +314,7 @@ def index_page(posts):
 </div>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
+{GC}
 </body>
 </html>'''
 
