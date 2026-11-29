@@ -447,7 +447,8 @@
     var roles = haoRoles(c);
     if (roles.length) {
       var rl = el('div', 'cr-panel__roles');
-      // 11/30 00:31 耗耗：「巷弄做了」這種字不要有，直接列標籤
+      // 11/30 00:31 耗耗：「巷弄做了」這種字不要有；00:34：原本的「Hao 負責」改成 Credit（淺色小字）
+      rl.appendChild(el('span', 'cr-panel__roles-label', 'Credit'));
       rl.appendChild(roleChips(roles, 'md'));
       info.appendChild(rl);
     }
