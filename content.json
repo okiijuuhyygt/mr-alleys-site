@@ -691,7 +691,7 @@
     },
     "home.creditsEntry": {
       "label": "首頁（/）：「已上線」歌單下面的「▶ 選歌手」按鈕（連到 /credits/ 選歌手頁）",
-      "enabled": false
+      "enabled": true
     }
   },
   "_hideOnlineBackup": {
