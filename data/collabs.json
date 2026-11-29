@@ -4,6 +4,7 @@
   "name": "陳則皞",
   "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
   "sprite": "/credits/sprites/sprite-hao.png",
+  "fighter": "/credits/sprites/sprite-dog.png",
   "songs": [
    {
     "title": "看netflix電影要搭餐",
@@ -217,40 +218,6 @@
    "sprite": "/credits/sprites/sprite-03.png"
   },
   {
-   "id": "7KIzn3tg67leMQdeRlHmbm",
-   "name": "林語千",
-   "uri": "spotify:artist:7KIzn3tg67leMQdeRlHmbm",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
-   "songs": [
-    {
-     "title": "比例",
-     "trackId": "1X60D10hB8GG91FwNkoV9p",
-     "roles": [
-      "編曲人",
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-04.png"
-  },
-  {
-   "id": "1DFSwnDzWf1sE807qxisKF",
-   "name": "林育儒",
-   "uri": "spotify:artist:1DFSwnDzWf1sE807qxisKF",
-   "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
-   "songs": [
-    {
-     "title": "比例",
-     "trackId": "1X60D10hB8GG91FwNkoV9p",
-     "roles": [
-      "編曲人",
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-05.png"
-  },
-  {
    "id": "5wMtREsw0GNlRNP8KMe1PL",
    "name": "高柔恩",
    "uri": "spotify:artist:5wMtREsw0GNlRNP8KMe1PL",
@@ -407,16 +374,6 @@
      ]
     },
     {
-     "title": "Passerby",
-     "trackId": "0JeezDLnxv4Pulvd50pATy",
-     "roles": [
-      "編曲人",
-      "混音工程師",
-      "錄音室製作人",
-      "母帶後期處理工程師"
-     ]
-    },
-    {
      "title": "桃花醉",
      "trackId": "6LFYNQihRQD6fjJA9O4IlH",
      "roles": [
@@ -432,38 +389,6 @@
     }
    ],
    "sprite": "/credits/sprites/sprite-10.png"
-  },
-  {
-   "id": "0mutKCcWv2TZsuc1LSgdCf",
-   "name": "VVVVV",
-   "uri": "spotify:artist:0mutKCcWv2TZsuc1LSgdCf",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff751590cab3ea83bbbb256e",
-   "songs": [
-    {
-     "title": "發光的人",
-     "trackId": "4x0IylEeWS1EcoI0O6lmdo",
-     "roles": [
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-11.png"
-  },
-  {
-   "id": "6ZR4xjJ1L3NDS46BJDLFlt",
-   "name": "吳佩庭",
-   "uri": "spotify:artist:6ZR4xjJ1L3NDS46BJDLFlt",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027a5f6ee796122f500b9db21b",
-   "songs": [
-    {
-     "title": "發光的人",
-     "trackId": "4x0IylEeWS1EcoI0O6lmdo",
-     "roles": [
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-12.png"
   },
   {
    "id": "50G2WftJaxNYmHGM1428DW",
@@ -605,16 +530,6 @@
      "trackId": "6vbNSwGPLpzwJoSXmQXC5r",
      "roles": [
       "製作人"
-     ]
-    },
-    {
-     "title": "Passerby",
-     "trackId": "0JeezDLnxv4Pulvd50pATy",
-     "roles": [
-      "編曲人",
-      "混音工程師",
-      "錄音室製作人",
-      "母帶後期處理工程師"
      ]
     }
    ],
@@ -888,38 +803,6 @@
    "sprite": "/credits/sprites/sprite-34.png"
   },
   {
-   "id": "5xnNn2FDB4Ko4tS4c5KC8F",
-   "name": "曾英倫",
-   "uri": "spotify:artist:5xnNn2FDB4Ko4tS4c5KC8F",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02044be217a5856e872fa3980a",
-   "songs": [
-    {
-     "title": "Serenade",
-     "trackId": "6YtuGgDY5E2UBFTXstPrYL",
-     "roles": [
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-35.png"
-  },
-  {
-   "id": "6tzAqeAYezC3uc04PkyVil",
-   "name": "張紘譯",
-   "uri": "spotify:artist:6tzAqeAYezC3uc04PkyVil",
-   "img": null,
-   "songs": [
-    {
-     "title": "Serenade",
-     "trackId": "6YtuGgDY5E2UBFTXstPrYL",
-     "roles": [
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-36.png"
-  },
-  {
    "id": "0lwAefDQY5JUMcnJOuLE1V",
    "name": "未知過敏原 Unknown Allergies",
    "uri": "spotify:artist:0lwAefDQY5JUMcnJOuLE1V",
@@ -934,38 +817,6 @@
     }
    ],
    "sprite": "/credits/sprites/sprite-37.png"
-  },
-  {
-   "id": "3U73ClGpW7JUMcYLIE8TWY",
-   "name": "陳怡萱",
-   "uri": "spotify:artist:3U73ClGpW7JUMcYLIE8TWY",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a855a30e9c9020d2ceca2ea2",
-   "songs": [
-    {
-     "title": "模糊",
-     "trackId": "26pHydVXgZHFMbzlQl0n3N",
-     "roles": [
-      "巷弄故事館製作"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-38.png"
-  },
-  {
-   "id": "6jy719zdjdpgko3lPTeU8G",
-   "name": "黃楷翔",
-   "uri": "spotify:artist:6jy719zdjdpgko3lPTeU8G",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a855a30e9c9020d2ceca2ea2",
-   "songs": [
-    {
-     "title": "模糊",
-     "trackId": "26pHydVXgZHFMbzlQl0n3N",
-     "roles": [
-      "巷弄故事館製作"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-39.png"
   },
   {
    "id": "6EtIJfcOh0PKuFM6FlepiZ",
@@ -1087,6 +938,130 @@
     }
    ],
    "sprite": "/credits/sprites/sprite-46.png"
+  },
+  {
+   "id": "team-7KIzn3-1DFSwn",
+   "name": "林語千＋林育儒",
+   "team": true,
+   "members": [
+    {
+     "id": "7KIzn3tg67leMQdeRlHmbm",
+     "name": "林語千",
+     "uri": "spotify:artist:7KIzn3tg67leMQdeRlHmbm",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
+     "sprite": "/credits/sprites/sprite-04.png"
+    },
+    {
+     "id": "1DFSwnDzWf1sE807qxisKF",
+     "name": "林育儒",
+     "uri": "spotify:artist:1DFSwnDzWf1sE807qxisKF",
+     "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02644148dacc3262d4da69fb62",
+     "sprite": "/credits/sprites/sprite-05.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "比例",
+     "trackId": "1X60D10hB8GG91FwNkoV9p",
+     "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "team-0mTFM2-2dHCuf",
+   "name": "雷仔＋MIChelle 米咻",
+   "team": true,
+   "members": [
+    {
+     "id": "0mTFM2tZjpuMTe5oQH4cox",
+     "name": "雷仔",
+     "uri": "spotify:artist:0mTFM2tZjpuMTe5oQH4cox",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab676161000051748b1de8d6b2a0000bf2bfe6bb",
+     "sprite": "/credits/sprites/sprite-10.png"
+    },
+    {
+     "id": "2dHCufszvpX2fZAf435Etw",
+     "name": "MIChelle 米咻",
+     "uri": "spotify:artist:2dHCufszvpX2fZAf435Etw",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174c325f9544192eef9ca585442",
+     "sprite": "/credits/sprites/sprite-20.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "Passerby",
+     "trackId": "0JeezDLnxv4Pulvd50pATy",
+     "roles": [
+      "編曲人",
+      "混音工程師",
+      "錄音室製作人",
+      "母帶後期處理工程師"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "team-0mutKC-6ZR4xj",
+   "name": "VVVVV＋吳佩庭",
+   "team": true,
+   "members": [
+    {
+     "id": "0mutKCcWv2TZsuc1LSgdCf",
+     "name": "VVVVV",
+     "uri": "spotify:artist:0mutKCcWv2TZsuc1LSgdCf",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02ff751590cab3ea83bbbb256e",
+     "sprite": "/credits/sprites/sprite-11.png"
+    },
+    {
+     "id": "6ZR4xjJ1L3NDS46BJDLFlt",
+     "name": "吳佩庭",
+     "uri": "spotify:artist:6ZR4xjJ1L3NDS46BJDLFlt",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e027a5f6ee796122f500b9db21b",
+     "sprite": "/credits/sprites/sprite-12.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "發光的人",
+     "trackId": "4x0IylEeWS1EcoI0O6lmdo",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "team-5xnNn2-6tzAqe",
+   "name": "曾英倫＋張紘譯",
+   "team": true,
+   "members": [
+    {
+     "id": "5xnNn2FDB4Ko4tS4c5KC8F",
+     "name": "曾英倫",
+     "uri": "spotify:artist:5xnNn2FDB4Ko4tS4c5KC8F",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02044be217a5856e872fa3980a",
+     "sprite": "/credits/sprites/sprite-35.png"
+    },
+    {
+     "id": "6tzAqeAYezC3uc04PkyVil",
+     "name": "張紘譯",
+     "uri": "spotify:artist:6tzAqeAYezC3uc04PkyVil",
+     "img": null,
+     "sprite": "/credits/sprites/sprite-36.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "Serenade",
+     "trackId": "6YtuGgDY5E2UBFTXstPrYL",
+     "roles": [
+      "製作人"
+     ]
+    }
+   ]
   }
  ]
 }

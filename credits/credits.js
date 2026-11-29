@@ -8,6 +8,8 @@
  *       { "id": "網址用的短代號（英數、-）", "name": "顯示名稱", "uri": "spotify:artist:…",
  *         "img": "https://i.scdn.co/image/…"（沒有就 null）,
  *         "songs": [ { "title": "歌名", "trackId": "22 字的 Spotify track id", "roles": ["編曲", "製作人"] } ] } ] }
+ *   組隊（合唱）：{ "id": "team-…", "name": "A＋B", "team": true, "members": [ {id,name,uri,img,sprite}, {…} ], "songs": […] }
+ *     頂層沒有 sprite，畫面用 members 的 sprite：格子放兩顆頭、對戰左邊站兩個人輪流出拳（共用一條血）。
  *   roles＝陳則皞在這首歌負責什麼。選歌手格子：第一格是耗耗本人（有 hao.songs 才出現，網址 #vs/hao），
  *   其他歌手依「合作首數多→少」排，同數照檔案順序。統計「幾位歌手・幾首歌」含耗耗，歌（trackId＋歌名）不重複算。
  *
@@ -24,7 +26,8 @@
  *   哪個先到就用哪個；點進播放器時先進「準備」）、暫停＝定格。一局固定 30 秒（歌比 30 秒短就用歌長），倒數跟著播放位置走。
  *   劇本：右邊陳則皞被打到沒血，0 秒 K.O. → 0.8 秒後切勝利畫面（左邊歌手 WIN!；鏡像對戰＝陳則皞 2P WIN!）。
  *   iFrame API 載不到／出錯 → 退回純 iframe ＋ 對打自己跑一個 30 秒時鐘。
- *   角色：右邊陳則皞用 hao.sprite（沒填就用 /credits/sprites/sprite-hao.png）；歌手有 sprite 用 sprite，沒有用畫素小人＋頭像。
+ *   角色：對戰右邊（被打的那方）用 hao.fighter（狗狗，2026-11-29 耗耗：女歌手貼身打他本人有奇怪的侵犯感）；
+ *     沒填 hao.fighter 才用 hao.sprite。選歌手格第一格、鎖定面板、鏡像對戰左邊的 2P 仍用 hao.sprite（他本人）；歌手有 sprite 用 sprite，沒有用畫素小人＋頭像。
  *
  * 兩個畫面同一頁：#（選歌手）／#vs/<id>（對戰）。用 history.pushState，瀏覽器上一頁會回到選歌手。
  * 不自動播任何聲音；prefers-reduced-motion 時對戰畫面停在靜態姿勢。
@@ -80,6 +83,7 @@
   // 血條等窄處用的短名：名字裡有中文就只取中文那段（「未知過敏原 Unknown Allergies」→「未知過敏原」、「MIChelle 米咻」→「米咻」）
   function shortName(name) {
     name = String(name || '');
+    if (name.indexOf('＋') >= 0) return name.split('＋').map(shortName).join('＋');   // 組隊：每個人各取短名
     var parts = name.split(/\s+/).filter(Boolean), cjk = parts.filter(function (t) { return /[\u3400-\u9fff]/.test(t); });
     return cjk.length && cjk.length < parts.length ? cjk.join(' ') : name;
   }
@@ -112,6 +116,12 @@
   function prepFace(c) {
     if (FACES[c.id]) return FACES[c.id];
     var f = { img: null, cors: false };
+    if (c.team && c.members && c.members.length) {
+      // 組隊：等每個成員的頭像都準備好
+      f.team = true;
+      f.ready = Promise.all(c.members.map(function (m) { return prepFace(m).ready; })).then(function () { f.img = true; return f; });
+      FACES[c.id] = f; return f;
+    }
     if (c.sprite) {
       // 有畫素角色圖：頭像一律從角色圖裁頭部（不用 Spotify 照片）
       f.ready = loadImg(c.sprite, false).then(function (im) {
@@ -159,6 +169,21 @@
   // 畫成 n×n 的小像素臉；放大交給 CSS image-rendering: pixelated
   function drawFace(canvas, c, n) {
     var f = FACES[c.id];
+    if (c.team && c.members) {
+      // 組隊格：左右各半，每半放一位的頭（取臉偏右的那一條，角色都面向右）
+      var a = c.members[0], b = c.members[1] || c.members[0];
+      var ta = document.createElement('canvas'), tb = document.createElement('canvas');
+      drawFace(ta, a, 24); drawFace(tb, b, 24);
+      var S2 = Math.max(48, ta.width, tb.width) & ~1, half = S2 / 2;
+      canvas.width = canvas.height = S2;
+      var tc = canvas.getContext('2d'); tc.imageSmoothingEnabled = false;
+      [[ta, 0], [tb, half]].forEach(function (p) {
+        var src = p[0], sw = src.width;
+        tc.drawImage(src, Math.round(sw * 0.3), 0, Math.round(sw / 2), sw, p[1], 0, half, S2);
+      });
+      tc.fillStyle = '#2a1f12'; tc.fillRect(half - 1, 0, 2, S2);   // 中間分隔線
+      return;
+    }
     if (f && f.img && f.sprite) {
       // 角色圖頭部：原尺寸畫（不重新取樣），交給 CSS 硬邊縮放
       var k = f.crop, sz = k[2];
@@ -248,7 +273,9 @@
     var nSongs = Object.keys(songs).length;
     var cnt = $('selCount');
     cnt.textContent = '';
-    cnt.appendChild(el('b', null, String(LIST.length)));
+    // 「幾位歌手」數的是人：組隊算成員數
+    var people = LIST.reduce(function (n, c) { return n + (c.team && c.members ? c.members.length : 1); }, 0);
+    cnt.appendChild(el('b', null, String(people)));
     cnt.appendChild(document.createTextNode('位歌手・'));
     cnt.appendChild(el('b', null, String(nSongs)));
     cnt.appendChild(document.createTextNode('首歌'));
@@ -372,12 +399,16 @@
     drawFace(cv, c, 32);
     prepFace(c).ready.then(function (f) { if (f.img && cv.isConnected) drawFace(cv, c, 32); });
     face.appendChild(cv);
-    if (c.sprite) {
-      // 電腦：面板放全身角色圖；手機面板小，只放頭（CSS 切換）
-      var body = el('img', 'cr-panel__body');
-      body.alt = ''; body.decoding = 'async';
-      body.src = c.sprite;
-      face.appendChild(body);
+    var bodies = c.team && c.members ? c.members.map(function (m) { return m.sprite; }).filter(Boolean) : (c.sprite ? [c.sprite] : []);
+    if (bodies.length) {
+      // 電腦：面板放全身角色圖（組隊放兩個人）；手機面板小，只放頭（CSS 切換）
+      var bw = el('div', 'cr-panel__bodies' + (bodies.length > 1 ? ' is-duo' : ''));
+      bodies.forEach(function (src) {
+        var body = el('img', 'cr-panel__body');
+        body.alt = ''; body.decoding = 'async'; body.src = src;
+        bw.appendChild(body);
+      });
+      face.appendChild(bw);
       face.classList.add('has-body');
     }
 
@@ -674,7 +705,7 @@
     var stagePhoto = null, stageTried = {};   // stagePhoto=false → 圖載不到，改畫 canvas 備援背景
     var cv, ctx, bg = null, raf = 0, last = 0, running = false, started = false;
     var collab = null, pants = '#2a1f12';
-    var L, R, st, fx = [];
+    var L, R, L2 = null, st, fx = [];   // L2＝組隊時左邊第二位（共用 L 的血條）
     var POPS = ['POW!', 'BAM!', 'WHAM!', 'BONK!', 'SMACK!', 'THUD!'];   // 2026-11-29 耗耗：打擊字改英文
     var ROUND_MAX = 30000;           // 一局 30 秒
     var CHAR_H = 58;                 // 角色高（邏輯像素）：比背景機車高一半多一點，兩人一樣高
@@ -684,7 +715,7 @@
     var mode = 'music';
     var mus = { playing: false, pos: 0, dur: 0, at: 0 };
     var PROMPT_START = '按下面播放，開打！', PROMPT_READY = '準備⋯⋯';
-    var SIDE = { L: null, R: null };
+    var SIDE = { L: null, R: null, L2: null };
     var lastTimerText = '', armTimer = 0, koTimer = 0, autoTimer = 0;
     var spriteCache = {};
     var nowMs = function () { return performance.now(); };
@@ -694,15 +725,19 @@
     function posNow() { return Math.max(0, mus.pos + (mus.playing ? nowMs() - mus.at : 0)); }
     function frac() { return Math.min(1, posNow() / roundMs()); }
 
+    // 兩人之間留一段空（看起來是對打、不是貼身），出拳時再衝過去
     function homes() {
-      var gap = Math.round((SIDE.L.w + SIDE.R.w) * 0.36) + 8;
-      return [Math.round(W / 2 - gap / 2), Math.round(W / 2 + gap / 2)];
+      var gap = Math.round((SIDE.L.w + SIDE.R.w) * 0.55) + 14;
+      LUNGE = Math.max(11, gap - Math.round((SIDE.L.w + SIDE.R.w) * 0.4));
+      var back = SIDE.L2 ? Math.round((SIDE.L.w + SIDE.L2.w) * 0.42) : 0;   // 組隊：後面那位站在左後方
+      var shift = Math.round(back / 3);
+      return [Math.round(W / 2 - gap / 2) + shift, Math.round(W / 2 + gap / 2) + shift, Math.round(W / 2 - gap / 2) + shift - back];
     }
     function fighter(x) { return { home: x, x: x, lunge: 0, push: 0, hp: 100, flash: 0, lean: 0, leanT: 0, pose: 'idle', ph: Math.random() * 6 }; }
 
     function reset() {
       var h = homes();
-      L = fighter(h[0]); R = fighter(h[1]);
+      L = fighter(h[0]); R = fighter(h[1]); L2 = SIDE.L2 ? fighter(h[2]) : null;
       st = { phase: 'waiting', atk: null, cool: 0, clock: 0, track: (st && st.track != null) ? st.track : 0, lastHpSec: -1 };
       fx = [];
       clearTimeout(koTimer); clearTimeout(armTimer); clearTimeout(autoTimer);
@@ -898,7 +933,7 @@
     function drawSprite(c, f, side) {
       c.save();
       c.translate(Math.round(f.x), GY - bobOf(f));
-      if (f.lean) c.rotate(f.lean);                 // 被打後仰（以腳底為軸）
+      if (f.lean || f.down) c.rotate((f.lean || 0) + (f.down || 0) * 1.4);   // 被打後仰／K.O. 倒地（以腳底為軸）
       if (side.mirror) c.scale(-1, 1);
       c.drawImage(f.flash > 0 ? side.s.white : side.s.src, -side.w / 2, -side.h, side.w, side.h);
       c.restore();
@@ -932,7 +967,7 @@
       if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 48, 52); }
       c.save();
       c.translate(Math.round(f.x), footY == null ? GY : footY);
-      if (f.lean) c.rotate(f.lean);
+      if (f.lean || f.down) c.rotate((f.lean || 0) + (f.down || 0) * 1.4);
       c.scale((side.faceRight ? -1 : 1) * PERSON_SCALE, PERSON_SCALE);
       c.drawImage(tmp, -ox, -oy);
       c.restore();
@@ -952,9 +987,19 @@
       ctx.imageSmoothingEnabled = false;
       if (stagePhoto === false) ctx.drawImage(bg, 0, 0, bg.width, bg.height, 0, 0, W, H);  // 備援：舊的 canvas 巷口
       else ctx.clearRect(0, 0, W, H);
+      if (L2) shadow(ctx, L2.x, Math.round(SIDE.L2.w * 0.8));
       shadow(ctx, L.x, Math.round(SIDE.L.w * 0.8)); shadow(ctx, R.x, Math.round(SIDE.R.w * 0.8));
+      // 組隊：平常後面那位先畫；後面那位出手時畫在最前
+      var l2front = L2 && st.atk && st.atk.who === 'L' && st.atk.m === 2;
+      if (L2 && !l2front) drawFighter(ctx, L2, SIDE.L2);
       drawFighter(ctx, L, SIDE.L);
+      if (l2front) drawFighter(ctx, L2, SIDE.L2);
       drawFighter(ctx, R, SIDE.R);
+      if (R.leanT > 0 && !R.down) {
+        // 嚇一跳的線（不是血）：頭旁邊三條短線
+        var hx2 = Math.round(R.x + 2), hy2 = GY - CHAR_H - 3;
+        px(ctx, hx2 - 8, hy2 - 4, 1, 3, '#fff4cf'); px(ctx, hx2, hy2 - 7, 1, 4, '#fff4cf'); px(ctx, hx2 + 8, hy2 - 4, 1, 3, '#fff4cf');
+      }
       fx.forEach(function (e) { if (e.type === 'spark') spark(ctx, e.x, e.y, e.age); });
     }
 
@@ -976,19 +1021,26 @@
       startAttack('L');                 // 0 延遲：事件一到，左邊歌手馬上出手
       st.firstAt = nowMs();
     }
-    function startAttack(who) { st.atk = { who: who, t: 0, hit: false }; }
+    function startAttack(who) {
+      var m = 1;
+      if (who === 'L' && L2) { st.lastM = st.lastM === 1 ? 2 : 1; m = st.lastM; }   // 兩人輪流出拳
+      st.atk = { who: who, t: 0, hit: false, m: m };
+    }
 
     function update(dt) {
       st.clock += dt;
-      [L, R].forEach(function (f) {
+      [L, R, L2].forEach(function (f) {
+        if (!f) return;
         f.flash = Math.max(0, f.flash - dt);
         f.push *= Math.exp(-dt / 110); if (Math.abs(f.push) < 0.2) f.push = 0;
-        if (f.leanT > 0) { f.leanT = Math.max(0, f.leanT - dt); f.lean = f.leanDir * 0.17 * Math.sin(Math.PI * f.leanT / 220); } else f.lean = 0;
+        var lm = f === R ? 0.3 : 0.17, ld = f === R ? 300 : 220;
+        if (f.leanT > 0) { f.leanT = Math.max(0, f.leanT - dt); f.lean = f.leanDir * lm * Math.sin(Math.PI * Math.min(1, f.leanT / ld)); } else f.lean = 0;
         f.lunge = 0; f.pose = 'idle';
       });
       fx.forEach(function (e) { e.age += dt; });
       fx = fx.filter(function (e) { return e.age < 180; });
-      if (st.phase !== 'fight') { L.x = L.home + L.push; R.x = R.home + R.push; return; }
+      if (st.phase === 'ko' && R.downT != null) { R.downT += dt; R.down = Math.min(1, R.downT / 380); }   // K.O.：往後倒
+      if (st.phase !== 'fight') { L.x = L.home + L.push; R.x = R.home + R.push; if (L2) L2.x = L2.home + L2.push; return; }
 
       var remMs = roundMs() - posNow();
       if (remMs <= 0) { ko(); return; }
@@ -996,19 +1048,21 @@
       if (REDUCED) {                    // 不動畫：只讓血量跟著時間掉
         var sec = Math.floor(posNow() / 1000);
         if (sec !== st.lastHpSec) { st.lastHpSec = sec; R.hp = Math.max(1, Math.round(100 * (1 - frac()))); L.hp = Math.max(90, Math.round(100 - sec * 0.3)); setHP(false); }
-        L.x = L.home; R.x = R.home;
+        L.x = L.home; R.x = R.home; if (L2) L2.x = L2.home;
         return;
       }
 
       var a = st.atk;
       if (a) {
         a.t += dt;
-        var A = a.who === 'L' ? L : R, D = a.who === 'L' ? R : L, dir = a.who === 'L' ? 1 : -1;
-        A.lunge = dir * LUNGE * Math.sin(Math.PI * Math.min(1, a.t / ATK_MS));
+        var A = a.who === 'L' ? (a.m === 2 && L2 ? L2 : L) : R, D = a.who === 'L' ? R : L, dir = a.who === 'L' ? 1 : -1;
+        // 組隊的後面那位出手時多衝一段，從前面那位旁邊打過去
+        var reach = LUNGE + (A === L2 ? L.home - L2.home : 0);
+        A.lunge = dir * reach * Math.sin(Math.PI * Math.min(1, a.t / ATK_MS));
         A.pose = a.t > 30 && a.t < 200 ? 'punch' : 'idle';
         if (!a.hit && a.t >= HIT_AT) {
           a.hit = true;
-          D.flash = 130; D.push += dir * 6; D.leanT = 220; D.leanDir = dir;
+          D.flash = 130; D.push += dir * (D === R ? 9 : 6); D.leanT = D === R ? 300 : 220; D.leanDir = dir;   // 狗狗被打反應誇張一點
           if (a.who === 'L') {
             // 耗耗的血：照播放位置換算，一路往 0 掉（0 秒才會真的見底）
             R.hp = Math.max(1, Math.min(R.hp - 1, Math.round(100 * (1 - frac()))));
@@ -1032,6 +1086,7 @@
         if (st.cool <= 0) startAttack(remMs < 2500 || lag > 8 || Math.random() < 0.7 ? 'L' : 'R');
       }
       L.x = L.home + L.lunge + L.push;
+      if (L2) L2.x = L2.home + L2.lunge + L2.push;
       R.x = R.home + R.lunge + R.push;
     }
 
@@ -1039,8 +1094,9 @@
       if (st.phase === 'ko' || st.phase === 'win') return;
       st.phase = 'ko'; st.atk = null;
       L.lunge = R.lunge = 0; L.pose = R.pose = 'idle';
+      if (L2) { L2.lunge = 0; L2.pose = 'idle'; }
       R.hp = 0; setHP(false);
-      R.flash = 160; R.leanT = 220; R.leanDir = 1;
+      R.flash = 160; R.leanT = 0; R.lean = 0; R.leanDir = 1; R.downT = 0; R.down = 0;
       var hx = Math.round(R.home - SIDE.R.w * 0.3), hy = GY - Math.round(CHAR_H * 0.62);
       fx.push({ type: 'spark', x: hx, y: hy, age: 0 });
       lastTimerText = ''; setTimer();
@@ -1055,12 +1111,26 @@
       $('vsKo').hidden = true;
       var c = collab, hao = (DATA.hao && DATA.hao.name) || '陳則皞';
       var song = (c.songs || [])[st.track] || {};
-      $('vsWinName').textContent = c.isHao ? hao + ' 2P' : c.name;
+      // 名字照「＋」分段，每段不從中間斷（組隊長名才不會斷成「米／咻」）
+      var wn = $('vsWinName'); wn.textContent = '';
+      String(c.isHao ? hao + ' 2P' : c.name).split(/(?=＋)/).forEach(function (seg) { wn.appendChild(el('span', 'vs-win__seg', seg)); });
       $('vsWinName').classList.toggle('is-long', !c.isHao && isLongName(c.name));
+      $('vsWin').classList.toggle('is-duo', !!SIDE.L2);
       $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
       // 勝利角色：左邊那位放大（角色圖直接用原尺寸畫，CSS 縮到舞台高度、硬邊）
       var wc = $('vsWinChar'), side = SIDE.L, g;
-      if (side.kind === 'sprite') {
+      if (SIDE.L2 && SIDE.L.kind === 'sprite' && SIDE.L2.kind === 'sprite') {
+        // 組隊：兩個人並排（後面那位在左）一起跳
+        var a2 = SIDE.L2.s, a1 = SIDE.L.s, gapPx = Math.round(Math.max(a1.sw, a2.sw) * 0.08);
+        var H2 = Math.max(a1.sh, a2.sh);
+        wc.width = a2.sw + gapPx + a1.sw; wc.height = H2; g = wc.getContext('2d');
+        [[SIDE.L2, 0], [SIDE.L, a2.sw + gapPx]].forEach(function (p) {
+          var sd = p[0], x0 = p[1];
+          g.save(); g.translate(x0, H2 - sd.s.sh);
+          if (sd.mirror) { g.translate(sd.s.sw, 0); g.scale(-1, 1); }
+          g.drawImage(sd.s.src, 0, 0); g.restore();
+        });
+      } else if (side.kind === 'sprite') {
         wc.width = side.s.sw; wc.height = side.s.sh; g = wc.getContext('2d');
         g.save(); if (side.mirror) { g.translate(side.s.sw, 0); g.scale(-1, 1); } g.drawImage(side.s.src, 0, 0); g.restore();
       } else {
@@ -1183,22 +1253,32 @@
       collab = c;
       var hao = DATA.hao || {};
       var haoUrl = hao.sprite || HAO_SPRITE_DEFAULT;
+      var fighterUrl = hao.fighter || haoUrl;          // 對戰右邊：狗狗
       var haoSrcRight = hao.spriteFlip !== false;   // 見檔頭：hao.spriteFlip 預設 true＝圖面向右，放右邊時翻成面向左
       var mirror = !!c.isHao;
       // 沒角色圖的歌手：畫素小人，衣服顏色跟字首方塊錯開
       var faceCol = PALETTE[hash(c.id || c.name) % PALETTE.length];
       var SHIRTS = ['#1f5b8b', '#b83a2a', '#4a8b3a', '#3d83b8', '#8a5a2b'].filter(function (x) { return x !== faceCol; });
       var headL = document.createElement('canvas'); drawFace(headL, c, 16);
+      // 組隊：左邊兩個人（members[0] 站前面、members[1] 站左後方）
+      var team = c.team && c.members && c.members.length > 1 ? c.members : null;
+      var m1 = team ? team[0] : c, m2 = team ? team[1] : null;
+      var head2 = null;
+      if (team) { headL = document.createElement('canvas'); drawFace(headL, m1, 16); head2 = document.createElement('canvas'); drawFace(head2, m2, 16); }
+      SIDE.L2 = null;
       Promise.all([
         loadStage(),
-        prepSprite(haoUrl, false),
-        mirror ? prepSprite(haoUrl, true) : (c.sprite ? prepSprite(c.sprite, false) : Promise.resolve(null))
+        prepSprite(fighterUrl, false),
+        mirror ? prepSprite(haoUrl, true) : (m1.sprite ? prepSprite(m1.sprite, false) : Promise.resolve(null)),
+        m2 && m2.sprite ? prepSprite(m2.sprite, false) : Promise.resolve(null)
       ]).then(function (res) {
         if (collab !== c) return;
-        var hs = res[1], ls = res[2];
+        var hs = res[1], ls = res[2], ls2 = res[3];
         SIDE.R = hs ? spriteSide(hs, false, haoSrcRight) : personSide(false, null, '#b83a2a');
-        SIDE.L = ls ? spriteSide(ls, true, mirror ? haoSrcRight : c.spriteFlip !== true)
-                    : personSide(true, headL, SHIRTS[hash(c.id + '/shirt') % SHIRTS.length]);
+        SIDE.L = ls ? spriteSide(ls, true, mirror ? haoSrcRight : m1.spriteFlip !== true)
+                    : personSide(true, headL, SHIRTS[hash(m1.id + '/shirt') % SHIRTS.length]);
+        SIDE.L2 = !m2 ? null : ls2 ? spriteSide(ls2, true, m2.spriteFlip !== true)
+                    : personSide(true, head2, SHIRTS[hash(m2.id + '/shirt') % SHIRTS.length]);
         SIDE.L.side = 'L'; SIDE.R.side = 'R';
         started = true;
         reset();
