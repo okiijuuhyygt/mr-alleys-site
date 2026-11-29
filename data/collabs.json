@@ -196,24 +196,6 @@
    "sprite": "/credits/sprites/sprite-01.png"
   },
   {
-   "id": "49R7jXqTHeNFYzhBalHeAs",
-   "name": "陳奇恩",
-   "uri": "spotify:artist:49R7jXqTHeNFYzhBalHeAs",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517414f1a430093bf269a1883e5a",
-   "songs": [
-    {
-     "title": "謝謝祢給我的心一個家",
-     "trackId": "4Nwc2WaTPuTKy1pBREkchC",
-     "roles": [
-      "製作人",
-      "編曲",
-      "混音"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-03.png"
-  },
-  {
    "id": "5wMtREsw0GNlRNP8KMe1PL",
    "name": "高柔恩",
    "uri": "spotify:artist:5wMtREsw0GNlRNP8KMe1PL",
@@ -1150,6 +1132,38 @@
       "作詞",
       "作曲",
       "演唱"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "team-49R7jX-kmaoso",
+   "name": "陳奇恩＋#kmaosongs",
+   "team": true,
+   "members": [
+    {
+     "id": "49R7jXqTHeNFYzhBalHeAs",
+     "name": "陳奇恩",
+     "uri": "spotify:artist:49R7jXqTHeNFYzhBalHeAs",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517414f1a430093bf269a1883e5a",
+     "sprite": "/credits/sprites/sprite-03.png"
+    },
+    {
+     "id": "kmaosongs",
+     "name": "#kmaosongs",
+     "uri": "spotify:artist:6MWtnbu8JsGbrnIXhDSs7s",
+     "img": null,
+     "sprite": "/credits/sprites/sprite-kmao.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "謝謝祢給我的心一個家",
+     "trackId": "4Nwc2WaTPuTKy1pBREkchC",
+     "roles": [
+      "製作人",
+      "編曲",
+      "混音"
      ]
     }
    ]
