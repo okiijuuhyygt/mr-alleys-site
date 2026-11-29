@@ -73,8 +73,8 @@
 
   // 角色詞照 collabs.json 字面顯示（2026-11-30 起是耗耗給的短詞：製作人、編曲、混音、錄音、配唱、作詞、作曲、演唱），不轉換
   // ROLE_ORDER 只管排序；不在表裡的新詞照原順序排在後面。ROLE_WRITE＝詞曲演唱類（chip 換色），其餘算製作類
-  var ROLE_ORDER = ['製作人', '編曲', '混音', '錄音', '配唱', '作詞', '作曲', '演唱'];
-  var ROLE_WRITE = { '作詞': 1, '作曲': 1, '演唱': 1 };
+  var ROLE_ORDER = ['主要藝人', '製作人', '編曲', '混音', '錄音', '配唱', '作詞', '作曲', '演唱'];  // 11/30 00:30 他：漏掉的是主要藝人（取代演唱）
+  var ROLE_WRITE = { '作詞': 1, '作曲': 1, '演唱': 1, '主要藝人': 1 };
   function sortRoles(list) {
     var seen = {}, out = [];
     (list || []).forEach(function (r) { r = String(r || '').trim(); if (r && !seen[r]) { seen[r] = 1; out.push(r); } });
