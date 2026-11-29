@@ -1340,6 +1340,59 @@
      ]
     }
    ]
+  },
+  {
+   "id": "50fhK4Z35BNMBejBRLGnVu",
+   "name": "溫澤 AshVale",
+   "uri": "spotify:artist:50fhK4Z35BNMBejBRLGnVu",
+   "img": "https://i.scdn.co/image/ab6761610000e5eb4feefecd76a34ae8242104c7",
+   "sprite": "/credits/sprites/sprite-wenze.png",
+   "songs": [
+    {
+     "title": "You Were With Me",
+     "trackId": "2gcdqLqfeMrrOyxBUgd6mS",
+     "roles": [
+      "混音",
+      "母帶"
+     ]
+    },
+    {
+     "title": "天空都晴了，你呢",
+     "trackId": "38GuRxP0d5Po8owNhhFfnA",
+     "roles": [
+      "編曲",
+      "混音",
+      "母帶"
+     ]
+    },
+    {
+     "title": "我錯失了多少機會欣賞",
+     "trackId": "6sL5dM6Cw6ZgXwDlnnseCv",
+     "roles": [
+      "編曲",
+      "混音",
+      "母帶"
+     ]
+    },
+    {
+     "title": "你是生命給我的禮物",
+     "trackId": "4xJMUzYm4OLW7RYOn73xPJ",
+     "roles": [
+      "編曲",
+      "混音",
+      "母帶"
+     ]
+    },
+    {
+     "title": "世界很吵但你是勇敢的",
+     "trackId": "7Iw81KRMho0DSeUZ4k1NlL",
+     "roles": [
+      "編曲",
+      "混音",
+      "母帶"
+     ]
+    }
+   ]
   }
  ]
 }
