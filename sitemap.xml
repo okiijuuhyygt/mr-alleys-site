@@ -21,10 +21,11 @@
     這個矛盾 Google 會回報成「已提交的網址標示為 noindex」,是雜訊也是誤導。
     🔴 要放回來之前,先把那兩頁的 noindex 拿掉,不然放回來一樣是錯的。
   -->
+  <url><loc>https://mralleys.com/credits/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
   <!-- blog:start（tools/build-blog.py 產生，勿手改）-->
-  <url><loc>https://mralleys.com/blog/</loc><lastmod>2026-11-24</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://mralleys.com/blog/all/</loc><lastmod>2026-11-24</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mralleys.com/blog/</loc><lastmod>2026-11-29</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mralleys.com/blog/all/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://mralleys.com/blog/q01/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mralleys.com/blog/q02/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mralleys.com/blog/q03/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -168,5 +169,4 @@
   <url><loc>https://mralleys.com/blog/se08-010/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://mralleys.com/blog/se08-011/</loc><lastmod>2026-09-04</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <!-- blog:end -->
-  <url><loc>https://mralleys.com/credits/</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>
