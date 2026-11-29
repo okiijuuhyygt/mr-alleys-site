@@ -181,25 +181,6 @@
    "sprite": "/credits/sprites/sprite-01.png"
   },
   {
-   "id": "60h7n8pGMi68i1JYQ64HvD",
-   "name": "jiMMY CHYN",
-   "uri": "spotify:artist:60h7n8pGMi68i1JYQ64HvD",
-   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174b723d738b9816dcf8aa49108",
-   "songs": [
-    {
-     "title": "白熊效應",
-     "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
-     "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
-     ]
-    }
-   ],
-   "sprite": "/credits/sprites/sprite-02.png"
-  },
-  {
    "id": "49R7jXqTHeNFYzhBalHeAs",
    "name": "陳奇恩",
    "uri": "spotify:artist:49R7jXqTHeNFYzhBalHeAs",
@@ -333,16 +314,6 @@
    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174ee476e2b31eab64dddaa17c6",
    "songs": [
     {
-     "title": "不是因為你喜歡我 所以我才喜歡你",
-     "trackId": "76U4G7xYEcpnKyEE8NTgMg",
-     "roles": [
-      "作詞人",
-      "作曲人",
-      "編曲人",
-      "製作人"
-     ]
-    },
-    {
      "title": "海呀",
      "trackId": "6BXSHHgIoMoRi8QvOSK9bZ",
      "roles": [
@@ -377,7 +348,7 @@
      "title": "桃花醉",
      "trackId": "6LFYNQihRQD6fjJA9O4IlH",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     },
     {
@@ -625,14 +596,14 @@
      "title": "沙發呆",
      "trackId": "6quumuuza6DgzOhCadtYig",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     },
     {
      "title": "幻想那一天",
      "trackId": "5kLpmRP78wQYWxgOY0Pp6l",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -764,7 +735,7 @@
      "title": "真的假的",
      "trackId": "2H8v4tZFXsqIMtXZjycT30",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -780,7 +751,7 @@
      "title": "沒機會跟你完整的道別",
      "trackId": "4AXKS6w8U7cjGhoq6FnzMf",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -812,7 +783,7 @@
      "title": "模糊",
      "trackId": "26pHydVXgZHFMbzlQl0n3N",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -828,7 +799,7 @@
      "title": "Lofi-Beat",
      "trackId": "4MdVEdRCpe1pmdL5IafFbj",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -844,14 +815,14 @@
      "title": "我在",
      "trackId": "3fwipkMnRSLb6wREz4D0Vy",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     },
     {
      "title": "是你",
      "trackId": "7aYn6qf9VAmgPbk3PBoU2E",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -916,7 +887,7 @@
      "title": "一起走Be with You",
      "trackId": "4xddYiB5ZIaod2MOxrY6x4",
      "roles": [
-      "巷弄故事館製作"
+      "製作人"
      ]
     }
    ],
@@ -938,6 +909,39 @@
     }
    ],
    "sprite": "/credits/sprites/sprite-46.png"
+  },
+  {
+   "id": "team-60h7n8-hao",
+   "name": "jiMMY CHYN＋陳則皞",
+   "team": true,
+   "members": [
+    {
+     "id": "60h7n8pGMi68i1JYQ64HvD",
+     "name": "jiMMY CHYN",
+     "uri": "spotify:artist:60h7n8pGMi68i1JYQ64HvD",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174b723d738b9816dcf8aa49108",
+     "sprite": "/credits/sprites/sprite-02.png"
+    },
+    {
+     "id": "hao",
+     "name": "陳則皞",
+     "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
+     "img": null,
+     "sprite": "/credits/sprites/sprite-hao.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "白熊效應",
+     "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
+     "roles": [
+      "作詞人",
+      "作曲人",
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ]
   },
   {
    "id": "team-7KIzn3-1DFSwn",
@@ -964,6 +968,39 @@
      "title": "比例",
      "trackId": "1X60D10hB8GG91FwNkoV9p",
      "roles": [
+      "編曲人",
+      "製作人"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "team-65aiK5-hao",
+   "name": "孟君＋陳則皞",
+   "team": true,
+   "members": [
+    {
+     "id": "65aiK5hErJ6Z5Sfp3T93QZ",
+     "name": "孟君",
+     "uri": "spotify:artist:65aiK5hErJ6Z5Sfp3T93QZ",
+     "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174ee476e2b31eab64dddaa17c6",
+     "sprite": "/credits/sprites/sprite-09.png"
+    },
+    {
+     "id": "hao",
+     "name": "陳則皞",
+     "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
+     "img": null,
+     "sprite": "/credits/sprites/sprite-hao.png"
+    }
+   ],
+   "songs": [
+    {
+     "title": "不是因為你喜歡我 所以我才喜歡你",
+     "trackId": "76U4G7xYEcpnKyEE8NTgMg",
+     "roles": [
+      "作詞人",
+      "作曲人",
       "編曲人",
       "製作人"
      ]

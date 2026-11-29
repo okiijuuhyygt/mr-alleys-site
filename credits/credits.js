@@ -22,8 +22,8 @@
  *       耗耗（右邊、要面向左）：hao.spriteFlip 預設 true＝把面向右的圖翻成面向左；圖原本就面向左 → 設 false。
  *       鏡像對戰時左邊那隻耗耗自動反過來（面向右）。
  *
- * 音樂：用 Spotify 官方 iFrame API。按播放＝開打（playback_started 或 playback_update 的 isPaused=false／position 往前走，
- *   哪個先到就用哪個；點進播放器時先進「準備」）、暫停＝定格。一局固定 30 秒（歌比 30 秒短就用歌長），倒數跟著播放位置走。
+ * 音樂：用 Spotify 官方 iFrame API。2026-11-29 改：「開打」只認 position 真的往前走（歌真的出聲）；
+ *   playback_started／isPaused=false／點進播放器只跑開場（ROUND n → FIGHT!，FIGHT! 停著等），歌一出聲就切掉開場開打。暫停＝定格。一局固定 30 秒（歌比 30 秒短就用歌長），倒數跟著播放位置走。
  *   劇本：右邊陳則皞被打到沒血，0 秒 K.O. → 0.8 秒後切勝利畫面（左邊歌手 WIN!；鏡像對戰＝陳則皞 2P WIN!）。
  *   iFrame API 載不到／出錯 → 退回純 iframe ＋ 對打自己跑一個 30 秒時鐘。
  *   角色：對戰右邊（被打的那方）用 hao.fighter（狗狗，2026-11-29 耗耗：女歌手貼身打他本人有奇怪的侵犯感）；
@@ -83,7 +83,10 @@
   // 血條等窄處用的短名：名字裡有中文就只取中文那段（「未知過敏原 Unknown Allergies」→「未知過敏原」、「MIChelle 米咻」→「米咻」）
   function shortName(name) {
     name = String(name || '');
-    if (name.indexOf('＋') >= 0) return name.split('＋').map(shortName).join('＋');   // 組隊：每個人各取短名
+    if (name.indexOf('＋') >= 0) return name.split('＋').map(function (n) {          // 組隊：每個人各取短名；純英文多字名只取第一個字（jiMMY CHYN→jiMMY）
+      var sn = shortName(n);
+      return /[\u3400-\u9fff]/.test(sn) ? sn : sn.split(/\s+/)[0];
+    }).join('＋');
     var parts = name.split(/\s+/).filter(Boolean), cjk = parts.filter(function (t) { return /[\u3400-\u9fff]/.test(t); });
     return cjk.length && cjk.length < parts.length ? cjk.join(' ') : name;
   }
@@ -274,7 +277,13 @@
     var cnt = $('selCount');
     cnt.textContent = '';
     // 「幾位歌手」數的是人：組隊算成員數
-    var people = LIST.reduce(function (n, c) { return n + (c.team && c.members ? c.members.length : 1); }, 0);
+    // 同一個人（例：陳則皞本人同時是第一格、也在合唱組裡）只算一次：照 id 去重
+    var who = {};
+    LIST.forEach(function (c) {
+      if (c.team && c.members) c.members.forEach(function (m) { who[m.isHao || m.id === 'hao' ? 'hao' : (m.id || m.name)] = 1; });
+      else who[c.isHao ? 'hao' : (c.id || c.name)] = 1;
+    });
+    var people = Object.keys(who).length;
     cnt.appendChild(el('b', null, String(people)));
     cnt.appendChild(document.createTextNode('位歌手・'));
     cnt.appendChild(el('b', null, String(nSongs)));
@@ -496,17 +505,19 @@
     $('viewVs').hidden = false;
     document.body.dataset.view = 'vs';
     var haoName = (DATA.hao && DATA.hao.name) || '陳則皞';
-    document.title = c.name + ' VS ' + haoName + '｜選歌手｜巷弄故事館 MR. ALLEYS';
+    // 2026-11-29 耗耗：對戰右邊（狗狗）叫「巷弄故事館」；勝利畫面「與陳則皞合作」照舊、選歌手第一格仍叫陳則皞
+    var rightName = (DATA.hao && DATA.hao.fighterName) || '巷弄故事館';
+    document.title = c.name + ' VS ' + rightName + '｜選歌手｜巷弄故事館 MR. ALLEYS';
     var vt = $('vsTitle'); vt.textContent = '';
     // 名字各自一塊、不從中間斷（長名字縮小）
     vt.classList.toggle('is-long', isLongName(c.name));
     vt.appendChild(el('span', 'vs-title__n', c.name));
     vt.appendChild(el('i', null, 'VS'));
-    vt.appendChild(el('span', 'vs-title__n', haoName));
+    vt.appendChild(el('span', 'vs-title__n', rightName));
     $('vsNameL').textContent = shortName(c.name);     // 左（1P）＝歌手（長名只取中文那段）
     $('vsNameL').title = c.name;
-    $('vsNameR').textContent = haoName;    // 右＝陳則皞
-    $('arena').setAttribute('aria-label', c.name + ' 與 ' + haoName + ' 的像素小人對打動畫');
+    $('vsNameR').textContent = rightName;  // 右＝巷弄故事館（狗狗）
+    $('arena').setAttribute('aria-label', c.name + ' 與 ' + rightName + ' 的像素小人對打動畫');
     renderSongs(c);
     window.scrollTo(0, 0);
     prepFace(c).ready.then(function () { if (currentVsId === id) Fight.start(c); });
@@ -597,19 +608,21 @@
       var d = (e && e.data) || {};
       if (!want || (d.playingURI && String(d.playingURI).indexOf(want.trackId) < 0)) return;  // 舊歌的殘餘事件
       var dur = Number(d.duration) || 0, pos = Number(d.position) || 0;
-      var advancing = pos > 0 && pos > lastPos + 20;
+      // advancing＝position 比上一則大＝歌真的在出聲（只有這個才開打）
+      // isPaused＝true 的那則（暫停時回報的 position 也會比上一則大）一律當暫停
+      var advancing = !d.isPaused && pos > 0 && pos > lastPos;
       // 放完：Spotify 會停下來，位置停在結尾，或跳回 0
       var atEnd = dur > 0 && (pos >= dur - 1200 || (pos === 0 && lastPos >= dur - 2500));
       var isEnd = !!d.isPaused && atEnd && !advancing;
       lastPos = pos;
-      handle({ playing: (!d.isPaused || advancing) && !isEnd, pos: isEnd ? dur : pos, dur: dur, ended: isEnd });
+      handle({ advancing: advancing && !isEnd, isPaused: !!d.isPaused, pos: isEnd ? dur : pos, dur: dur, ended: isEnd });
     }
-    // playback_started 比 playback_update 早：一收到就開打
+    // playback_started：歌還沒真的出聲 → 只跑開場（ROUND → FIGHT!），不開打
     function onStarted(e) {
       var d = (e && e.data) || {};
       if (!want || (d.playingURI && String(d.playingURI).indexOf(want.trackId) < 0)) return;
       lastPos = 0;
-      handle({ playing: true, pos: 0 });
+      handle({ cue: true });
     }
     function handle(m) { Fight.music(m); }   // 測試時可以直接餵假事件：window.__creditsMusic(m)
 
@@ -714,9 +727,10 @@
     // mode：'music' 跟著 Spotify 播放走（預設）；'auto' iFrame API 用不了時自己跑一個 30 秒時鐘
     var mode = 'music';
     var mus = { playing: false, pos: 0, dur: 0, at: 0 };
-    var PROMPT_START = '按下面播放，開打！', PROMPT_READY = '準備⋯⋯';
+    var PROMPT_START = '按下面播放，開打！';
     var SIDE = { L: null, R: null, L2: null };
     var lastTimerText = '', armTimer = 0, koTimer = 0, autoTimer = 0;
+    var introTimer = 0, pendingCue = false, roundNo = 0;
     var spriteCache = {};
     var nowMs = function () { return performance.now(); };
 
@@ -743,6 +757,7 @@
       clearTimeout(koTimer); clearTimeout(armTimer); clearTimeout(autoTimer);
       if ($('arenaFx')) clearFx();
       $('vsKo').hidden = true; $('vsWin').hidden = true;
+      hideIntro();
       $('arenaWrap').classList.remove('is-ko');
       setHP(true);
       setTimer();
@@ -1012,11 +1027,41 @@
       setTimeout(function () { s.remove(); }, 750);
     }
 
+    /* ----- 開場：ROUND n → FIGHT!（FIGHT! 停著等歌真的出聲） ----- */
+    function showIntroText(txt, cls) {
+      var box = $('vsIntro'), sp = box.firstChild;
+      sp.textContent = txt;
+      box.className = 'vs-intro ' + cls;
+      void sp.offsetWidth; sp.classList.remove('is-pop'); void sp.offsetWidth; sp.classList.add('is-pop');
+      box.hidden = false;
+    }
+    // fromEvent=false：只是點進播放器（arm），9 秒內沒等到播放事件就收回、換回提示
+    function startIntro(fromEvent) {
+      if (!st || st.phase !== 'waiting') return;
+      if (st.intro) { if (fromEvent) { st.introCued = true; clearTimeout(armTimer); } return; }   // 不重播
+      st.intro = true; st.introCued = !!fromEvent;
+      clearTimeout(armTimer);
+      prompt(null);
+      showIntroText('ROUND ' + (roundNo + 1), 'is-round');
+      clearTimeout(introTimer);
+      introTimer = setTimeout(function () { if (st.intro && st.phase === 'waiting') showIntroText('FIGHT!', 'is-fight'); }, 800);
+      if (!fromEvent) armTimer = setTimeout(function () {
+        if (st.phase === 'waiting' && st.intro && !st.introCued) { hideIntro(); st.intro = false; prompt(PROMPT_START); }
+      }, 9000);
+    }
+    function hideIntro() {
+      clearTimeout(introTimer);
+      var box = $('vsIntro'); if (box) box.hidden = true;
+      if (st) st.intro = false;
+    }
+
     /* ----- 一局的流程 ----- */
     function begin() {
       if (st.phase !== 'waiting') return;
       st.phase = 'fight';
+      roundNo++;
       clearTimeout(armTimer);
+      hideIntro();                      // 開場還沒跑完也直接切掉：音樂優先
       prompt(null); setPaused(false);
       startAttack('L');                 // 0 延遲：事件一到，左邊歌手馬上出手
       st.firstAt = nowMs();
@@ -1092,7 +1137,7 @@
 
     function ko() {
       if (st.phase === 'ko' || st.phase === 'win') return;
-      st.phase = 'ko'; st.atk = null;
+      st.phase = 'ko'; st.atk = null; hideIntro();
       L.lunge = R.lunge = 0; L.pose = R.pose = 'idle';
       if (L2) { L2.lunge = 0; L2.pose = 'idle'; }
       R.hp = 0; setHP(false);
@@ -1116,7 +1161,9 @@
       String(c.isHao ? hao + ' 2P' : c.name).split(/(?=＋)/).forEach(function (seg) { wn.appendChild(el('span', 'vs-win__seg', seg)); });
       $('vsWinName').classList.toggle('is-long', !c.isHao && isLongName(c.name));
       $('vsWin').classList.toggle('is-duo', !!SIDE.L2);
-      $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
+      // 組隊裡有陳則皞本人（跟他合唱的歌）→「合唱〈歌名〉」；其他照原句
+      var withHao = c.team && c.members && c.members.some(function (m) { return m.id === 'hao' || m.name === hao; });
+      $('vsWinSong').textContent = (c.isHao ? hao + '的歌' : withHao ? '合唱' : '與' + hao + '合作') + (song.title ? '〈' + song.title + '〉' : '');
       // 勝利角色：左邊那位放大（角色圖直接用原尺寸畫，CSS 縮到舞台高度、硬邊）
       var wc = $('vsWinChar'), side = SIDE.L, g;
       if (SIDE.L2 && SIDE.L.kind === 'sprite' && SIDE.L2.kind === 'sprite') {
@@ -1144,32 +1191,45 @@
 
     /* ----- 跟音樂綁在一起 ----- */
     // m = { playing, pos(ms), dur(ms), ended }（由 Music 從 playback_update／playback_started 換算）
+    // m = { advancing, isPaused, pos(ms), dur(ms), ended } 或 { cue: true }（由 Music 換算）
+    function setPos(p) { if (p != null) { mus.pos = p; mus.at = nowMs(); } }
     function music(m) {
       if (m.dur) mus.dur = m.dur;
-      if (m.pos != null) { mus.pos = m.pos; mus.at = nowMs(); }
-      mus.playing = !!m.playing;
-      if (mode !== 'music' || !started) return;
-      if (st.phase === 'ko' || st.phase === 'win') {
-        // 勝利畫面時又從頭播 → 直接開新的一局
-        if (st.phase === 'win' && m.playing && !m.ended && (m.pos || 0) < 1500) { reset(); begin(); }
+      if (mode !== 'music' || !started) {          // 對戰畫面還沒準備好：先記著
+        setPos(m.pos);
+        if (m.advancing) mus.playing = true; else if (m.isPaused) mus.playing = false;
+        if (m.cue || m.isPaused === false) pendingCue = true;
         return;
       }
-      if (m.ended) { if (st.phase === 'fight') ko(); return; }
-      if (m.playing) { setPaused(false); if (st.phase === 'waiting') begin(); }
-      else if (st.phase === 'fight') setPaused(true);   // 暫停＝定格
+      if (m.ended) { setPos(m.pos); mus.playing = false; if (st.phase === 'fight') ko(); return; }
+      if (st.phase === 'ko' || st.phase === 'win') {
+        if (st.phase === 'win') {
+          // 勝利畫面時又從頭播 → 新的一局（一樣等歌真的出聲才開打）
+          if (m.advancing && (m.pos || 0) < 2500) { reset(); setPos(m.pos); mus.playing = true; begin(); }
+          else if (m.cue) { reset(); mus.pos = 0; mus.playing = false; startIntro(true); }
+        }
+        return;
+      }
+      if (st.phase === 'waiting') {
+        if (m.advancing) { setPos(m.pos); mus.playing = true; begin(); }          // 歌真的出聲 → 開打，時鐘對齊這則的 position
+        else { setPos(m.pos); if (m.cue || m.isPaused === false) startIntro(true); }
+        setTimer();
+        return;
+      }
+      // 對打中：暫停＝定格；續播也要等 position 真的往前走才動
+      if (m.isPaused && !m.advancing) { setPos(m.pos); mus.playing = false; setPaused(true); }
+      else if (m.advancing || (mus.playing && m.isPaused === false)) { setPos(m.pos); mus.playing = true; setPaused(false); }
       setTimer();
     }
     // 使用者點進播放器（還沒收到事件）：先進「準備」狀態
     function arm() {
       if (mode !== 'music' || !started || !st || st.phase !== 'waiting') return;
-      prompt(PROMPT_READY);
-      clearTimeout(armTimer);
-      armTimer = setTimeout(function () { if (st.phase === 'waiting') prompt(PROMPT_START); }, 6000);
+      startIntro(false);
     }
     function newTrack(i) {
       if (st) st.track = i; else st = { track: i };
       mus = { playing: false, pos: 0, dur: 0, at: 0 };
-      lastTimerText = '';
+      lastTimerText = ''; pendingCue = false;
       if (!started) return;
       reset();
       setPaused(false);
@@ -1185,11 +1245,12 @@
     function startAuto() {
       clearTimeout(autoTimer);
       prompt(null);
+      startIntro(true);
       autoTimer = setTimeout(function () {
         if (mode !== 'auto' || !started || st.phase !== 'waiting') return;
         mus = { playing: true, pos: 0, dur: ROUND_MAX, at: nowMs() };
         begin();
-      }, 1000);
+      }, 1600);
     }
     function setMode(m) {
       if (mode === m) return;
@@ -1251,6 +1312,7 @@
       sizeStage();
       if (!bg) bg = buildBg();
       collab = c;
+      roundNo = 0; pendingCue = false;
       var hao = DATA.hao || {};
       var haoUrl = hao.sprite || HAO_SPRITE_DEFAULT;
       var fighterUrl = hao.fighter || haoUrl;          // 對戰右邊：狗狗
@@ -1283,7 +1345,8 @@
         started = true;
         reset();
         if (mode === 'music') {
-          if (mus.playing) begin(); else prompt(PROMPT_START);
+          if (mus.playing) begin(); else if (pendingCue) startIntro(true); else prompt(PROMPT_START);
+          pendingCue = false;
         } else startAuto();
         running = true; last = 0;
         raf = requestAnimationFrame(loop);
@@ -1296,12 +1359,12 @@
       collab = null;
       clearTimeout(koTimer); clearTimeout(armTimer); clearTimeout(autoTimer);
       if ($('arenaFx')) clearFx();
-      prompt(null); setPaused(false);
+      prompt(null); setPaused(false); hideIntro();
       $('vsKo').hidden = true; $('vsWin').hidden = true;
       $('arenaWrap').classList.remove('is-ko');
     }
     // 測試用：量延遲
-    function stats() { return st ? { phase: st.phase, firstAt: st.firstAt || 0, firstHitAt: st.firstHitAt || 0, hpL: L && L.hp, hpR: R && R.hp } : null; }
+    function stats() { return st ? { phase: st.phase, firstAt: st.firstAt || 0, firstHitAt: st.firstHitAt || 0, hpL: L && L.hp, hpR: R && R.hp, intro: $('vsIntro').hidden ? null : $('vsIntro').textContent, pos: Math.round(posNow()) } : null; }
     return { start: start, stop: stop, music: music, newTrack: newTrack, setMode: setMode, arm: arm, rematch: rematch, stats: stats };
   })();
 

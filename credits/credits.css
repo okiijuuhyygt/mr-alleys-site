@@ -468,6 +468,30 @@
   box-shadow: var(--px) var(--px) 0 #000, inset -4px -4px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.18);
 }
 
+/* 開場：ROUND n → FIGHT!（自己的像素字樣式；FIGHT! 停著等歌出聲） */
+.vs-intro {
+  position: absolute; inset: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.vs-intro span {
+  font-family: var(--pixel-en);
+  font-size: clamp(26px, 7vw, 64px);
+  letter-spacing: .08em;
+  line-height: 1;
+  color: #fff4cf;
+  text-shadow:
+    4px 0 0 #0b0705, -4px 0 0 #0b0705, 0 4px 0 #0b0705, 0 -4px 0 #0b0705,
+    4px 4px 0 #0b0705, -4px 4px 0 #0b0705, 4px -4px 0 #0b0705, -4px -4px 0 #0b0705,
+    7px 7px 0 #1f5b8b;
+}
+.vs-intro.is-fight span { color: #ffd21f; font-size: clamp(34px, 9vw, 84px); text-shadow:
+    4px 0 0 #0b0705, -4px 0 0 #0b0705, 0 4px 0 #0b0705, 0 -4px 0 #0b0705,
+    4px 4px 0 #0b0705, -4px 4px 0 #0b0705, 4px -4px 0 #0b0705, -4px -4px 0 #0b0705,
+    8px 8px 0 #b83a2a; }
+.vs-intro span.is-pop { animation: vs-intro-pop .32s steps(4); }
+@keyframes vs-intro-pop { 0% { transform: scale(2.4); opacity: 0; } 50% { transform: scale(.9); opacity: 1; } 100% { transform: scale(1); } }
+
 /* 0 秒：K.O.（自己的像素字樣式）＋閃白＋震動 */
 .vs-ko {
   position: absolute; inset: 0; z-index: 5;
@@ -708,7 +732,7 @@
 @media (prefers-reduced-motion: reduce) {
   .cr-tile.is-cursor::after, .cr-strip__arrow, .cr-panel__face--empty span { animation: none; }
   .cr-panel.is-locked .cr-panel__face, .vs-banner.is-in, .vs-pop, .vs-prompt__arrow { animation: none; }
-  .vs-ko span, .vs-arena.is-ko, .vs-arena.is-ko::after, .vs-win, .vs-win__char { animation: none; }
+  .vs-ko span, .vs-arena.is-ko, .vs-arena.is-ko::after, .vs-win, .vs-win__char, .vs-intro span.is-pop { animation: none; }
   .vs-arena.is-ko::after { display: none; }
   .hp__trail, .hp__fill { transition: none; }
   .vs-timer.is-low { animation: none; }
