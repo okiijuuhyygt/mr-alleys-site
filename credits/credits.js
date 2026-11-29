@@ -1,21 +1,29 @@
-/* credits.js — /credits/ 合作對象頁（2026-11-29 建）
+/* credits.js — /credits/ 選歌手頁（2026-11-29 建；同日改：選角→選歌手、歌手 1P 在左、耗耗本人也可選）
  *
  * 資料：先讀 /data/collabs.json，讀不到（404／壞掉）就退回 /data/collabs.sample.json。格式：
  *   { "updated": "YYYY-MM-DD",
- *     "hao": { "name": "陳則皞", "uri": "spotify:artist:…" },
+ *     "hao": { "name": "陳則皞", "uri": "spotify:artist:…",
+ *              "songs": [ …耗耗自己名下發的歌，結構同下面 songs… ] },
  *     "collaborators": [
  *       { "id": "網址用的短代號（英數、-）", "name": "顯示名稱", "uri": "spotify:artist:…",
  *         "img": "https://i.scdn.co/image/…"（沒有就 null）,
  *         "songs": [ { "title": "歌名", "trackId": "22 字的 Spotify track id", "roles": ["編曲", "製作人"] } ] } ] }
- *   roles＝陳則皞在這首歌負責什麼。合作對象依「合作首數多→少」排，同數照檔案順序。
- *   選填角色圖（之後換成全身畫素角色用）：合作對象 "sprite": "/credits/sprites/xxx.png"、"hao": { "sprite": … }。
+ *   roles＝陳則皞在這首歌負責什麼。選歌手格子：第一格是耗耗本人（有 hao.songs 才出現，網址 #vs/hao），
+ *   其他歌手依「合作首數多→少」排，同數照檔案順序。統計「幾位歌手・幾首歌」含耗耗，歌（trackId＋歌名）不重複算。
+ *
+ *   對戰站位：左（1P）＝歌手、右＝陳則皞。選耗耗本人＝鏡像對戰：右邊原色，左邊同一隻換 2P 色（色相轉 180°）。
+ *
+ *   選填角色圖（之後換成全身畫素角色用）：歌手 "sprite": "/credits/sprites/xxx.png"、"hao": { "sprite": … }。
  *     有 sprite 就用那張當角色（透明背景最好；純色背景會從四邊把同色去掉），沒有才用現在的畫素小人＋頭像／黃狗。
- *     圖預設直接照原方向畫；要左右翻就加 "spriteFlip": true（合作對象在右邊，通常要面朝左）。
+ *     spriteFlip 的意思：「這張圖原本面向哪邊跟預設相反，就設 true」。
+ *       歌手（左邊、要面向右）：預設圖面向右、照原樣畫；圖原本面向左 → "spriteFlip": true。
+ *       耗耗（右邊、要面向左）：hao.spriteFlip 預設 true＝把面向右的圖翻成面向左；圖原本就面向左 → 設 false。
+ *       鏡像對戰時左邊那隻耗耗自動反過來（面向右）。
  *
  * 音樂：用 Spotify 官方 iFrame API。按播放＝開打、暫停＝定格、中間倒數＝這首歌剩幾秒、歌放完＝這局結束。
  *   iFrame API 載不到／出錯 → 退回純 iframe ＋ 對打自己循環（倒數 99）。
  *
- * 兩個畫面同一頁：#（選角）／#vs/<id>（對戰）。用 history.pushState，瀏覽器上一頁會回到選角。
+ * 兩個畫面同一頁：#（選歌手）／#vs/<id>（對戰）。用 history.pushState，瀏覽器上一頁會回到選歌手。
  * 不自動播任何聲音；prefers-reduced-motion 時對戰畫面停在靜態姿勢。
  */
 (function () {
@@ -35,6 +43,14 @@
     return n;
   };
 
+  var MASCOT = null;   // 黃狗 sprite sheet（耗耗本人的頭像格／對戰角色共用）
+  var mascotReady = new Promise(function (res) {
+    var im = new Image();
+    im.onload = function () { MASCOT = im; res(im); };
+    im.onerror = function () { res(null); };
+    im.src = SPRITE_URL;
+  });
+  var HAO_ID = 'hao';
   var DATA = null;
   var LIST = [];          // sorted collaborators
   var BY_ID = {};
@@ -92,6 +108,7 @@
   function prepFace(c) {
     if (FACES[c.id]) return FACES[c.id];
     var f = { img: null, cors: false };
+    if (c.isHao && !c.img) { f.ready = mascotReady.then(function () { return f; }); FACES[c.id] = f; return f; }
     if (!c.img) { f.ready = Promise.resolve(f); FACES[c.id] = f; return f; }
     var small = smallVariant(c.img);
     var tries = [[small, true], [c.img, true], [small, false], [c.img, false]];
@@ -105,6 +122,18 @@
 
   // 畫成 n×n 的小像素臉；放大交給 CSS image-rendering: pixelated
   function drawFace(canvas, c, n) {
+    if (c.isHao && !c.img && MASCOT) {
+      // 耗耗本人：用黃狗第 1 格，整數倍放大（格子 32、面板 64）
+      var m = n >= 32 ? 64 : 32, k = m / 32;
+      canvas.width = canvas.height = m;
+      var hc = canvas.getContext('2d');
+      hc.imageSmoothingEnabled = false;
+      hc.fillStyle = '#1f5b8b'; hc.fillRect(0, 0, m, m);
+      hc.fillStyle = 'rgba(255,255,255,.22)'; hc.fillRect(0, 0, m, k); hc.fillRect(0, 0, k, m);
+      hc.fillStyle = 'rgba(0,0,0,.28)'; hc.fillRect(0, m - k, m, k); hc.fillRect(m - k, 0, k, m);
+      hc.drawImage(MASCOT, 2, 4, 25, 16, Math.round((m - 25 * k) / 2), Math.round((m - 16 * k) / 2) + k, 25 * k, 16 * k);
+      return;
+    }
     canvas.width = n; canvas.height = n;
     var ctx = canvas.getContext('2d');
     var f = FACES[c.id];
@@ -169,7 +198,7 @@
     } catch (e) { /* 跨網域圖：保持原色 */ }
   }
 
-  /* ---------------- VIEW 1：選角 ---------------- */
+  /* ---------------- VIEW 1：選歌手 ---------------- */
   var tiles = [];
 
   function buildSelect() {
@@ -179,7 +208,7 @@
     var cnt = $('selCount');
     cnt.textContent = '';
     cnt.appendChild(el('b', null, String(LIST.length)));
-    cnt.appendChild(document.createTextNode('位合作對象・'));
+    cnt.appendChild(document.createTextNode('位歌手・'));
     cnt.appendChild(el('b', null, String(nSongs)));
     cnt.appendChild(document.createTextNode('首歌'));
     if (DATA.updated) $('selUpdated').textContent = '資料更新：' + DATA.updated;
@@ -191,7 +220,7 @@
       b.type = 'button';
       b.dataset.id = c.id;
       b.tabIndex = -1;
-      b.setAttribute('aria-label', c.name + '，合作 ' + (c.songs || []).length + ' 首');
+      b.setAttribute('aria-label', c.name + '，' + songsLabel(c));
       b.setAttribute('aria-pressed', 'false');
       var cv = el('canvas');
       cv.setAttribute('aria-hidden', 'true');
@@ -220,9 +249,11 @@
     if (focus) t.focus({ preventScroll: false });
     var c = LIST[i];
     $('stripName').textContent = c.name;
-    $('stripMeta').textContent = '合作 ' + (c.songs || []).length + ' 首';
+    $('stripMeta').textContent = songsLabel(c);
     if (!lockedId && CAN_HOVER && currentView !== 'vs') renderPanel(false, c);
   }
+
+  function songsLabel(c) { return (c.isHao ? '自己的歌 ' : '合作 ') + (c.songs || []).length + ' 首'; }
 
   function columns() {
     if (tiles.length < 2) return 1;
@@ -278,8 +309,8 @@
     p.classList.toggle('is-preview', !locked && !!c);
 
     var tag = el('div', 'cr-panel__tag');
-    tag.appendChild(el('span', null, locked ? 'DUET PARTNER' : 'CHOOSE'));
-    tag.appendChild(el('b', null, locked ? 'LOCKED' : (c ? 'PREVIEW' : 'P2 ?')));
+    tag.appendChild(el('span', null, locked ? 'SINGER · 1P' : 'CHOOSE'));
+    tag.appendChild(el('b', null, locked ? 'LOCKED' : (c ? 'PREVIEW' : '1P ?')));
     p.appendChild(tag);
 
     var face = el('div', 'cr-panel__face');
@@ -287,7 +318,7 @@
     if (!c) {
       face.classList.add('cr-panel__face--empty');
       face.appendChild(el('span', null, '?'));
-      info.appendChild(el('h2', 'cr-panel__name', '選一位'));
+      info.appendChild(el('h2', 'cr-panel__name', '選一位歌手'));
       info.appendChild(el('p', 'cr-panel__hint', '點頭像選定，看看我們一起做了哪些歌。'));
       p.appendChild(face); p.appendChild(info);
       return;
@@ -300,7 +331,7 @@
 
     info.appendChild(el('h2', 'cr-panel__name', c.name));
     var dl = el('dl', 'cr-stats');
-    var r1 = el('div'); r1.appendChild(el('dt', null, '合作'));
+    var r1 = el('div'); r1.appendChild(el('dt', null, c.isHao ? '自己的歌' : '合作'));
     var dd1 = el('dd'); dd1.appendChild(el('b', null, String((c.songs || []).length))); dd1.appendChild(document.createTextNode('首'));
     r1.appendChild(dd1); dl.appendChild(r1);
     var roles = haoRoles(c);
@@ -381,14 +412,14 @@
     $('viewVs').hidden = false;
     document.body.dataset.view = 'vs';
     var haoName = (DATA.hao && DATA.hao.name) || '陳則皞';
-    document.title = haoName + ' × ' + c.name + '｜合作對象｜巷弄故事館 MR. ALLEYS';
+    document.title = c.name + ' VS ' + haoName + '｜選歌手｜巷弄故事館 MR. ALLEYS';
     var vt = $('vsTitle'); vt.textContent = '';
-    vt.appendChild(document.createTextNode(haoName));
-    vt.appendChild(el('i', null, 'VS'));
     vt.appendChild(document.createTextNode(c.name));
-    $('vsNameL').textContent = haoName;
-    $('vsNameR').textContent = c.name;
-    $('arena').setAttribute('aria-label', haoName + ' 與 ' + c.name + ' 的像素小人對打動畫');
+    vt.appendChild(el('i', null, 'VS'));
+    vt.appendChild(document.createTextNode(haoName));
+    $('vsNameL').textContent = c.name;     // 左（1P）＝歌手
+    $('vsNameR').textContent = haoName;    // 右＝陳則皞
+    $('arena').setAttribute('aria-label', c.name + ' 與 ' + haoName + ' 的像素小人對打動畫');
     renderSongs(c);
     window.scrollTo(0, 0);
     prepFace(c).ready.then(function () { if (currentVsId === id) Fight.start(c); });
@@ -397,7 +428,7 @@
 
   function renderSongs(c) {
     var songs = c.songs || [];
-    $('vsSongCount').textContent = '合作曲目・' + songs.length + ' 首';
+    $('vsSongCount').textContent = (c.isHao ? '陳則皞的歌・' : '合作曲目・') + songs.length + ' 首';
     var ol = $('vsSongs');
     ol.textContent = '';
     songs.forEach(function (s, i) {
@@ -417,7 +448,7 @@
     playSong(c, 0, true);
   }
 
-  // 退回模式用：換歌＝換一個新的 iframe（直接改 src 會在瀏覽器歷史多塞一筆，「上一頁」就回不到選角）
+  // 退回模式用：換歌＝換一個新的 iframe（直接改 src 會在瀏覽器歷史多塞一筆，「上一頁」就回不到選歌手）
   function setPlayer(src) {
     var old = $('vsPlayer');
     if (src && old.getAttribute('src') === src) return old;
@@ -570,7 +601,10 @@
     var mode = 'music';
     var mus = { playing: false, pos: 0, dur: 0, at: 0, track: 0 };
     var PROMPT_START = '按下面播放，開打！', PROMPT_AGAIN = '再按一次播放，再來一局！';
-    var sprC = null, sprH = null;   // 選填的角色圖（處理好的 canvas）
+    // 兩邊角色：L＝歌手（面向右）、R＝陳則皞（面向左）
+    // kind：'person'（畫素小人＋頭像）／'dog'（黃狗 sheet）／'sprite'（選填角色圖，已翻好方向）
+    var SIDE = { L: { kind: 'person', faceRight: true, glove: '#1f5b8b' }, R: { kind: 'dog', faceRight: false, glove: '#b83a2a' } };
+    var sheet2P = null;              // 2P 色的黃狗 sheet（鏡像對戰用）
     var lastTimerText = '';
 
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -709,32 +743,39 @@
       } else c.drawImage(spr, x, y);
     }
 
-    function drawHao(c, f) {
-      if (sprH) { drawSpriteFighter(c, f, sprH, 1); return; }
+    // 把原生朝向畫好的小畫布貼到舞台；要反方向就左右鏡射（ax＝角色中心在小畫布裡的 x）
+    function blit(c, tmp, cx, top, ax, mirror) {
+      if (!mirror) { c.drawImage(tmp, Math.round(cx) - ax, top); return; }
+      c.save(); c.translate(Math.round(cx) + (tmp.width - ax), 0); c.scale(-1, 1); c.drawImage(tmp, 0, top); c.restore();
+    }
+
+    // 黃狗（sheet 原生面向右）
+    function drawDog(c, f, side) {
+      var sheet = side.sheet || sprite;
       var fr = f.frame | 0;
-      var x = Math.round(f.x) - 29, y = GY - 40 - Math.round(f.jump);   // sprite feet at row 20 → ×2 = 40
       var tmp = document.createElement('canvas'); tmp.width = 72; tmp.height = 64;
       var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
-      if (sprite) t.drawImage(sprite, fr * 32, 0, 32, 32, 0, 0, 64, 64);
+      if (sheet) t.drawImage(sheet, fr * 32, 0, 32, 32, 0, 0, 64, 64);
       else { t.fillStyle = '#d4a13a'; t.fillRect(6, 10, 44, 28); }
-      // 拳擊手套（右前方）
+      var g = side.glove || '#b83a2a';
+      // 拳擊手套（前方）
       if (f.pose === 'punch') {
         t.fillStyle = '#2a1f12'; t.fillRect(50, 24, 8, 2);
         t.fillStyle = '#2a1f12'; t.fillRect(57, 19, 12, 11);
-        t.fillStyle = '#b83a2a'; t.fillRect(58, 20, 10, 9);
-        t.fillStyle = '#e06a4f'; t.fillRect(59, 21, 4, 2);
+        t.fillStyle = g; t.fillRect(58, 20, 10, 9);
+        t.fillStyle = 'rgba(255,255,255,.35)'; t.fillRect(59, 21, 4, 2);
         t.fillStyle = '#f3ead4'; t.fillRect(56, 27, 3, 3);
       } else {
         t.fillStyle = '#2a1f12'; t.fillRect(42, 27, 9, 8);
-        t.fillStyle = '#b83a2a'; t.fillRect(43, 28, 7, 6);
-        t.fillStyle = '#e06a4f'; t.fillRect(44, 29, 3, 1);
+        t.fillStyle = g; t.fillRect(43, 28, 7, 6);
+        t.fillStyle = 'rgba(255,255,255,.35)'; t.fillRect(44, 29, 3, 1);
       }
       if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 72, 64); }
-      c.drawImage(tmp, x, y);
+      blit(c, tmp, f.x, GY - 40 - Math.round(f.jump), 29, !side.faceRight);   // sheet 腳底在第 20 列 ×2 = 40
     }
 
-    function drawCollab(c, f) {
-      if (sprC) { drawSpriteFighter(c, f, sprC, -1); return; }
+    // 畫素小人＋頭像（原生面向左）
+    function drawPerson(c, f, side) {
       var cx = Math.round(f.x), gy = GY - Math.round(f.jump);
       var tmp = document.createElement('canvas'); tmp.width = 48; tmp.height = 52;
       var t = tmp.getContext('2d'); t.imageSmoothingEnabled = false;
@@ -769,7 +810,40 @@
       r(-11, -37 + bob, 3, 7, '#2a1f12'); r(-10, -36 + bob, 1, 5, '#b8801f');
       r(8, -37 + bob, 3, 7, '#2a1f12'); r(9, -36 + bob, 1, 5, '#b8801f');
       if (f.flash > 0) { t.globalCompositeOperation = 'source-atop'; t.fillStyle = '#fff8e0'; t.fillRect(0, 0, 48, 52); }
-      c.drawImage(tmp, cx - ox, gy - oy);
+      blit(c, tmp, cx, gy - oy, ox, side.faceRight);
+    }
+
+    function drawFighter(c, f, side) {
+      if (side.kind === 'sprite' && side.spr) drawSpriteFighter(c, f, side.spr, side.faceRight ? 1 : -1);
+      else if (side.kind === 'dog') drawDog(c, f, side);
+      else drawPerson(c, f, side);
+    }
+    function halfW(side) { return side.kind === 'sprite' && side.spr ? side.spr.width / 2 : side.kind === 'dog' ? 25 : 9; }
+    function shadowW(side) { return side.kind === 'sprite' && side.spr ? Math.round(side.spr.width * 0.8) : side.kind === 'dog' ? 40 : 20; }
+
+    // 2P 色：色相轉 180°（黃狗變藍狗；角色圖也適用）
+    function hueShift(src, deg) {
+      var out = document.createElement('canvas'); out.width = src.width || src.naturalWidth; out.height = src.height || src.naturalHeight;
+      var g = out.getContext('2d'); g.drawImage(src, 0, 0);
+      try {
+        var d = g.getImageData(0, 0, out.width, out.height), p = d.data, rot = deg / 360;
+        for (var i = 0; i < p.length; i += 4) {
+          if (!p[i + 3]) continue;
+          var r = p[i] / 255, gg = p[i + 1] / 255, b = p[i + 2] / 255;
+          var mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), l = (mx + mn) / 2, h = 0, s2 = 0;
+          if (mx !== mn) {
+            var dd = mx - mn; s2 = l > .5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+            h = mx === r ? (gg - b) / dd + (gg < b ? 6 : 0) : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; h /= 6;
+          }
+          if (s2 < 0.12) continue;           // 白肚子、黑邊不動
+          h = (h + rot) % 1;
+          var q = l < .5 ? l * (1 + s2) : l + s2 - l * s2, pp = 2 * l - q;
+          var f2 = function (t) { if (t < 0) t += 1; if (t > 1) t -= 1; return t < 1 / 6 ? pp + (q - pp) * 6 * t : t < .5 ? q : t < 2 / 3 ? pp + (q - pp) * (2 / 3 - t) * 6 : pp; };
+          p[i] = Math.round(f2(h + 1 / 3) * 255); p[i + 1] = Math.round(f2(h) * 255); p[i + 2] = Math.round(f2(h - 1 / 3) * 255);
+        }
+        g.putImageData(d, 0, 0);
+      } catch (e) {}
+      return out;
     }
 
     function shadow(c, x, w) { c.fillStyle = 'rgba(20,12,16,.42)'; c.fillRect(Math.round(x - w / 2), GY - 1, w, 3); c.fillRect(Math.round(x - w / 2) + 3, GY + 2, w - 6, 1); }
@@ -788,9 +862,9 @@
       if (stagePhoto === false) ctx.drawImage(bg, 0, 0, bg.width, bg.height, 0, 0, W, H);  // 備援：舊的 canvas 巷口
       else ctx.clearRect(0, 0, W, H);
       notes.forEach(function (n) { drawNote(ctx, Math.round(n.x), Math.round(n.y), n.col); });
-      shadow(ctx, L.x, 40); shadow(ctx, R.x, 20);
-      drawHao(ctx, L);
-      drawCollab(ctx, R);
+      shadow(ctx, L.x, shadowW(SIDE.L)); shadow(ctx, R.x, shadowW(SIDE.R));
+      drawFighter(ctx, L, SIDE.L);
+      drawFighter(ctx, R, SIDE.R);
       fx.forEach(function (e) { if (e.type === 'spark') spark(ctx, e.x, e.y, e.age); });
     }
 
@@ -864,14 +938,15 @@
             var dmg = Math.round(rnd(7, 14));
             D.hp = Math.max(0, D.hp - dmg);
             D.flash = 140; D.kb = dir * 9;
-            var hx = a.who === 'L' ? L.x + 32 : R.x - 22, hy = a.who === 'L' ? GY - 20 : GY - 20;
+            var hx = D.x - dir * Math.round(halfW(a.who === 'L' ? SIDE.R : SIDE.L) * 0.8), hy = GY - 20;
             fx.push({ type: 'spark', x: Math.round(hx), y: hy, age: 0 });
             pop(POPS[(Math.random() * POPS.length) | 0], hx, hy - 16);
             setHP(false);
           }
           if (a.t >= 420) { st.atk = null; st.t = 0; st.next = rnd(500, 950); }
         }
-        L.x = Math.max(30, Math.min(W - 40, L.x)); R.x = Math.max(40, Math.min(W - 28, R.x));
+        var hl = halfW(SIDE.L), hr = halfW(SIDE.R);
+        L.x = Math.max(hl + 4, Math.min(W - hr - 44, L.x)); R.x = Math.max(hl + 44, Math.min(W - hr - 4, R.x));
         if (R.x - L.x < 30) { var push = (30 - (R.x - L.x)) / 2; L.x -= push; R.x += push; }
         if (mode === 'auto') {
           if (!st.atk && (L.hp <= 0 || R.hp <= 0 || st.timer <= 0)) finish();
@@ -884,7 +959,7 @@
         // 兩個一起開心跳
         var ph = st.t / 160;
         L.jump = Math.max(0, Math.sin(ph) * 8); R.jump = Math.max(0, Math.sin(ph + 1.2) * 8);
-        L.pose = 'idle'; R.pose = 'cheer'; idleAnim(L); idleAnim(R);
+        L.pose = 'cheer'; R.pose = 'cheer'; idleAnim(L); idleAnim(R);
         if (st.t > 2800) {
           L.jump = R.jump = 0;
           if (mode === 'auto') { st.track = (st.track + 1) % Math.max(1, (collab.songs || []).length); restart(); }
@@ -951,7 +1026,7 @@
         if (!running) { running = true; last = 0; raf = requestAnimationFrame(loop); }
       }
     }
-    function placeStatic() { L.x = Math.round(W / 2 - 30); R.x = Math.round(W / 2 + 26); L.pose = 'idle'; R.pose = 'idle'; }
+    function placeStatic() { L.x = Math.round(W / 2 - 28); R.x = Math.round(W / 2 + 30); L.pose = 'idle'; R.pose = 'idle'; }
 
     // 選填角色圖：讀進來 → 純色背景從四邊去掉 → 縮成舞台用的高度（硬邊）
     function loadFighterSprite(url, targetH, flip) {
@@ -1066,12 +1141,19 @@
       head = document.createElement('canvas');
       drawFace(head, c, 16);
       var hao = DATA.hao || {};
+      var mirror = !!c.isHao;                       // 選耗耗本人＝鏡像對戰
+      var haoFlipR = hao.spriteFlip !== false;      // 耗耗在右邊：預設把（面向右的）圖翻成面向左
+      var sprL = null, sprR = null;
       Promise.all([
         loadSprite(), loadStage(),
-        loadFighterSprite(c.sprite, 52, !!c.spriteFlip).then(function (x) { sprC = x; }),
-        loadFighterSprite(hao.sprite, 48, !!hao.spriteFlip).then(function (x) { sprH = x; })
+        (mirror ? loadFighterSprite(hao.sprite, 48, !haoFlipR).then(function (x) { return x && hueShift(x, 180); })
+                : loadFighterSprite(c.sprite, 52, c.spriteFlip === true)).then(function (x) { sprL = x; }),
+        loadFighterSprite(hao.sprite, 48, haoFlipR).then(function (x) { sprR = x; })
       ]).then(function () {
         if (collab !== c) return;
+        if (mirror && sprite && !sheet2P) sheet2P = hueShift(sprite, 180);
+        SIDE.L = { kind: sprL ? 'sprite' : (mirror ? 'dog' : 'person'), spr: sprL, sheet: mirror ? sheet2P : null, faceRight: true, glove: '#1f5b8b' };
+        SIDE.R = { kind: sprR ? 'sprite' : 'dog', spr: sprR, sheet: null, faceRight: false, glove: '#b83a2a' };
         started = true;
         reset();
         if (REDUCED) placeStatic();
@@ -1087,7 +1169,7 @@
       running = false; started = false;
       if (raf) cancelAnimationFrame(raf);
       raf = 0;
-      collab = null; sprC = sprH = null;
+      collab = null;
       if ($('arenaFx')) clearFx();
       prompt(null); setPaused(false);
     }
@@ -1116,10 +1198,17 @@
       .filter(function (o) { return o.c && o.c.id && o.c.name; })
       .sort(function (a, b) { return ((b.c.songs || []).length - (a.c.songs || []).length) || (a.i - b.i); })
       .map(function (o) { return o.c; });
+    // 耗耗本人＝第一格（有 hao.songs 才放）
+    var hao = DATA.hao || {};
+    if (Array.isArray(hao.songs) && hao.songs.length) {
+      var hid = HAO_ID;
+      while (LIST.some(function (c) { return c.id === hid; })) hid += '-self';
+      LIST.unshift({ id: hid, name: hao.name || '陳則皞', img: hao.img || null, songs: hao.songs, isHao: true });
+    }
     LIST.forEach(function (c) { BY_ID[c.id] = c; });
     buildSelect();
     route();
   }).catch(function () {
-    $('selCount').textContent = '合作名單暫時讀不到，晚點再來看看。';
+    $('selCount').textContent = '歌手名單暫時讀不到，晚點再來看看。';
   });
 })();

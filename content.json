@@ -690,7 +690,7 @@
       "enabled": false
     },
     "home.creditsEntry": {
-      "label": "首頁（/）：「已上線」歌單下面的「▶ 合作對象」按鈕（連到 /credits/ 合作對象頁）",
+      "label": "首頁（/）：「已上線」歌單下面的「▶ 選歌手」按鈕（連到 /credits/ 選歌手頁）",
       "enabled": false
     }
   },
