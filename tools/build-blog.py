@@ -199,6 +199,8 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 /* 2026-12-02 耗耗：LINE 聊聊不顯眼、要我挑色 → 官方綠跟網站色調不搭（他 23:00）→ 改帶點墨的森林綠 #3E7B4C＋米白字，外框跟預約按鈕同一套黑像素框＋深綠階梯陰影 */
 .chat-fab{color:#F6EEDC;background:#3E7B4C;font-size:.9rem;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.30),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 #26502F,4px 8px 0 #26502F}
 .chat-fab:hover{background:#4A8C59;color:#F6EEDC}
+/* 2026-12-02 耗耗：歌單封面那隻狗修成真像素（每格一色、14 色）做成點頭眨眼 GIF，坐在 LINE 鈕左邊跟著一起動 */
+.chat-fab{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px}.fab-dog{width:34px;height:34px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink)}
 .chat-fab:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 .chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
@@ -223,7 +225,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202e">
+<link rel="stylesheet" href="/css/blog.css?v=20261202f">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -277,7 +279,7 @@ def article_page(p, prev, nxt):
   {nav}
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
@@ -306,7 +308,7 @@ def all_page(posts):
 {secs}
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
 <script>(function(){{var q=document.getElementById('q'),none=document.getElementById('qNone'),secs=document.querySelectorAll('.series');q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase(),hit=0;secs.forEach(function(sec){{var n=0;sec.querySelectorAll('li').forEach(function(li){{var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;li.hidden=!ok;if(ok)n++;}});sec.hidden=n===0;hit+=n;}});none.hidden=hit>0;}});}})();</script>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
@@ -340,7 +342,7 @@ def index_page(posts):
   <p class="feed__all"><a class="btn" href="/blog/all/">看全部 {len(posts)} 篇的目錄 →</a></p>
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
