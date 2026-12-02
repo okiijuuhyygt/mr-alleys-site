@@ -148,6 +148,10 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .btn,.cta .btn{display:inline-block;font-family:"Cubic 11","Press Start 2P",monospace;font-size:.86rem;letter-spacing:.04em;color:var(--ink);background:var(--paper-soft);border:0;margin:4px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.16),inset 3px 3px 0 rgba(255,255,255,.45),4px 0 0 var(--brass),-4px 0 0 var(--brass),0 4px 0 var(--brass),0 -4px 0 var(--brass),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep);padding:9px 16px;text-decoration:none;margin:6px 0 2px}
 .btn:hover{background:var(--brass-light);color:var(--ink);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--brass-deep)}
 .btn-row{margin:0 0 18px}
+/* 2026-12-02 耗耗定：文章底 CTA 改磚紅 #B23A2E（對照圖他選「原始的」） */
+.cta .btn{background:#B23A2E;color:#F6EEDC;box-shadow:3px 3px 0 #5E1A13}
+.cta .btn:hover{background:#9C3127;color:#F6EEDC;box-shadow:2px 2px 0 #5E1A13}
+.cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}
 .nav2 a{color:var(--quest);text-decoration:none;max-width:48%}
@@ -202,13 +206,19 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20260904d">
+<link rel="stylesheet" href="/css/blog.css?v=20261202a">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>'''
 FOOT = f'<footer class="foot"><a href="/">回首頁</a> ｜ <a href="/blog/">專欄</a> ｜ <a href="/blog/all/">目錄</a></footer>'
+# 2026-12-02 耗耗：GSC 生成式 AI 帶最多人的 10 篇，CTA 上方放巷弄歌單（同首頁那個），讓進來的人聽得到作品
+LISTEN_IDS = {'q01','se08-002','se06-006','se08-007','se05-004','se03-011','q02','se05-011','se03-016','se03-003'}
+LISTEN = ('<div class="cta-listen"><p>先聽聽我們做過的歌：</p>'
+          '<iframe loading="lazy" title="巷弄故事館作品歌單" src="https://open.spotify.com/embed/playlist/4RXBEgeJiThrAK4wvNJMxf?utm_source=generator&theme=0" '
+          'allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>')
+
 def article_page(p, prev, nxt):
     url = f'{BASE}/blog/{p["id"]}/'
     ld = {"@context":"https://schema.org","@graph":[
@@ -245,6 +255,7 @@ def article_page(p, prev, nxt):
 {figs}
   </article>
   <div class="tags">{tags}</div>
+  {LISTEN if p['id'] in LISTEN_IDS else ''}
   <div class="cta"><span>看完想把自己的歌做出來？從 45 分鐘諮詢開始，把現況跟下一步一次講清楚。</span><a class="btn" href="/services/consult/">預約諮詢 →</a></div>
   {nav}
   {FOOT}
