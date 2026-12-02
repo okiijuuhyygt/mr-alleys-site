@@ -128,18 +128,21 @@ body {
   margin-bottom: 20px;
   text-align: center;
 }
+/* 2026-12-02 23:05 耗耗：按鈕照專欄那顆改（磚紅＋黑像素外框＋右下階梯陰影＋按下凹，按下有觸覺回饋） */
 .svc-cta a {
-  display: inline-block;
-  margin-top: 10px;
-  background: var(--paper);
-  color: var(--brass-deep);
-  padding: 8px 22px;
-  text-decoration: none;
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--shadow);
-  letter-spacing: 1px;
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 12px 8px 8px 4px; padding: 13px 18px 12px;
+  font-size: 16px; line-height: 1.5; letter-spacing: .12em;
+  color: #F6EEDC; background: #B23A2E; border: 0; text-decoration: none;
+  -webkit-font-smoothing: none; transition: transform .06s, box-shadow .06s, background .15s;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.25),
+    4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink),
+    8px 4px 0 var(--brass-deep), 4px 8px 0 var(--brass-deep);
 }
-.svc-cta a:active { transform: translate(3px, 3px); box-shadow: none; }
+.svc-cta a:hover { background: #C2453A; color: #F6EEDC; }
+.svc-cta a:active { transform: translate(4px, 4px);
+  box-shadow: inset 4px 4px 0 rgba(0,0,0,.18), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink); }
+.hpt { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
 
 /* 其他服務 */
 .svc-others {

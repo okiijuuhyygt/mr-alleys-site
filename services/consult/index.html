@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="../../css/service-page.css">
+<link rel="stylesheet" href="../../css/service-page.css?v=20261202a">
 </head>
 <body data-page="consult">
 <div class="svc-wrap">
@@ -27,6 +27,14 @@
     <h1 id="svcTitle">諮詢｜服務入口</h1>
   </header>
 
+  <!-- 2026-12-02 耗耗：「想從這裡開始？填寫表單」搬到最上方 -->
+  <div class="svc-cta">
+    <div>想從這裡開始？</div>
+    <a href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">✍️ 填寫表單</a>
+  </div>
+  <label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
+  <script>/* 2026-12-02 觸覺回饋：Android vibrate；iPhone（iOS 18+）點隱藏 switch */document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".svc-cta a");if(!b)return;if(navigator.vibrate){navigator.vibrate(12)}else{var t=document.getElementById("hpt");if(t)t.click()}},{passive:true});</script>
+
   <main id="svcBody">
     <section class="svc-sec"><h2><span class="svc-ico">🔍</span>這是什麼？</h2><p>諮詢是所有服務的前置環節，也是篩選與定位的起點。</p><p>無論你準備進入 Vocal Editing、一日體驗營，或完整製作，都需要先透過諮詢，確認作品現況與後續可行方向。</p><p>若您不確定該選哪一項，或有特殊需求（如：寫給自己、企業主題曲、愛情故事），請直接選擇「完整製作流程」。</p></section>
     <section class="svc-sec"><h2><span class="svc-ico">⏱</span>會聊多久？</h2><p>一般 45–60 分鐘。</p><p>流程包含作品檢視、需求釐清、後續路徑規劃。時間長短依作品複雜度決定。</p></section>
@@ -36,10 +44,7 @@
     <section class="svc-sec"><h2><span class="svc-ico">📬</span>預約方式</h2><p>填寫表單，並選擇與您目前需求最接近之項目。</p><p class="svc-note">所有項目的諮詢費皆為 NT$1,000，選錯項目不影響費用，請放心填寫。</p></section>
   </main>
 
-  <div class="svc-cta">
-    <div>想從這裡開始？</div>
-    <a href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">✍️ 填寫表單</a>
-  </div>
+
 
   <div id="svcOthers"><nav class="svc-others" aria-label="寫歌課"><div class="svc-others-label">寫歌課</div><p class="svc-course-text">沒寫過歌也可以：初學者實體小班、一對一，兩種上法。</p><div class="svc-others-row"><a class="svc-other" href="/course-hub/">看寫歌課的兩種上法 →</a></div></nav><nav class="svc-others"><div class="svc-others-label">其他服務</div><div class="svc-others-row"><a class="svc-other" href="../vocal/">人聲修整｜Vocal Editing</a><a class="svc-other" href="../workshop/">一日工作坊｜創作歌手 × 製作體驗</a><a class="svc-other" href="../production/">完整製作流程｜詞曲協作・編曲製作・發行</a></div></nav></div>
 
