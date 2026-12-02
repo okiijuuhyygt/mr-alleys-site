@@ -142,6 +142,7 @@ body {
 .svc-cta a:hover { background: #C2453A; color: #F6EEDC; }
 .svc-cta a:active { transform: translate(4px, 4px);
   box-shadow: inset 4px 4px 0 rgba(0,0,0,.18), 4px 0 0 var(--ink), -4px 0 0 var(--ink), 0 4px 0 var(--ink), 0 -4px 0 var(--ink); }
+.svc-cta-note { margin-top: 10px; font-size: 13px; opacity: .9; }
 .hpt { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
 
 /* 其他服務 */
