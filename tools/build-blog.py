@@ -269,7 +269,7 @@ def article_page(p, prev, nxt):
   </article>
   <div class="tags">{tags}</div>
   {LISTEN if p['id'] in LISTEN_IDS else ''}
-  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="/services/consult/">預約諮詢 →</a></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.cta2 .btn');if(!b)return;if(navigator.vibrate){navigator.vibrate(12)}else{var h=document.getElementById('hpt');if(h)h.click()}},{passive:true});</script>
+  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="/services/consult/">預約諮詢 →</a></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
   {nav}
   {FOOT}
 </div>
