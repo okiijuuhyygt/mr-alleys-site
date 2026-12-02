@@ -151,6 +151,16 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 /* 2026-12-02 耗耗定：文章底 CTA 改磚紅 #B23A2E（對照圖他選「原始的」） */
 .cta .btn{background:#B23A2E;color:#F6EEDC;box-shadow:3px 3px 0 #5E1A13}
 .cta .btn:hover{background:#9C3127;color:#F6EEDC;box-shadow:2px 2px 0 #5E1A13}
+/* 2026-12-02 耗耗選 C：預約框改成「諮詢帶走什麼」＋標題螢光筆標全額折抵 */
+.cta2{margin:34px 0 0;padding:22px 20px 20px;border:2px solid var(--brass);background:var(--paper-soft)}
+.cta2 h3{margin:0 0 4px;font-size:1.15rem;line-height:1.5;color:var(--ink)}
+.cta2 .hl{background:linear-gradient(transparent 60%,rgba(178,58,46,.22) 60%);color:#8E2A20;font-weight:800}
+.cta2 .lead{margin:0 0 10px;color:var(--ink);opacity:.85;font-size:.95rem}
+.cta2 ul{list-style:none;margin:0 0 16px;padding:0}
+.cta2 li{position:relative;padding:8px 0 8px 22px;font-size:.98rem;color:var(--ink)}
+.cta2 li:before{content:"—";position:absolute;left:0;top:8px;color:#B23A2E;font-weight:700}
+.cta2 .btn{background:#B23A2E;color:#F6EEDC;box-shadow:3px 3px 0 #5E1A13}
+.cta2 .btn:hover{background:#9C3127;color:#F6EEDC;box-shadow:2px 2px 0 #5E1A13}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}
@@ -206,7 +216,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202a">
+<link rel="stylesheet" href="/css/blog.css?v=20261202b">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -256,7 +266,7 @@ def article_page(p, prev, nxt):
   </article>
   <div class="tags">{tags}</div>
   {LISTEN if p['id'] in LISTEN_IDS else ''}
-  <div class="cta"><span>看完想把自己的歌做出來？從 45 分鐘諮詢開始，把現況跟下一步一次講清楚。</span><a class="btn" href="/services/consult/">預約諮詢 →</a></div>
+  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="/services/consult/">預約諮詢 →</a></div>
   {nav}
   {FOOT}
 </div>
