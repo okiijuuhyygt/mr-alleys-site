@@ -47,6 +47,9 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .cta2 .btn{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-size:16px;line-height:1.5;letter-spacing:.12em;color:#F6EEDC;background:#B23A2E;border:0;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:hover{background:#C2453A;color:#F6EEDC;transform:none;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:active{transform:translate(4px,4px);box-shadow:inset 4px 4px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
+/* 2026-12-02 23:09 耗耗：真像素狗（80×80、14 色、每格一色）GIF 放預約框，固定 2 倍整數放大不變形 */
+.cta2{display:flow-root}.cta-dog{float:right;width:160px;height:160px;margin:0 0 10px 16px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--brass-deep)}
+@media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
@@ -85,7 +88,7 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .chat-fab{color:#F6EEDC;background:#3E7B4C;font-size:.9rem;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.30),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 #26502F,4px 8px 0 #26502F}
 .chat-fab:hover{background:#4A8C59;color:#F6EEDC}
 /* 2026-12-02 耗耗：歌單封面那隻狗修成真像素（每格一色、14 色）做成點頭眨眼 GIF，坐在 LINE 鈕左邊跟著一起動 */
-.chat-fab{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px}.fab-dog{width:34px;height:34px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink)}
+/* 23:09 耗耗：狗頭在 LINE 鈕太小眼睛變形 → 拿掉，改放預約框 */
 .chat-fab:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 .chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}

@@ -163,6 +163,9 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .cta2 .btn{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-size:16px;line-height:1.5;letter-spacing:.12em;color:#F6EEDC;background:#B23A2E;border:0;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:hover{background:#C2453A;color:#F6EEDC;transform:none;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:active{transform:translate(4px,4px);box-shadow:inset 4px 4px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
+/* 2026-12-02 23:09 耗耗：真像素狗（80×80、14 色、每格一色）GIF 放預約框，固定 2 倍整數放大不變形 */
+.cta2{display:flow-root}.cta-dog{float:right;width:160px;height:160px;margin:0 0 10px 16px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--brass-deep)}
+@media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
@@ -201,7 +204,7 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .chat-fab{color:#F6EEDC;background:#3E7B4C;font-size:.9rem;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.30),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 #26502F,4px 8px 0 #26502F}
 .chat-fab:hover{background:#4A8C59;color:#F6EEDC}
 /* 2026-12-02 耗耗：歌單封面那隻狗修成真像素（每格一色、14 色）做成點頭眨眼 GIF，坐在 LINE 鈕左邊跟著一起動 */
-.chat-fab{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px}.fab-dog{width:34px;height:34px;image-rendering:pixelated;box-shadow:0 0 0 2px var(--ink)}
+/* 23:09 耗耗：狗頭在 LINE 鈕太小眼睛變形 → 拿掉，改放預約框 */
 .chat-fab:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 .chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
@@ -226,7 +229,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202g">
+<link rel="stylesheet" href="/css/blog.css?v=20261202h">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -276,11 +279,11 @@ def article_page(p, prev, nxt):
   </article>
   <div class="tags">{tags}</div>
   {LISTEN if p['id'] in LISTEN_IDS else ''}
-  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">預約諮詢 →</a><p class="note">諮詢費 NT$1,000；30 天內進入製作，諮詢費全額折抵。</p></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
+  <div class="cta2"><img class="cta-dog" src="/assets/cta-dog.gif" alt="巷弄故事館的像素狗在錄音室彈琴" width="160" height="160"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">預約諮詢 →</a><p class="note">諮詢費 NT$1,000；30 天內進入製作，諮詢費全額折抵。</p></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
   {nav}
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
@@ -309,7 +312,7 @@ def all_page(posts):
 {secs}
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var q=document.getElementById('q'),none=document.getElementById('qNone'),secs=document.querySelectorAll('.series');q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase(),hit=0;secs.forEach(function(sec){{var n=0;sec.querySelectorAll('li').forEach(function(li){{var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;li.hidden=!ok;if(ok)n++;}});sec.hidden=n===0;hit+=n;}});none.hidden=hit>0;}});}})();</script>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
@@ -343,7 +346,7 @@ def index_page(posts):
   <p class="feed__all"><a class="btn" href="/blog/all/">看全部 {len(posts)} 篇的目錄 →</a></p>
   {FOOT}
 </div>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊"><img class="fab-dog" src="/assets/line-dog.gif" alt="" width="34" height="34">LINE 聊聊</a>
+<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
