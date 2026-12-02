@@ -159,8 +159,11 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .cta2 ul{list-style:none;margin:0 0 16px;padding:0}
 .cta2 li{position:relative;padding:8px 0 8px 22px;font-size:.98rem;color:var(--ink)}
 .cta2 li:before{content:"—";position:absolute;left:0;top:8px;color:#B23A2E;font-weight:700}
-.cta2 .btn{background:#B23A2E;color:#F6EEDC;box-shadow:3px 3px 0 #5E1A13}
-.cta2 .btn:hover{background:#9C3127;color:#F6EEDC;box-shadow:2px 2px 0 #5E1A13}
+/* 2026-12-02 22:54 耗耗：按鈕要跟首頁一樣（照抄 styles.css .hero__cta .btn：黑像素外框＋右下 brass-deep 階梯陰影＋按下往右下凹），底色維持磚紅；按下有觸覺回饋 */
+.cta2 .btn{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-size:16px;line-height:1.5;letter-spacing:.12em;color:#F6EEDC;background:#B23A2E;border:0;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
+.cta2 .btn:hover{background:#C2453A;color:#F6EEDC;transform:none;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
+.cta2 .btn:active{transform:translate(4px,4px);box-shadow:inset 4px 4px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
+.hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .nav2{display:flex;justify-content:space-between;gap:12px;margin:26px 0 0;font-size:.9rem}
@@ -216,7 +219,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202b">
+<link rel="stylesheet" href="/css/blog.css?v=20261202c">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -266,7 +269,7 @@ def article_page(p, prev, nxt):
   </article>
   <div class="tags">{tags}</div>
   {LISTEN if p['id'] in LISTEN_IDS else ''}
-  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="/services/consult/">預約諮詢 →</a></div>
+  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="/services/consult/">預約諮詢 →</a></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.cta2 .btn');if(!b)return;if(navigator.vibrate){navigator.vibrate(12)}else{var h=document.getElementById('hpt');if(h)h.click()}},{passive:true});</script>
   {nav}
   {FOOT}
 </div>
