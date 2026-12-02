@@ -52,6 +52,10 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 @media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
 /* 2026-12-02 23:12 耗耗：標題下一行小字直達表單，大框留文章底 */
 .top-cta{display:inline-block;margin:2px 0 18px;font-size:.88rem;color:#B23A2E;text-decoration:none;border-bottom:1px dashed #B23A2E;padding-bottom:1px}.top-cta:hover{color:#8E2A20;border-bottom-style:solid}
+/* 2026-12-02 23:16 耗耗：浮動 LINE 鈕往下滑會藏起來、怕找不到 → 預約鈕右邊放一顆同款 LINE 聊聊 */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.btn-line{display:inline-flex;align-items:center;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-family:"Cubic 11","Press Start 2P",monospace;font-size:16px;line-height:1.5;letter-spacing:.06em;color:#F6EEDC;background:#3E7B4C;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.30),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 #26502F,4px 8px 0 #26502F}
+.btn-line:hover{background:#4A8C59;color:#F6EEDC}.btn-line:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}

@@ -168,6 +168,10 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 @media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
 /* 2026-12-02 23:12 耗耗：標題下一行小字直達表單，大框留文章底 */
 .top-cta{display:inline-block;margin:2px 0 18px;font-size:.88rem;color:#B23A2E;text-decoration:none;border-bottom:1px dashed #B23A2E;padding-bottom:1px}.top-cta:hover{color:#8E2A20;border-bottom-style:solid}
+/* 2026-12-02 23:16 耗耗：浮動 LINE 鈕往下滑會藏起來、怕找不到 → 預約鈕右邊放一顆同款 LINE 聊聊 */
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.btn-line{display:inline-flex;align-items:center;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-family:"Cubic 11","Press Start 2P",monospace;font-size:16px;line-height:1.5;letter-spacing:.06em;color:#F6EEDC;background:#3E7B4C;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -3px -3px 0 rgba(0,0,0,.18),inset 3px 3px 0 rgba(255,255,255,.30),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 #26502F,4px 8px 0 #26502F}
+.btn-line:hover{background:#4A8C59;color:#F6EEDC}.btn-line:active{transform:translate(4px,4px);box-shadow:inset 3px 3px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
@@ -231,7 +235,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202i">
+<link rel="stylesheet" href="/css/blog.css?v=20261202j">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -282,7 +286,7 @@ def article_page(p, prev, nxt):
   </article>
   <div class="tags">{tags}</div>
   {LISTEN}
-  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">預約諮詢 →</a><p class="note">諮詢費 NT$1,000；30 天內進入製作，諮詢費全額折抵。</p></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
+  <div class="cta2"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><div class="cta-row"><a class="btn" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">預約諮詢 →</a><a class="btn-line" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a></div><p class="note">諮詢費 NT$1,000；30 天內進入製作，諮詢費全額折抵。</p></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn,.cta2 .btn-line");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
   {nav}
   {FOOT}
 </div>
