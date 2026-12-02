@@ -236,7 +236,7 @@ GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>'''
 FOOT = f'<footer class="foot"><a href="/">回首頁</a> ｜ <a href="/blog/">專欄</a> ｜ <a href="/blog/all/">目錄</a></footer>'
-# 2026-12-02 耗耗：GSC 生成式 AI 帶最多人的 10 篇，CTA 上方放巷弄歌單（同首頁那個），讓進來的人聽得到作品
+# 2026-12-02 耗耗：CTA 上方放巷弄歌單（先放 GSC 前 10 篇，23:10 他令全站都補；LISTEN_IDS 留著備查）（同首頁那個），讓進來的人聽得到作品
 LISTEN_IDS = {'q01','se08-002','se06-006','se08-007','se05-004','se03-011','q02','se05-011','se03-016','se03-003'}
 LISTEN = ('<div class="cta-listen"><p>先聽聽我們做過的歌：</p>'
           '<iframe loading="lazy" title="巷弄故事館作品歌單" src="https://open.spotify.com/embed/playlist/4RXBEgeJiThrAK4wvNJMxf?utm_source=generator&theme=0" '
@@ -278,7 +278,7 @@ def article_page(p, prev, nxt):
 {figs}
   </article>
   <div class="tags">{tags}</div>
-  {LISTEN if p['id'] in LISTEN_IDS else ''}
+  {LISTEN}
   <div class="cta2"><img class="cta-dog" src="/assets/cta-dog.gif" alt="巷弄故事館的像素狗在錄音室彈琴" width="160" height="160"><h3>不確定下一步？先花 45 分鐘講清楚，諮詢費<span class="hl">全額折抵</span>製作費</h3><p class="lead">諮詢結束，你會帶走：</p><ul><li>弄清楚自己要的是什麼：編曲、混音，還是整首做完</li><li>聽完你的 Demo，給具體的修改建議</li><li>接下來要做什麼、大概多久、要準備什麼</li><li>這份建議你帶得走，不管最後找誰做都用得上</li></ul><a class="btn" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">預約諮詢 →</a><p class="note">諮詢費 NT$1,000；30 天內進入製作，諮詢費全額折抵。</p></div><label class="hpt" id="hpt" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label><script>/* 2026-12-02 觸覺回饋：Android 用 vibrate；iPhone（iOS 18+）點隱藏的 switch 觸發系統震動 */document.addEventListener("pointerdown",function(e){{var b=e.target.closest&&e.target.closest(".cta2 .btn");if(!b)return;if(navigator.vibrate){{navigator.vibrate(12)}}else{{var h=document.getElementById("hpt");if(h)h.click()}}}},{{passive:true}});</script>
   {nav}
   {FOOT}
