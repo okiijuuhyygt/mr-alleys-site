@@ -43,7 +43,7 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .cta2 ul{list-style:none;margin:0 0 16px;padding:0}
 .cta2 li{position:relative;padding:8px 0 8px 22px;font-size:.98rem;color:var(--ink)}
 .cta2 li:before{content:"—";position:absolute;left:0;top:8px;color:#B23A2E;font-weight:700}
-/* 2026-12-02 22:54 耗耗：按鈕要跟首頁一樣（照抄 styles.css .hero__cta .btn：黑像素外框＋右下 brass-deep 階梯陰影＋按下往右下凹），底色維持磚紅；按下有觸覺回饋 */
+/* 2026-12-02 23:03 耗耗：預約鈕直達 Tally 表單（funnel 共用表單 mVX4vM）。22:54 耗耗：按鈕要跟首頁一樣（照抄 styles.css .hero__cta .btn：黑像素外框＋右下 brass-deep 階梯陰影＋按下往右下凹），底色維持磚紅；按下有觸覺回饋 */
 .cta2 .btn{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 8px 4px;padding:13px 18px 12px;font-size:16px;line-height:1.5;letter-spacing:.12em;color:#F6EEDC;background:#B23A2E;border:0;text-decoration:none;-webkit-font-smoothing:none;transition:transform .06s,box-shadow .06s,background .15s;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:hover{background:#C2453A;color:#F6EEDC;transform:none;box-shadow:inset -4px -4px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.25),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink),8px 4px 0 var(--brass-deep),4px 8px 0 var(--brass-deep)}
 .cta2 .btn:active{transform:translate(4px,4px);box-shadow:inset 4px 4px 0 rgba(0,0,0,.18),4px 0 0 var(--ink),-4px 0 0 var(--ink),0 4px 0 var(--ink),0 -4px 0 var(--ink)}
