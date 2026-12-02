@@ -166,6 +166,8 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 /* 2026-12-02 23:09 耗耗：真像素狗（80×80、14 色、每格一色）GIF 放預約框，固定 2 倍整數放大不變形 */
 .cta2{display:flow-root}.cta-dog{float:right;width:160px;height:160px;margin:0 0 10px 16px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--brass-deep)}
 @media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
+/* 2026-12-02 23:12 耗耗：標題下一行小字直達表單，大框留文章底 */
+.top-cta{display:inline-block;margin:2px 0 18px;font-size:.88rem;color:#B23A2E;text-decoration:none;border-bottom:1px dashed #B23A2E;padding-bottom:1px}.top-cta:hover{color:#8E2A20;border-bottom-style:solid}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
@@ -229,7 +231,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="icon" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
-<link rel="stylesheet" href="/css/blog.css?v=20261202h">
+<link rel="stylesheet" href="/css/blog.css?v=20261202i">
 {extra}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
@@ -273,6 +275,7 @@ def article_page(p, prev, nxt):
   <div class="badge">MR.ALLEYS · 音樂製作專欄 · {html.escape(p['series'])}</div>
   <h1>{html.escape(p['title'])}</h1>
   <div class="meta"><span>陳則皞</span><span>{p['date']}{'（' + p['updated'] + ' 更新）' if p['updated'] else ''}</span><span><a href="/blog/all/#{p['pref']}">{html.escape(p['series'])}</a></span></div>
+  <a class="top-cta" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">想直接聊你的歌？預約諮詢（30 天內折抵）→</a>
   <article>
 {p['html']}
 {figs}

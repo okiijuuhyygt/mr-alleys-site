@@ -50,6 +50,8 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 /* 2026-12-02 23:09 耗耗：真像素狗（80×80、14 色、每格一色）GIF 放預約框，固定 2 倍整數放大不變形 */
 .cta2{display:flow-root}.cta-dog{float:right;width:160px;height:160px;margin:0 0 10px 16px;image-rendering:pixelated;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px var(--brass-deep)}
 @media (max-width:520px){.cta-dog{float:none;display:block;margin:0 auto 16px}}
+/* 2026-12-02 23:12 耗耗：標題下一行小字直達表單，大框留文章底 */
+.top-cta{display:inline-block;margin:2px 0 18px;font-size:.88rem;color:#B23A2E;text-decoration:none;border-bottom:1px dashed #B23A2E;padding-bottom:1px}.top-cta:hover{color:#8E2A20;border-bottom-style:solid}
 .cta2 .note{margin:10px 0 0;font-size:.85rem;color:var(--ink);opacity:.75}
 .hpt{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
 .cta-listen{margin:30px 0 0}.cta-listen p{margin:0 0 8px;font-size:.95rem;color:var(--ink)}.cta-listen iframe{width:100%;height:152px;border:0;border-radius:12px}
