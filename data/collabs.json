@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-27",
  "hao": {
   "name": "陳則皞",
   "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
@@ -15,6 +15,20 @@
      "作曲",
      "製作人",
      "編曲"
+    ]
+   },
+   {
+    "title": "狗勾gogo",
+    "trackId": "4XlgcYRKFuJld4QBMAzSIj",
+    "roles": [
+     "製作人",
+     "編曲",
+     "混音",
+     "錄音",
+     "配唱",
+     "作詞",
+     "作曲",
+     "演唱"
     ]
    },
    {
@@ -908,6 +922,17 @@
       "錄音",
       "配唱"
      ]
+    },
+    {
+     "title": "Hold You Closer",
+     "trackId": "3WNOOdo8pAadhnMjcJSakC",
+     "roles": [
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱"
+     ]
     }
    ],
    "sprite": "/credits/sprites/sprite-33.png"
@@ -1120,6 +1145,20 @@
     }
    ],
    "songs": [
+    {
+     "title": "狗勾gogo",
+     "trackId": "4XlgcYRKFuJld4QBMAzSIj",
+     "roles": [
+      "製作人",
+      "編曲",
+      "混音",
+      "錄音",
+      "配唱",
+      "作詞",
+      "作曲",
+      "演唱"
+     ]
+    },
     {
      "title": "白熊效應",
      "trackId": "0bh5WdCeCH4zi47Mx1SEhE",
