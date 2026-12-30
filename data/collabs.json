@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-31",
  "hao": {
   "name": "陳則皞",
   "uri": "spotify:artist:2td4gZxQongsxOty2EnlB5",
@@ -165,6 +165,16 @@
    "uri": "spotify:artist:6r97ZfWTrw6Q58WF1iXUru",
    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174341f1a13c1caf0f540b7cb6f",
    "songs": [
+    {
+     "title": "醒不來的夢",
+     "trackId": "4skbhPKp7TzcmDpbsxSg8l",
+     "roles": [
+      "製作人",
+      "編曲",
+      "混音",
+      "配唱"
+     ]
+    },
     {
      "title": "再見",
      "trackId": "7BfcYcONRXfbXLanSj6Fsk",
