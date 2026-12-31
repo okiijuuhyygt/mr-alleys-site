@@ -188,5 +188,5 @@ body {
   body { padding: 12px; }
 }
 
-/* 2026-12-31 重點字：粗體加底線 */
-.svc-key{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:#b8801f}
+/* 2026-12-31 重點字：粗體（2026-12-31 耗耗：不要底線） */
+.svc-key{font-weight:700;color:var(--ink)}
