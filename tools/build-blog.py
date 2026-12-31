@@ -8,7 +8,7 @@
 import re, os, sys, json, glob, html, shutil, datetime
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = 'https://mralleys.com'; TODAY = datetime.date.today().isoformat()
-SERIES_ORDER = ['qa','se01','se09','se02','se03','se05','se06','se04','se07','se10','se08']
+SERIES_ORDER = ['qa','se01','se09','se02','se03','se05','se06','se04','se07','se10','se11','se08']
 HIDE_SERIES = set()  # 目錄不列但頁面仍產（例：'se08'）
 CJK = r'[一-鿿　-〿＀-￯]'
 CJKL = r'[一-鿿　-〿＀-￯」』）]'   # 左鄰：含收尾全形括號
@@ -253,9 +253,11 @@ LISTEN = ('<div class="cta-listen"><p>先聽聽我們做過的歌：</p>'
 
 def article_page(p, prev, nxt):
     url = f'{BASE}/blog/{p["id"]}/'
+    # 2027-01-01：frontmatter 有寫 author_id 的文章，作者接到藝人站那個身分代號；沒寫的照舊，舊文章不會跟著變
+    author = {"@type":"Person","@id":p['author_id'],"name":"陳則皞","url":p['author_id'].split('#')[0]} if p['author_id'] else {"@type":"Person","name":"陳則皞","url":BASE+"/"}
     ld = {"@context":"https://schema.org","@graph":[
         {"@type":"Article","@id":url+"#article","headline":p['title'],"description":p['desc'],"inLanguage":"zh-Hant","datePublished":p['date'],"dateModified":p['updated'] or p['date'],"mainEntityOfPage":{"@type":"WebPage","@id":url},"keywords":", ".join(p['keywords']+p['tags']),"articleSection":p['series'],
-         "author":{"@type":"Person","name":"陳則皞","url":BASE+"/"},"publisher":{"@type":"Organization","name":"巷弄故事館 Mr.Alleys","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/apple-touch-icon.png"}},"image":BASE+"/assets/og-image-v8.jpg"},
+         "author":author,"publisher":{"@type":"Organization","name":"巷弄故事館 Mr.Alleys","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/apple-touch-icon.png"}},"image":BASE+"/assets/og-image-v8.jpg"},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"巷弄故事館","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"音樂製作專欄","item":BASE+"/blog/"},{"@type":"ListItem","position":3,"name":p['title'],"item":url}]}]}
     if p['faq']:
         ld['@graph'].append({"@type":"FAQPage","@id":url+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in p['faq']]})
@@ -395,7 +397,7 @@ for f in sorted(glob.glob(f'{SITE}/blog-src/*.md')):
     title = normalize_punct(fm['title'])
     desc = normalize_punct(re.sub(r'\s+', ' ', re.sub(r'[#*`>|\-]', '', body.strip().split('\n\n')[0])))[:110]
     if (fm.get('description') or '').strip(): desc = normalize_punct(fm['description'].strip())   # 2026-12-31：手寫的搜尋簡介優先
-    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
+    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
 SERIES = {p['pref']: p['series'] for p in posts}
 ids = [p['id'] for p in posts]; assert len(set(ids)) == len(ids), '重複 id'
 
