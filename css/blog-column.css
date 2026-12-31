@@ -12,10 +12,14 @@ article.col blockquote{margin:22px 0;padding:10px 18px;border-left:4px solid var
 /* 問答：問題一行、答案一行 */
 article.col .faq p{margin:0 0 24px}
 article.col .faq p:last-child{margin-bottom:0}
-article.col .faq strong{display:block;margin-bottom:4px;background:none;color:var(--brass-deep)}
-article.col .faq strong + br{display:none}
+article.col .qa>strong:first-child{display:block;margin-bottom:4px;background:none;color:var(--brass-deep)}
+article.col .qa>strong:first-child + br{display:none}
 /* 影片、資料來源、作者 */
 article.col .watch{font-weight:700}
 article.col .src{font-size:.84rem;line-height:1.8;color:var(--ink-soft)}
 article.col .src a{color:inherit}
 article.col .bio{color:var(--ink)}
+/* 清單、表格 */
+article.col ul,article.col ol{margin:0 0 20px;padding-left:1.3em}
+article.col li{margin:0 0 8px}
+article.col .tbl{margin:0 0 22px}

@@ -119,8 +119,12 @@ def column_layout(h):
     """2027-01-01 耗耗：版面要像 Notion，大段落之間有分隔線、層次一眼分得出來。
     自動做：每個大標前加 <hr>；第一段＝答案框；問答、影片、資料來源、作者各有自己的樣子。"""
     h = re.sub(r'(?<!<hr>\n)(?=<h3>)', '<hr>\n', h)
-    h = h.replace('<p>', '<p class="ans">', 1)
+    # 答案框只給「第一段真的在回答標題」的文章：第一段開頭要是「先講答案」，且不超過 110 字（太長就先在 md 斷段）
+    first = re.match(r'<p>(.*?)</p>', h, re.S)
+    plain = re.sub(r'<[^>]+>', '', first.group(1)) if first else ''
+    if plain.startswith('先講答案') and len(plain) <= 110: h = h.replace('<p>', '<p class="ans">', 1)
     h = re.sub(r'(<h3>常見問[答題].*?)(?=\n<hr>|\Z)', r'<section class="faq">\1</section>', h, flags=re.S)
+    h = re.sub(r'<section class="faq">.*?</section>', lambda m: re.sub(r'<p>(?=<strong>[^<]*[？?]</strong><br>)', '<p class="qa">', m.group(0)), h, flags=re.S)
     h = re.sub(r'<p>(?=這一篇有影片版)', '<p class="watch">', h)
     h = re.sub(r'<p>(?=資料來源：)', '<p class="src">', h)
     h = re.sub(r'<p>(?=我是陳則皞)', '<p class="bio">', h)
@@ -291,7 +295,7 @@ def article_page(p, prev, nxt):
             figs += f'<figure><img src="/blog/assets/{a}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{html.escape(cap)}</figcaption></figure>'
     tags = ''.join(f'<span>{html.escape(t)}</span>' for t in dict.fromkeys(p['keywords'] + p['tags']))
     nav = '<nav class="nav2">' + (f'<a href="/blog/{prev["id"]}/">← {html.escape(prev["title"][:22])}</a>' if prev else '<span></span>') + (f'<a href="/blog/{nxt["id"]}/">{html.escape(nxt["title"][:22])} →</a>' if nxt else '<span></span>') + '</nav>'
-    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101a">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
+    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101b">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
 <body>
 <div class="wrap">
   <a class="back" href="/blog/">← 專欄</a>
