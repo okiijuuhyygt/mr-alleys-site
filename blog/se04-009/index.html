@@ -19,6 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="https://mralleys.com/blog/feed.xml">
 <link rel="stylesheet" href="/css/blog.css?v=20261202k">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://mralleys.com/blog/se04-009/#article", "headline": "Suno 生成後怎麼混音？插件處理順序錯了，後面全部歪", "description": "先講答案：處理 AI 加真人聲的混音，順序比你用哪個外掛還重要。我的鐵則是先去噪、再去齒音、然後才修音準，最後才進常規混音鏈。順序錯了，後面全部歪。", "inLanguage": "zh-Hant", "datePublished": "2026-09-04", "dateModified": "2026-09-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mralleys.com/blog/se04-009/"}, "keywords": "Suno 混音 順序, AI 人聲 混音, 去噪 去齒音, Suno 後製, 陳則皞, 音樂製作, Suno, AI音樂, 混音", "articleSection": "AI 音樂製作", "author": {"@type": "Person", "name": "陳則皞", "url": "https://mralleys.com/"}, "publisher": {"@type": "Organization", "name": "巷弄故事館 Mr.Alleys", "url": "https://mralleys.com/", "logo": {"@type": "ImageObject", "url": "https://mralleys.com/apple-touch-icon.png"}}, "image": "https://mralleys.com/assets/og-image-v8.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "巷弄故事館", "item": "https://mralleys.com/"}, {"@type": "ListItem", "position": 2, "name": "音樂製作專欄", "item": "https://mralleys.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Suno 生成後怎麼混音？插件處理順序錯了，後面全部歪", "item": "https://mralleys.com/blog/se04-009/"}]}, {"@type": "FAQPage", "@id": "https://mralleys.com/blog/se04-009/#faq", "mainEntity": [{"@type": "Question", "name": "照這個順序做，還是覺得人聲怪怪的，是哪裡出錯？", "acceptedAnswer": {"@type": "Answer", "text": "回頭檢查去噪那一步有沒有清乾淨。雜訊沒清乾淨就進 Melodyne，後面修音準會修出鬼影，聽起來就是那種說不出哪裡怪的違和感。"}}, {"@type": "Question", "name": "沒有 RX 這類專業去噪外掛，可以跳過去噪直接修音準嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以先試著用內建的降噪或簡單的 EQ 高通把明顯的頻譜殘渣切掉，能清多少算多少，順序不能反。就算工具陽春，先去噪再修音準這個大方向不能省。"}}, {"@type": "Question", "name": "這套順序只適用 Suno，其他 AI 生成的歌也一樣嗎？", "acceptedAnswer": {"@type": "Answer", "text": "一樣。只要是 AI 生成人聲，都會有類似的頻譜殘渣跟音準假象問題，去噪、去齒音、修音準、混音這個順序是通用邏輯，不是 Suno 專屬的偏方。"}}]}]}</script>
+<link rel="stylesheet" href="/css/blog-column.css?v=20270101c">
 </head>
 <body>
 <div class="wrap">
@@ -27,22 +28,37 @@
   <h1>Suno 生成後怎麼混音？插件處理順序錯了，後面全部歪</h1>
   <div class="meta"><span>陳則皞</span><span>2026-09-04</span><span><a href="/blog/all/#se04">AI 音樂製作</a></span></div>
   <a class="top-cta" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">想直接聊你的歌？預約諮詢（30 天內折抵）→</a>
-  <article>
-<p>先講答案：處理 AI 加真人聲的混音，順序比你用哪個外掛還重要。我的鐵則是先去噪、再去齒音、然後才修音準，最後才進常規混音鏈。順序錯了，後面全部歪。</p>
-<p>這篇先講這個順序怎麼排，再講伴奏太滿、鼓太軟這兩個 AI 常見的毛病怎麼救。如果你想先搞懂那層毛毛的雜訊是哪來的，可以看<a href="/blog/se04-003/">這篇</a>。</p>
-<h3>順序：去噪 → 去齒音 → 修音準 → 混音</h3>
-<p>第一步 de-noise（去噪，用 RX 的 Spectral De-noise 清掉 AI 的頻譜殘渣）。第二步 de-ess（去齒音，把「ㄙ、ㄘ」那種刺耳的高頻壓下來）。第三步才上 Melodyne（修音準的工具）。</p>
-<p>為什麼修音準要放這麼後面？因為 Melodyne 是靠分析音高工作的，你要是先修音準、雜訊還在，它會把雜訊也當成一個音高去抓，修出一堆鬼影。先把髒東西清乾淨，它才看得清人聲真正的音高。這個順序我吃過虧才記牢的，跳過任何一步都會在後面付出更多時間。</p>
-<h3>給人聲讓路：Mid-Side EQ</h3>
-<p>AI 伴奏最麻煩的是頻率太滿，人聲一進去就被蓋住。我會對伴奏做 Mid-Side EQ（把中間和兩側分開處理的等化器），衰減中間聲道 300Hz 到 2kHz 那段，那正是人聲的家。把中間挖一個位置出來，人聲不用開大聲就浮得上來，整體也不會糊成一團。這個做法跟一般編曲替人聲讓位的邏輯是同一件事，只是這次是對著整條 AI 伴奏動刀，而不是單一樂器。</p>
-<h3>讓鼓跳出來、補一層真高頻</h3>
-<p>AI 的鼓常常軟軟的沒有衝勁。我會用 Transient Shaper（瞬態塑形器，專門調整聲音「打」出來那一下的力道）加重鼓的 attack，讓鼓點跳出來。再疊一層真實的 shaker 或 hi-hat，可以是 Splice 的取樣或 Logic 內建的 Drummer，用真高頻蓋在 AI 的假高頻上面，騙過耳朵，整首瞬間有空氣感。這幾招疊起來，AI 味就掉掉一大半。</p>
-<h3>常見問答</h3>
-<p><strong>照這個順序做，還是覺得人聲怪怪的，是哪裡出錯？</strong><br>回頭檢查去噪那一步有沒有清乾淨。雜訊沒清乾淨就進 Melodyne，後面修音準會修出鬼影，聽起來就是那種說不出哪裡怪的違和感。</p>
-<p><strong>沒有 RX 這類專業去噪外掛，可以跳過去噪直接修音準嗎？</strong><br>可以先試著用內建的降噪或簡單的 EQ 高通把明顯的頻譜殘渣切掉，能清多少算多少，順序不能反。就算工具陽春，先去噪再修音準這個大方向不能省。</p>
-<p><strong>這套順序只適用 Suno，其他 AI 生成的歌也一樣嗎？</strong><br>一樣。只要是 AI 生成人聲，都會有類似的頻譜殘渣跟音準假象問題，去噪、去齒音、修音準、混音這個順序是通用邏輯，不是 Suno 專屬的偏方。</p>
+  <article class="col">
+<p class="ans">先講答案：處理 AI 加真人聲的混音，順序比你用哪個外掛還重要。我的鐵則是<strong>先去噪、再去齒音、然後才修音準，最後才進常規混音鏈</strong>。</p>
+<p>順序錯了，後面全部歪。</p>
+<p>這篇<strong>先講這個順序怎麼排</strong>，再講伴奏太滿、鼓太軟這兩個 AI 常見的毛病怎麼救。</p>
+<p>如果你想先搞懂那層毛毛的雜訊是哪來的，可以看<a href="/blog/se04-003/">這篇</a>。</p>
 <hr>
-<p>我是陳則皞，音樂製作人，平常在做編曲、混音、客製化歌曲，也教寫歌。手上的 Suno demo 卡在混音這一關，帶著檔案來聊最快，從 <a href="/services/consult/">45–60 分鐘諮詢</a> 開始；想把它做成完整發行的成品，看 <a href="/services/production/">完整製作流程</a>，人聲部分需要更細的處理可以看 <a href="/services/vocal/">人聲修整</a>。</p>
+<h3>順序：去噪 → 去齒音 → 修音準 → 混音</h3>
+<p>第一步 <strong>de-noise</strong>（去噪，用 RX 的 Spectral De-noise 清掉 AI 的頻譜殘渣）。</p>
+<p>第二步 <strong>de-ess</strong>（去齒音，把「ㄙ、ㄘ」那種刺耳的高頻壓下來）。</p>
+<p>第三步才上 <strong>Melodyne</strong>（修音準的工具）。</p>
+<p>為什麼修音準要放這麼後面？因為 Melodyne 是靠分析音高工作的，你要是先修音準、雜訊還在，<strong>它會把雜訊也當成一個音高去抓</strong>，修出一堆鬼影。</p>
+<p>先把髒東西清乾淨，它才看得清人聲真正的音高。</p>
+<p>這個順序我吃過虧才記牢的，跳過任何一步都會在後面付出更多時間。</p>
+<hr>
+<h3>給人聲讓路：Mid-Side EQ</h3>
+<p>AI 伴奏最麻煩的是頻率太滿，人聲一進去就被蓋住。</p>
+<p>我會對伴奏做 Mid-Side EQ（把中間和兩側分開處理的等化器），<strong>衰減中間聲道 300Hz 到 2kHz 那段</strong>，那正是人聲的家。</p>
+<p>把中間挖一個位置出來，<strong>人聲不用開大聲就浮得上來</strong>，整體也不會糊成一團。</p>
+<p>這個做法跟一般編曲替人聲讓位的邏輯是同一件事，只是這次是對著整條 AI 伴奏動刀，而不是單一樂器。</p>
+<hr>
+<h3>讓鼓跳出來、補一層真高頻</h3>
+<p>AI 的鼓常常軟軟的沒有衝勁。</p>
+<p>我會用 Transient Shaper（瞬態塑形器，專門調整聲音「打」出來那一下的力道）<strong>加重鼓的 attack</strong>，讓鼓點跳出來。</p>
+<p>再疊一層真實的 shaker 或 hi-hat，可以是 Splice 的取樣或 Logic 內建的 Drummer，<strong>用真高頻蓋在 AI 的假高頻上面</strong>，騙過耳朵，整首瞬間有空氣感。這幾招疊起來，AI 味就掉掉一大半。</p>
+<hr>
+<section class="faq"><h3>常見問答</h3>
+<p class="qa"><strong>照這個順序做，還是覺得人聲怪怪的，是哪裡出錯？</strong><br><strong>回頭檢查去噪那一步有沒有清乾淨</strong>。雜訊沒清乾淨就進 Melodyne，後面修音準會修出鬼影，聽起來就是那種說不出哪裡怪的違和感。</p>
+<p class="qa"><strong>沒有 RX 這類專業去噪外掛，可以跳過去噪直接修音準嗎？</strong><br>可以先試著用內建的降噪或簡單的 EQ 高通把明顯的頻譜殘渣切掉，能清多少算多少，<strong>順序不能反</strong>。就算工具陽春，先去噪再修音準這個大方向不能省。</p>
+<p class="qa"><strong>這套順序只適用 Suno，其他 AI 生成的歌也一樣嗎？</strong><br>一樣。只要是 AI 生成人聲，都會有類似的頻譜殘渣跟音準假象問題，去噪、去齒音、修音準、混音<strong>這個順序是通用邏輯</strong>，不是 Suno 專屬的偏方。</p></section>
+<hr>
+<p class="bio">我是陳則皞，音樂製作人，平常在做編曲、混音、客製化歌曲，也教寫歌。手上的 Suno demo 卡在混音這一關，帶著檔案來聊最快，從 <a href="/services/consult/">45–60 分鐘諮詢</a> 開始；想把它做成完整發行的成品，看 <a href="/services/production/">完整製作流程</a>，人聲部分需要更細的處理可以看 <a href="/services/vocal/">人聲修整</a>。</p>
 
   </article>
   <div class="tags"><span>Suno 混音 順序</span><span>AI 人聲 混音</span><span>去噪 去齒音</span><span>Suno 後製</span><span>陳則皞</span><span>音樂製作</span><span>Suno</span><span>AI音樂</span><span>混音</span></div>
