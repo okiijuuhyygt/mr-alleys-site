@@ -275,7 +275,25 @@ def rich(s):
     return re.sub(r'\*\*(.+?)\*\*', r'<strong class="svc-key">\1</strong>', esc(s))
 
 
-def render_service(page, all_pages):
+def set_service_ld(doc, page, services):
+    """2026-12-31：服務頁的結構資料（Service＋價格＋常見問題＋麵包屑），全部取自頁面上看得到的字。價格只放固定價，寫「依規模」「起」的不放。"""
+    url = f'https://mralleys.com/services/{page["slug"]}/'
+    svc = next((s for s in services if s.get('detailUrl') == f'/services/{page["slug"]}/'), {})
+    node = {"@type": "Service", "@id": url + "#service", "name": page['title'], "url": url, "areaServed": "TW", "inLanguage": "zh-Hant",
+            "description": page.get('metaDescription') or page.get('lead') or '', "provider": {"@id": "https://mralleys.com/#org", "@type": "ProfessionalService", "name": "巷弄故事館 MR. ALLEYS", "url": "https://mralleys.com/"}}
+    if svc.get('priceNumeric') and str(svc.get('priceLabel') or '').startswith('NT$') and '起' not in svc['priceLabel']:
+        node["offers"] = {"@type": "Offer", "price": str(svc['priceNumeric']), "priceCurrency": "TWD", "url": url, "description": svc.get('priceNote') or ''}
+    node = {k: v for k, v in node.items() if v and k != 'inLanguage'}
+    graph = [node, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "巷弄故事館", "item": "https://mralleys.com/"}, {"@type": "ListItem", "position": 2, "name": page['title'], "item": url}]}]
+    qa = [re.match(r'\*\*(.+?)\*\*\s*(.+)$', p, re.S) for s in page.get('sections') or [] if s.get('heading') in ('常見問題', '常見問答') for p in s.get('paras') or []]
+    if any(qa):
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [{"@type": "Question", "name": m.group(1), "acceptedAnswer": {"@type": "Answer", "text": m.group(2)}} for m in qa if m]})
+    tag = '<script type="application/ld+json" id="svcLd">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+    doc = re.sub(r'<script type="application/ld\+json" id="svcLd">.*?</script>\n?', '', doc, flags=re.S)
+    return doc.replace('</head>', tag + '\n</head>', 1)
+
+
+def render_service(page, all_pages, services=()):
     path = os.path.join(SITE, 'services', page['slug'], 'index.html')
     doc = open(path, encoding='utf-8').read()
     doc = set_head(doc, page.get('docTitle') or (page['title'] + ' · 巷弄故事館 MR. ALLEYS'), page.get('metaDescription'))
@@ -295,6 +313,7 @@ def render_service(page, all_pages):
         out.append(f'<section class="svc-sec"><h2>{h}</h2>{body}</section>')
     doc = set_inner(doc, 'svcBody', '\n    ' + '\n    '.join(out) + '\n  ')
 
+    doc = set_service_ld(doc, page, services)
     others = ''.join(f'<a class="svc-other" href="../{attr(p["slug"])}/">{esc(p["title"])}</a>'
                      for p in all_pages if p['id'] != page['id'])
     nav = f'<nav class="svc-others"><div class="svc-others-label">其他服務</div><div class="svc-others-row">{others}</div></nav>'
@@ -311,7 +330,7 @@ def main():
     results = [render_home(c)]
     pages = c.get('servicePages') or []
     for p in pages:
-        results.append(render_service(p, pages))
+        results.append(render_service(p, pages, (c.get('services') or []) + (c.get('servicesHidden') or [])))
     seo = c.get('seo') or {}
     for key, rel in (('courseHub', 'course-hub/index.html'), ('course', 'course/index.html')):
         if seo.get(key):

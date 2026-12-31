@@ -72,6 +72,7 @@ def md_to_html(md):
     while i < n:
         l = lines[i]
         if not l.strip(): flush_para(buf); buf = []; i += 1; continue
+        if re.match(r'^-{3,}\s*$', l): flush_para(buf); buf = []; out.append('<hr>'); i += 1; continue   # 2026-12-31：分隔線以前會印成三個減號
         m = re.match(r'^(#{1,6})\s+(.*)$', l)
         if m:
             flush_para(buf); buf = []; lvl = min(len(m.group(1)) + 1, 4)
@@ -256,6 +257,8 @@ def article_page(p, prev, nxt):
         {"@type":"Article","@id":url+"#article","headline":p['title'],"description":p['desc'],"inLanguage":"zh-Hant","datePublished":p['date'],"dateModified":p['updated'] or p['date'],"mainEntityOfPage":{"@type":"WebPage","@id":url},"keywords":", ".join(p['keywords']+p['tags']),"articleSection":p['series'],
          "author":{"@type":"Person","name":"陳則皞","url":BASE+"/"},"publisher":{"@type":"Organization","name":"巷弄故事館 Mr.Alleys","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/apple-touch-icon.png"}},"image":BASE+"/assets/og-image-v8.jpg"},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"巷弄故事館","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"音樂製作專欄","item":BASE+"/blog/"},{"@type":"ListItem","position":3,"name":p['title'],"item":url}]}]}
+    if p['faq']:
+        ld['@graph'].append({"@type":"FAQPage","@id":url+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in p['faq']]})
     # 2026-09-06 耗耗定：每篇分享縮圖用痞客邦那張（frontmatter cover:），只進 og:image，不進頁面
     cover_url = None
     if p.get('cover'):
@@ -376,13 +379,23 @@ def parse_fm(s):
             k, v = line.split(':', 1); fm[k.strip()] = v.strip()
     return fm, s[m.end():]
 def listval(v): return [x.strip() for x in v.strip('[]').split(',') if x.strip()] if v else []
+def faq_pairs(body):
+    """「## 常見問答」底下的 **問題？**＋答案 → [(問, 答純文字)]，給 FAQPage 用（2026-12-31；字跟頁面上看得到的一樣，不另外寫）。"""
+    m = re.search(r'^##\s*常見問(?:答|題)[^\n]*\n(.*?)(?=^##\s|^---\s*$|\Z)', body, re.S | re.M)
+    if not m: return []
+    out = []
+    for q, a in re.findall(r'^\*\*([^*\n]+?)\*\*[ \t]*\n(.*?)(?=^\*\*[^*\n]+?\*\*[ \t]*\n|\Z)', m.group(1), re.S | re.M):
+        a = re.sub(r'\[([^\]]*)\]\([^)]*\)', r'\1', a); a = re.sub(r'\s+', ' ', re.sub(r'[*`]', '', a)).strip()
+        if a: out.append((normalize_punct(q.strip()), normalize_punct(a)))
+    return out
 posts = []
 for f in sorted(glob.glob(f'{SITE}/blog-src/*.md')):
     fm, body = parse_fm(open(f, encoding='utf-8').read())
     pid = fm['id']; pref = fm.get('series_key') or re.match(r'([a-z]+\d*)', pid).group(1)
     title = normalize_punct(fm['title'])
     desc = normalize_punct(re.sub(r'\s+', ' ', re.sub(r'[#*`>|\-]', '', body.strip().split('\n\n')[0])))[:110]
-    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, desc=desc, html=md_to_html(body.strip())))
+    if (fm.get('description') or '').strip(): desc = normalize_punct(fm['description'].strip())   # 2026-12-31：手寫的搜尋簡介優先
+    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
 SERIES = {p['pref']: p['series'] for p in posts}
 ids = [p['id'] for p in posts]; assert len(set(ids)) == len(ids), '重複 id'
 
