@@ -23,3 +23,5 @@ article.col .bio{color:var(--ink)}
 article.col ul,article.col ol{margin:0 0 20px;padding-left:1.3em}
 article.col li{margin:0 0 8px}
 article.col .tbl{margin:0 0 22px}
+/* 按鈕單獨一段才是按鈕；夾在句子裡的就用一般連結的樣子，不擠壞行距 */
+article.col p:not(.btn-row) .btn{display:inline;margin:0;padding:0;border:0;box-shadow:none;background:none;font-family:inherit;font-size:inherit;letter-spacing:0;color:var(--quest);font-weight:700;text-decoration:underline;transform:none}

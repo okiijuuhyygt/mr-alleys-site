@@ -56,7 +56,7 @@ def inline(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
     s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', s)
     s = re.sub(r'\[([^\]]+)\]\((/[^)\s]+)\)', r'<a href="\2">\1</a>', s)
-    s = re.sub(r'(?<![">])(https?://[^\s<]+)', r'<a href="\1" target="_blank" rel="noopener">\1</a>', s)
+    s = re.sub(r'(?<![">])(https?://[!-;=?-~]+)', r'<a href="\1" target="_blank" rel="noopener">\1</a>', s)
     return s
 def md_to_html(md):
     # 痞客邦 CDN 註記行（【示意圖①】已上架 CDN: https://pimg…（原檔 xxx.png）——說明）→ 本站圖
@@ -109,7 +109,8 @@ def md_to_html(md):
         else: label, to = '打開連結 →', href
         ext = ' target="_blank" rel="noopener"' if to.startswith('http') else ''
         return f'<a class="btn" href="{to}"{ext}>{label}</a>'
-    htmltext = re.sub(r'[：:]\s*<a href="(https?://[^"]+)"[^>]*>https?://[^<]+</a>', lambda m: '。' + _btn(m), htmltext)
+    # 2027-01-01：網址只收半形字，不然後面的「，華語抒情」會被吃進連結變 404；冒號只在網址是句尾時才收成句號
+    htmltext = re.sub(r'[：:]\s*<a href="(https?://[^"]+)"[^>]*>https?://[^<]+</a>。?(?=</p>|<br>)', lambda m: '。' + _btn(m), htmltext)
     htmltext = re.sub(r'<a href="(https?://[^"]+)"[^>]*>https?://[^<]+</a>', _btn, htmltext)
     htmltext = re.sub(r'<p>([^<]*?)。(<a class="btn"[^>]*>[^<]*</a>)</p>', r'<p>\1。</p><p class="btn-row">\2</p>', htmltext)
     return htmltext
@@ -295,7 +296,7 @@ def article_page(p, prev, nxt):
             figs += f'<figure><img src="/blog/assets/{a}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{html.escape(cap)}</figcaption></figure>'
     tags = ''.join(f'<span>{html.escape(t)}</span>' for t in dict.fromkeys(p['keywords'] + p['tags']))
     nav = '<nav class="nav2">' + (f'<a href="/blog/{prev["id"]}/">← {html.escape(prev["title"][:22])}</a>' if prev else '<span></span>') + (f'<a href="/blog/{nxt["id"]}/">{html.escape(nxt["title"][:22])} →</a>' if nxt else '<span></span>') + '</nav>'
-    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101b">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
+    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101c">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
 <body>
 <div class="wrap">
   <a class="back" href="/blog/">← 專欄</a>
