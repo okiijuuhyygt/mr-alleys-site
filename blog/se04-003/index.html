@@ -19,6 +19,7 @@
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="https://mralleys.com/blog/feed.xml">
 <link rel="stylesheet" href="/css/blog.css?v=20261202k">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://mralleys.com/blog/se04-003/#article", "headline": "Suno 的歌為什麼有一層毛毛的雜訊？怎麼清乾淨", "description": "先講答案：趕件的話，掛一個低通濾波器把 10 到 12kHz 以上砍掉，疊一層乾淨的 shaker 或 hihat 補回高頻，人耳自己會忽略底下的瑕疵，這是最快的解法。時間夠、想做得乾淨，就得用工具把噪音那一層真的挖掉，", "inLanguage": "zh-Hant", "datePublished": "2026-09-04", "dateModified": "2026-09-04", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://mralleys.com/blog/se04-003/"}, "keywords": "Suno 雜訊 怎麼清, AI 音樂 毛毛的, Suno 音質 差, 去除 AI 雜訊, 陳則皞, 音樂製作, Suno, AI音樂, 混音", "articleSection": "AI 音樂製作", "author": {"@type": "Person", "name": "陳則皞", "url": "https://mralleys.com/"}, "publisher": {"@type": "Organization", "name": "巷弄故事館 Mr.Alleys", "url": "https://mralleys.com/", "logo": {"@type": "ImageObject", "url": "https://mralleys.com/apple-touch-icon.png"}}, "image": "https://mralleys.com/assets/og-image-v8.jpg"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "巷弄故事館", "item": "https://mralleys.com/"}, {"@type": "ListItem", "position": 2, "name": "音樂製作專欄", "item": "https://mralleys.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Suno 的歌為什麼有一層毛毛的雜訊？怎麼清乾淨", "item": "https://mralleys.com/blog/se04-003/"}]}, {"@type": "FAQPage", "@id": "https://mralleys.com/blog/se04-003/#faq", "mainEntity": [{"@type": "Question", "name": "這雜訊跟一般收音的底噪是同一種嗎？", "acceptedAnswer": {"@type": "Answer", "text": "不是。收音底噪是穩定的環境噪音，Suno 這種是模型在高頻隨機填出來的頻譜殘渣，會跟著人聲的呼吸起伏，不能用同一套降噪邏輯處理。"}}, {"@type": "Question", "name": "用高頻置換術會不會被聽出來偷懶？", "acceptedAnswer": {"@type": "Answer", "text": "一般聽眾用手機或耳機聽，幾乎聽不出來，因為人耳對高頻的解析度本來就低。但如果是要上串流、給挑剔的耳朵聽，建議還是用 SpectraLayers 或 iZotope RX 處理得更乾淨。"}}, {"@type": "Question", "name": "降噪之後人聲變悶，是哪裡沒做對？", "acceptedAnswer": {"@type": "Answer", "text": "八成是降噪拉得太重，把高頻的細節一起清掉了。先把 Reduction 調輕一點，寧可留一點雜訊；再補一點 saturation 把泛音填回去，人聲就會活過來。"}}]}]}</script>
+<link rel="stylesheet" href="/css/blog-column.css?v=20270101b">
 </head>
 <body>
 <div class="wrap">
@@ -27,24 +28,42 @@
   <h1>Suno 的歌為什麼有一層毛毛的雜訊？怎麼清乾淨</h1>
   <div class="meta"><span>陳則皞</span><span>2026-09-04</span><span><a href="/blog/all/#se04">AI 音樂製作</a></span></div>
   <a class="top-cta" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">想直接聊你的歌？預約諮詢（30 天內折抵）→</a>
-  <article>
-<p>先講答案：趕件的話，掛一個低通濾波器把 10 到 12kHz 以上砍掉，疊一層乾淨的 shaker 或 hi-hat 補回高頻，人耳自己會忽略底下的瑕疵，這是最快的解法。時間夠、想做得乾淨，就得用工具把噪音那一層真的挖掉，往下看。</p>
-<h3>先確認：這是不是「毛毛的」那種雜訊</h3>
-<p>Suno 生出來的歌，高頻常有一層毛毛的、沙沙的東西，跟麥克風收到的環境噪音或電流聲不是同一種。它的學名叫擴散模型的頻譜殘渣（spectral artifacts），是模型在高頻隨機填音訊、假裝很亮留下的碎渣。它麻煩在會跟人聲一起呼吸，所以不能當一般白噪音處理，硬砍高頻只會讓整首歌變悶。分清楚是哪一種，才知道該用哪個工具。</p>
-<h3>最快：高頻置換術</h3>
-<p>趕件時我會用這招。伴奏掛一個 LPF（低通濾波器，把某個頻率以上切掉）砍在 10 到 12kHz，聲音會變悶但瞬間乾淨，然後疊一層乾淨的 shaker 或 hi-hat 把高頻補回來。人耳對高頻的解析度本來就低，大腦會自動忽略底下那些瑕疵，這招快，但騙得過耳朵騙不過細聽。</p>
-<h3>好一點：SpectraLayers 拆出噪音層</h3>
-<p>我最常用的是 SpectraLayers 的 Unmix Components（把聲音拆成三種成分，不是拆樂器）。它會分成 Tonal（旋律類）、Transient（打擊瞬態）、Noise（噪音）三層，我只動 Noise 那層，把它音量拉低約 −10dB，或對它的高頻做 EQ 衰減，鼓和樂器那兩層原封不動。這樣清得乾淨，又不會傷到主體，是我用得最多的方法。</p>
-<h3>最徹底：iZotope RX 精修</h3>
-<p>要更細就上 iZotope RX 的 Spectral De-noise（頻譜降噪），模式切 Adaptive（自動適應，不用 Learn 抓樣本）。Threshold（觸發門檻）抓 −10 到 −20dB，Reduction（衰減量）6 到 8dB 就好。下手太重會出現「水底音」，那種咕嚕咕嚕的假象比雜訊還難聽，寧可留一點也別過頭。混音階段的插件順序我怎麼排，另一篇有講（<a href="/blog/se04-009/">Suno 生成後怎麼混音</a>）。</p>
-<h3>清完之後別忘了補一步</h3>
-<p>清完噪音，人聲高頻常會跟著「死」掉，聽起來悶悶的。這時掛一點 saturation（飽和，加好聽的泛音），輕推 presence 那段，用漂亮的諧波把質感填回去，人聲就活過來了。這個悶悶的問題其實不只 Suno 會有，AI 生成的人聲整體處理，我在另一篇也整理過（<a href="/blog/se05-003/">Suno 生出來的歌聲很數位、很毛</a>）。</p>
-<h3>常見問答</h3>
-<p><strong>這雜訊跟一般收音的底噪是同一種嗎？</strong><br>不是。收音底噪是穩定的環境噪音，Suno 這種是模型在高頻隨機填出來的頻譜殘渣，會跟著人聲的呼吸起伏，不能用同一套降噪邏輯處理。</p>
-<p><strong>用高頻置換術會不會被聽出來偷懶？</strong><br>一般聽眾用手機或耳機聽，幾乎聽不出來，因為人耳對高頻的解析度本來就低。但如果是要上串流、給挑剔的耳朵聽，建議還是用 SpectraLayers 或 iZotope RX 處理得更乾淨。</p>
-<p><strong>降噪之後人聲變悶，是哪裡沒做對？</strong><br>八成是降噪拉得太重，把高頻的細節一起清掉了。先把 Reduction 調輕一點，寧可留一點雜訊；再補一點 saturation 把泛音填回去，人聲就會活過來。</p>
+  <article class="col">
+<p class="ans">先講答案：趕件的話，<strong>掛一個低通濾波器把 10 到 12kHz 以上砍掉</strong>，疊一層乾淨的 shaker 或 hi-hat 補回高頻，人耳自己會忽略底下的瑕疵，這是最快的解法。</p>
+<p>時間夠、想做得乾淨，就得<strong>用工具把噪音那一層真的挖掉</strong>，往下看。</p>
 <hr>
-<p>我是陳則皞，音樂製作人，平常在做編曲、混音、客製化歌曲，也教寫歌。Suno 生出來的歌聽起來毛毛的、悶悶的，帶著檔案來聊最快，從 <a href="/services/consult/">45–60 分鐘諮詢</a> 開始；想從頭把一首歌做完整，看 <a href="/services/production/">完整製作流程</a>。</p>
+<h3>先確認：這是不是「毛毛的」那種雜訊</h3>
+<p>Suno 生出來的歌，高頻常有一層毛毛的、沙沙的東西，跟麥克風收到的環境噪音或電流聲不是同一種。</p>
+<p>它的學名叫擴散模型的頻譜殘渣（spectral artifacts），是<strong>模型在高頻隨機填音訊</strong>、假裝很亮留下的碎渣。</p>
+<p>它麻煩在<strong>會跟人聲一起呼吸</strong>，所以不能當一般白噪音處理，硬砍高頻只會讓整首歌變悶。</p>
+<p>分清楚是哪一種，才知道該用哪個工具。</p>
+<hr>
+<h3>最快：高頻置換術</h3>
+<p>趕件時我會用這招。伴奏掛一個 LPF（低通濾波器，把某個頻率以上切掉）砍在 10 到 12kHz，<strong>聲音會變悶但瞬間乾淨</strong>，然後疊一層乾淨的 shaker 或 hi-hat 把高頻補回來。</p>
+<p>人耳對高頻的解析度本來就低，大腦會自動忽略底下那些瑕疵，這招快，但<strong>騙得過耳朵騙不過細聽</strong>。</p>
+<hr>
+<h3>好一點：SpectraLayers 拆出噪音層</h3>
+<p>我最常用的是 SpectraLayers 的 Unmix Components（把聲音拆成三種成分，不是拆樂器）。</p>
+<p>它會分成 Tonal（旋律類）、Transient（打擊瞬態）、Noise（噪音）三層，<strong>我只動 Noise 那層</strong>，把它音量拉低約 −10dB，或對它的高頻做 EQ 衰減，鼓和樂器那兩層原封不動。</p>
+<p>這樣清得乾淨，又不會傷到主體，是我用得最多的方法。</p>
+<hr>
+<h3>最徹底：iZotope RX 精修</h3>
+<p>要更細就上 <strong>iZotope RX 的 Spectral De-noise</strong>（頻譜降噪），模式切 Adaptive（自動適應，不用 Learn 抓樣本）。</p>
+<p>Threshold（觸發門檻）抓 −10 到 −20dB，Reduction（衰減量）6 到 8dB 就好。</p>
+<p>下手太重會出現「水底音」，那種咕嚕咕嚕的假象比雜訊還難聽，<strong>寧可留一點也別過頭</strong>。</p>
+<p>混音階段的插件順序我怎麼排，另一篇有講（<a href="/blog/se04-009/">Suno 生成後怎麼混音</a>）。</p>
+<hr>
+<h3>清完之後別忘了補一步</h3>
+<p>清完噪音，<strong>人聲高頻常會跟著「死」掉</strong>，聽起來悶悶的。</p>
+<p>這時<strong>掛一點 saturation</strong>（飽和，加好聽的泛音），輕推 presence 那段，用漂亮的諧波把質感填回去，人聲就活過來了。</p>
+<p>這個悶悶的問題其實不只 Suno 會有，AI 生成的人聲整體處理，我在另一篇也整理過（<a href="/blog/se05-003/">Suno 生出來的歌聲很數位、很毛</a>）。</p>
+<hr>
+<section class="faq"><h3>常見問答</h3>
+<p class="qa"><strong>這雜訊跟一般收音的底噪是同一種嗎？</strong><br>不是。收音底噪是穩定的環境噪音，Suno 這種是<strong>模型在高頻隨機填出來的頻譜殘渣</strong>，會跟著人聲的呼吸起伏，不能用同一套降噪邏輯處理。</p>
+<p class="qa"><strong>用高頻置換術會不會被聽出來偷懶？</strong><br>一般聽眾用手機或耳機聽，<strong>幾乎聽不出來</strong>，因為人耳對高頻的解析度本來就低。但如果是要上串流、給挑剔的耳朵聽，建議還是用 SpectraLayers 或 iZotope RX 處理得更乾淨。</p>
+<p class="qa"><strong>降噪之後人聲變悶，是哪裡沒做對？</strong><br>八成是<strong>降噪拉得太重</strong>，把高頻的細節一起清掉了。先把 Reduction 調輕一點，寧可留一點雜訊；再補一點 saturation 把泛音填回去，人聲就會活過來。</p></section>
+<hr>
+<p class="bio">我是陳則皞，音樂製作人，平常在做編曲、混音、客製化歌曲，也教寫歌。Suno 生出來的歌聽起來毛毛的、悶悶的，帶著檔案來聊最快，從 <a href="/services/consult/">45–60 分鐘諮詢</a> 開始；想從頭把一首歌做完整，看 <a href="/services/production/">完整製作流程</a>。</p>
 
   </article>
   <div class="tags"><span>Suno 雜訊 怎麼清</span><span>AI 音樂 毛毛的</span><span>Suno 音質 差</span><span>去除 AI 雜訊</span><span>陳則皞</span><span>音樂製作</span><span>Suno</span><span>AI音樂</span><span>混音</span></div>
