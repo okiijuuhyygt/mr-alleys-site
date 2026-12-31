@@ -151,14 +151,12 @@
       ],
       "duration": "錄音 2 小時，後製時間諮詢時討論",
       "deliverable": "可以直接拿去混音的人聲檔",
-      "priceLabel": "依需求報價",
-      "priceNote": "錄音室費用另外自付，2 小時 3,000 元。不包含混音和母帶。",
-      "priceNumeric": null,
+      "priceLabel": "NT$ 18,000／首",
+      "priceNote": "加合聲、特殊曲風等客製化需求，依需求報價。錄音室費用另外自付，2 小時 3,000 元。不包含混音和母帶。",
+      "priceNumeric": 18000,
       "mode": "paid",
       "checkoutUrl": "https://tally.so/r/mVX4vM",
       "ctaLabel": "→ 透過諮詢預約",
-      "statusLabel": "諮詢報價",
-      "statusClass": "service-card__status--quote",
       "preOrderText": "",
       "detailUrl": "/services/vocal-production/",
       "notionUrl": "/services/vocal-production/"
@@ -464,7 +462,7 @@
       "id": "vocal-production",
       "slug": "vocal-production",
       "title": "人聲製作｜Vocal Production",
-      "metaDescription": "歌跟伴奏都有了，想把演唱做到可以發行？巷弄故事館的人聲製作（Vocal Production）從錄音室配唱、表演塑形到深度 Editing 一條龍，同一位製作人陪你走完。翻唱、用 AI 做的歌想換成自己唱也可以。依需求報價。",
+      "metaDescription": "歌跟伴奏都有了，想把演唱做到可以發行？巷弄故事館的人聲製作（Vocal Production）從錄音室配唱、表演塑形到深度 Editing 一條龍，同一位製作人陪你走完。翻唱、用 AI 做的歌想換成自己唱也可以。一首 18,000 元。",
       "lead": "一句一句，把你唱歌的口氣做出來。歌已經有了，伴奏也有了，想把演唱做到可以發行，就是這一項。從進錄音室到人聲完成，同一位製作人陪你走完。",
       "sections": [
         {
@@ -519,7 +517,8 @@
           "heading": "收費方式",
           "paras": [],
           "list": [
-            "依需求報價，包含配唱、錄音、表演塑形和 Editing",
+            "一首 18,000 元，包含配唱、錄音、表演塑形和 Editing",
+            "加合聲、特殊曲風等客製化需求，依需求報價",
             "錄音室費用另外自付，2 小時 3,000 元",
             "不包含混音和母帶，需要的話可以加做"
           ],
