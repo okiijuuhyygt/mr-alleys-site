@@ -330,6 +330,8 @@ def main():
     results = [render_home(c)]
     pages = c.get('servicePages') or []
     for p in pages:
+        if p.get('standalone'):  # 2027-01-01：獨立設計的服務頁（毛孩紀念歌），只列在「其他服務」，內容不由這支產生
+            continue
         results.append(render_service(p, pages, (c.get('services') or []) + (c.get('servicesHidden') or [])))
     seo = c.get('seo') or {}
     for key, rel in (('courseHub', 'course-hub/index.html'), ('course', 'course/index.html')):
