@@ -270,6 +270,11 @@ COURSE_NAV_OFF = COURSE_NAV_ON.replace('、線上影片課', '').replace('三種
 COURSE_NAV = COURSE_NAV_OFF  # main() 依開關覆寫
 
 
+def rich(s):
+    """**重點** → 粗體加底線（2026-12-31；js/service-page.js 的 rich 同一邏輯，要一起改）。"""
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong class="svc-key">\1</strong>', esc(s))
+
+
 def render_service(page, all_pages):
     path = os.path.join(SITE, 'services', page['slug'], 'index.html')
     doc = open(path, encoding='utf-8').read()
@@ -281,7 +286,7 @@ def render_service(page, all_pages):
         out.append(f'<p class="svc-lead">{esc(page["lead"])}</p>')
     for s in page.get('sections') or []:
         h = (f'<span class="svc-ico">{esc(s["icon"])}</span>' if s.get('icon') else '') + esc(s.get('heading') or '')
-        body = ''.join(f'<p>{esc(p)}</p>' for p in s.get('paras') or [] if p)
+        body = ''.join(f'<p>{rich(p)}</p>' for p in s.get('paras') or [] if p)
         lst = [li for li in s.get('list') or [] if li]
         if lst:
             body += '<ul class="svc-list">' + ''.join(f'<li>{esc(li)}</li>' for li in lst) + '</ul>'

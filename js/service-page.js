@@ -18,6 +18,14 @@
     return n;
   };
 
+  // 2026-12-31：內文裡用 **兩顆星包起來** 的字＝重點（粗體加底線）；tools/prerender.py 的 rich() 同一邏輯，要一起改。
+  const rich = (node, text) => {
+    String(text).split(/\*\*(.+?)\*\*/).forEach((t, i) => {
+      if (t) node.appendChild(i % 2 ? el('strong', 'svc-key', t) : document.createTextNode(t));
+    });
+    return node;
+  };
+
   fetch('../../content.json?v=' + Date.now())
     .then((r) => {
       if (!r.ok) throw new Error('content.json ' + r.status);
@@ -63,7 +71,7 @@
       h.appendChild(document.createTextNode(s.heading || ''));
       sec.appendChild(h);
 
-      (s.paras || []).forEach((p) => { if (p) sec.appendChild(el('p', null, p)); });
+      (s.paras || []).forEach((p) => { if (p) sec.appendChild(rich(el('p'), p)); });
 
       if ((s.list || []).length) {
         const ul = el('ul', 'svc-list');
