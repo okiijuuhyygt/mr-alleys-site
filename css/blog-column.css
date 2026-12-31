@@ -1,0 +1,21 @@
+/* blog-column.css — 「音樂冷知識」專欄版面（2027-01-01 耗耗：版面要清楚，善用粗體和橫線，像 Notion 的 divider）
+   只有 frontmatter 寫 layout: column 的文章會載入這支，全部寫在 article.col 底下，不影響其他文章。 */
+article.col p{margin:0 0 18px}
+article.col hr{border:0;height:2px;background:var(--paper-edge);margin:44px 0}
+article.col h3{font-size:1.36rem;line-height:1.4;margin:0 0 18px;padding-left:0;border-left:0;color:var(--ink)}
+article.col h4{font-size:1.08rem;line-height:1.4;margin:34px 0 10px;padding-left:10px;border-left:4px solid var(--brass);color:var(--ink)}
+article.col strong{color:var(--ink);font-weight:800;background:linear-gradient(transparent 62%,rgba(212,161,58,.38) 62%)}
+/* 答案框：第一段 */
+article.col .ans{font-size:1.12rem;line-height:1.8;margin-top:22px;padding:16px 18px;background:var(--paper-soft);border-left:5px solid var(--brass)}
+/* 引用 */
+article.col blockquote{margin:22px 0;padding:10px 18px;border-left:4px solid var(--ink-mute);background:none;color:var(--ink-soft)}
+/* 問答：問題一行、答案一行 */
+article.col .faq p{margin:0 0 24px}
+article.col .faq p:last-child{margin-bottom:0}
+article.col .faq strong{display:block;margin-bottom:4px;background:none;color:var(--brass-deep)}
+article.col .faq strong + br{display:none}
+/* 影片、資料來源、作者 */
+article.col .watch{font-weight:700}
+article.col .src{font-size:.84rem;line-height:1.8;color:var(--ink-soft)}
+article.col .src a{color:inherit}
+article.col .bio{color:var(--ink)}

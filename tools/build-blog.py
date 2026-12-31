@@ -114,6 +114,18 @@ def md_to_html(md):
     htmltext = re.sub(r'<p>([^<]*?)。(<a class="btn"[^>]*>[^<]*</a>)</p>', r'<p>\1。</p><p class="btn-row">\2</p>', htmltext)
     return htmltext
 
+# ── 專欄版面（frontmatter 寫 layout: column 才套，樣式在 css/blog-column.css；沒寫的文章一個字都不變）──
+def column_layout(h):
+    """2027-01-01 耗耗：版面要像 Notion，大段落之間有分隔線、層次一眼分得出來。
+    自動做：每個大標前加 <hr>；第一段＝答案框；問答、影片、資料來源、作者各有自己的樣子。"""
+    h = re.sub(r'(?<!<hr>\n)(?=<h3>)', '<hr>\n', h)
+    h = h.replace('<p>', '<p class="ans">', 1)
+    h = re.sub(r'(<h3>常見問[答題].*?)(?=\n<hr>|\Z)', r'<section class="faq">\1</section>', h, flags=re.S)
+    h = re.sub(r'<p>(?=這一篇有影片版)', '<p class="watch">', h)
+    h = re.sub(r'<p>(?=資料來源：)', '<p class="src">', h)
+    h = re.sub(r'<p>(?=我是陳則皞)', '<p class="bio">', h)
+    return h
+
 # ── 模板 ─────────────────────────────────────────────────────
 CSS = '''/* blog.css — 專欄頁，顏色字體沿用首頁（羊皮紙＋黃銅＋像素字），2026-09-04 建 */
 :root{--paper:#f3ead4;--paper-soft:#ede2c4;--paper-edge:#c9b88c;--ink:#2a1f12;--ink-soft:#5e4a30;--ink-mute:#8a7556;--brass:#b8801f;--brass-light:#d4a13a;--brass-deep:#6e4d10;--quest:#1f5b8b;--shadow:#2a1f12}
@@ -279,7 +291,7 @@ def article_page(p, prev, nxt):
             figs += f'<figure><img src="/blog/assets/{a}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{html.escape(cap)}</figcaption></figure>'
     tags = ''.join(f'<span>{html.escape(t)}</span>' for t in dict.fromkeys(p['keywords'] + p['tags']))
     nav = '<nav class="nav2">' + (f'<a href="/blog/{prev["id"]}/">← {html.escape(prev["title"][:22])}</a>' if prev else '<span></span>') + (f'<a href="/blog/{nxt["id"]}/">{html.escape(nxt["title"][:22])} →</a>' if nxt else '<span></span>') + '</nav>'
-    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n', image=cover_url) + f'''
+    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101a">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
 <body>
 <div class="wrap">
   <a class="back" href="/blog/">← 專欄</a>
@@ -287,8 +299,8 @@ def article_page(p, prev, nxt):
   <h1>{html.escape(p['title'])}</h1>
   <div class="meta"><span>陳則皞</span><span>{p['date']}{'（' + p['updated'] + ' 更新）' if p['updated'] else ''}</span><span><a href="/blog/all/#{p['pref']}">{html.escape(p['series'])}</a></span></div>
   <a class="top-cta" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">想直接聊你的歌？預約諮詢（30 天內折抵）→</a>
-  <article>
-{p['html']}
+  <article{' class="col"' if p['layout'] == 'column' else ''}>
+{column_layout(p['html']) if p['layout'] == 'column' else p['html']}
 {figs}
   </article>
   <div class="tags">{tags}</div>
@@ -397,7 +409,7 @@ for f in sorted(glob.glob(f'{SITE}/blog-src/*.md')):
     title = normalize_punct(fm['title'])
     desc = normalize_punct(re.sub(r'\s+', ' ', re.sub(r'[#*`>|\-]', '', body.strip().split('\n\n')[0])))[:110]
     if (fm.get('description') or '').strip(): desc = normalize_punct(fm['description'].strip())   # 2026-12-31：手寫的搜尋簡介優先
-    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
+    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, layout=(fm.get('layout') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
 SERIES = {p['pref']: p['series'] for p in posts}
 ids = [p['id'] for p in posts]; assert len(set(ids)) == len(ids), '重複 id'
 
