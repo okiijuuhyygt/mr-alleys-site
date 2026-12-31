@@ -134,8 +134,38 @@
       "includesDetails": []
     },
     {
-      "id": "full-prod",
+      "id": "vocal-production",
       "code": "CH-04",
+      "title": "人聲製作｜Vocal Production",
+      "subtitle": "配唱錄音、表演塑形、深度 Editing 一條龍",
+      "description": "歌跟伴奏都有了，想把演唱做到可以發行。從進錄音室到人聲完成，同一位製作人陪你走完。",
+      "includes": [
+        "錄音室配唱",
+        "表演塑形（Performance Shaping）",
+        "深度 Editing"
+      ],
+      "includesDetails": [
+        "製作人在控制室聽你唱，像聲音的導演，陪你一句一句找口氣、情緒和換氣的位置。",
+        "從錄好的每一遍裡挑出最好的句子，接成完整的一次演唱。起音、咬字、尾音、抖音，逐字整理。聽起來還是你在唱。",
+        "音準、拍點、呼吸、口水音和雜音，全部整理乾淨，交出可以直接拿去混音的人聲。"
+      ],
+      "duration": "錄音 2 小時，後製時間諮詢時討論",
+      "deliverable": "可以直接拿去混音的人聲檔",
+      "priceLabel": "依需求報價",
+      "priceNote": "錄音室費用另外自付，2 小時 3,000 元。不包含混音和母帶。",
+      "priceNumeric": null,
+      "mode": "paid",
+      "checkoutUrl": "https://tally.so/r/mVX4vM",
+      "ctaLabel": "→ 透過諮詢預約",
+      "statusLabel": "諮詢報價",
+      "statusClass": "service-card__status--quote",
+      "preOrderText": "",
+      "detailUrl": "/services/vocal-production/",
+      "notionUrl": "/services/vocal-production/"
+    },
+    {
+      "id": "full-prod",
+      "code": "CH-05",
       "title": "完整製作｜詞曲・編曲・錄音・混音・母帶",
       "subtitle": "全製作流程，從 0 到母帶到上架發行",
       "description": "你有一個想法、一段旋律、一個故事——我接手，做到上架。一條龍，全程同一位製作人，不轉包不掉球。",
@@ -429,6 +459,83 @@
         }
       ],
       "docTitle": "修音・人聲修整（AI 人聲也能修）｜Vocal Editing · 巷弄故事館 MR. ALLEYS"
+    },
+    {
+      "id": "vocal-production",
+      "slug": "vocal-production",
+      "title": "人聲製作｜Vocal Production",
+      "metaDescription": "歌跟伴奏都有了，想把演唱做到可以發行？巷弄故事館的人聲製作（Vocal Production）從錄音室配唱、表演塑形到深度 Editing 一條龍，同一位製作人陪你走完。翻唱、用 AI 做的歌想換成自己唱也可以。依需求報價。",
+      "lead": "一句一句，把你唱歌的口氣做出來。歌已經有了，伴奏也有了，想把演唱做到可以發行，就是這一項。從進錄音室到人聲完成，同一位製作人陪你走完。",
+      "sections": [
+        {
+          "icon": "🎤",
+          "heading": "第一關：錄音室配唱",
+          "paras": [
+            "製作人在控制室聽你唱，像聲音的導演，陪你一句一句找口氣、情緒和換氣的位置。"
+          ],
+          "list": [],
+          "note": ""
+        },
+        {
+          "icon": "🎭",
+          "heading": "第二關：表演塑形（Performance Shaping）",
+          "paras": [
+            "從錄好的每一遍裡挑出最好的句子，接成完整的一次演唱。起音、咬字、尾音、抖音，逐字整理。聽起來還是你在唱。"
+          ],
+          "list": [],
+          "note": ""
+        },
+        {
+          "icon": "🎚",
+          "heading": "第三關：深度 Editing",
+          "paras": [
+            "音準、拍點、呼吸、口水音和雜音，全部整理乾淨，交出可以直接拿去混音的人聲。"
+          ],
+          "list": [],
+          "note": ""
+        },
+        {
+          "icon": "📍",
+          "heading": "在哪裡錄？",
+          "paras": [
+            "合作的正規錄音室，一次 2 小時。"
+          ],
+          "list": [],
+          "note": ""
+        },
+        {
+          "icon": "👥",
+          "heading": "適合誰？",
+          "paras": [],
+          "list": [
+            "有自己的歌，編曲或伴奏已經做好",
+            "要錄翻唱，想要一個正式的版本",
+            "用 AI 做了歌，想換成自己的聲音"
+          ],
+          "note": ""
+        },
+        {
+          "icon": "💰",
+          "heading": "收費方式",
+          "paras": [],
+          "list": [
+            "依需求報價，包含配唱、錄音、表演塑形和 Editing",
+            "錄音室費用另外自付，2 小時 3,000 元",
+            "不包含混音和母帶，需要的話可以加做"
+          ],
+          "note": "只想修已經錄好的人聲，請看「人聲修整」。"
+        },
+        {
+          "icon": "📬",
+          "heading": "預約方式",
+          "paras": [
+            "填寫表單，在需求裡寫「人聲製作」就可以了。"
+          ],
+          "list": [],
+          "note": ""
+        }
+      ],
+      "docTitle": "人聲製作（配唱・錄音・表演塑形・Editing）｜Vocal Production · 巷弄故事館 MR. ALLEYS"
     },
     {
       "id": "workshop",
@@ -757,6 +864,11 @@
           "name": "修音・人聲修整 Vocal Editing（含 AI 人聲）",
           "url": "https://mralleys.com/services/vocal/",
           "description": "音準、拍點、氣口、齒音、口水音一條一條修；Suno 等 AI 生成的人聲也能修。"
+        },
+        {
+          "name": "人聲製作 Vocal Production（配唱・錄音・表演塑形）",
+          "url": "https://mralleys.com/services/vocal-production/",
+          "description": "錄音室配唱、表演塑形到深度 Editing 一條龍，交出可以直接混音的人聲；翻唱、AI 做的歌想換成自己唱也可以。"
         },
         {
           "name": "完整製作流程（含 Suno／AI demo 重新製作）",
