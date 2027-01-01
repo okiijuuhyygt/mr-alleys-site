@@ -115,7 +115,7 @@ def md_to_html(md):
     htmltext = re.sub(r'<p>([^<]*?)。(<a class="btn"[^>]*>[^<]*</a>)</p>', r'<p>\1。</p><p class="btn-row">\2</p>', htmltext)
     return htmltext
 
-# ── 專欄版面（frontmatter 寫 layout: column 才套，樣式在 css/blog-column.css；沒寫的文章一個字都不變）──
+# ── 專欄版面（2027-01-01 起每篇預設都套，樣式在 css/blog-column.css；要用舊版面的文章 frontmatter 寫 layout: plain）──
 def column_layout(h, box=True):
     """2027-01-01 耗耗：版面要像 Notion，大段落之間有分隔線、層次一眼分得出來。
     自動做：每個大標前加 <hr>；第一段＝答案框；問答、影片、資料來源、作者各有自己的樣子。"""
@@ -417,7 +417,7 @@ for f in sorted(glob.glob(f'{SITE}/blog-src/*.md')):
     title = normalize_punct(fm['title'])
     desc = normalize_punct(re.sub(r'\s+', ' ', re.sub(r'[#*`>|\-]', '', body.strip().split('\n\n')[0])))[:110]
     if (fm.get('description') or '').strip(): desc = normalize_punct(fm['description'].strip())   # 2026-12-31：手寫的搜尋簡介優先
-    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, layout=(fm.get('layout') or '').strip() or None, box=(fm.get('answer_box') or '').strip() != 'no', desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
+    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, layout=(fm.get('layout') or '').strip() or 'column', box=(fm.get('answer_box') or '').strip() != 'no', desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
 SERIES = {p['pref']: p['series'] for p in posts}
 ids = [p['id'] for p in posts]; assert len(set(ids)) == len(ids), '重複 id'
 
