@@ -116,14 +116,15 @@ def md_to_html(md):
     return htmltext
 
 # ── 專欄版面（frontmatter 寫 layout: column 才套，樣式在 css/blog-column.css；沒寫的文章一個字都不變）──
-def column_layout(h):
+def column_layout(h, box=True):
     """2027-01-01 耗耗：版面要像 Notion，大段落之間有分隔線、層次一眼分得出來。
     自動做：每個大標前加 <hr>；第一段＝答案框；問答、影片、資料來源、作者各有自己的樣子。"""
     h = re.sub(r'(?<!<hr>\n)(?=<h3>)', '<hr>\n', h)
-    # 答案框只給「第一段真的在回答標題」的文章：第一段開頭要是「先講答案」，且不超過 110 字（太長就先在 md 斷段）
+    # 答案框只給「第一段真的在回答標題」的文章：第一段開頭要是「先講答案」，且不超過 130 字（太長就先在 md 斷段）；
+    # 第一段其實不是答案的，frontmatter 寫 answer_box: no
     first = re.match(r'<p>(.*?)</p>', h, re.S)
     plain = re.sub(r'<[^>]+>', '', first.group(1)) if first else ''
-    if plain.startswith('先講答案') and len(plain) <= 110: h = h.replace('<p>', '<p class="ans">', 1)
+    if box and plain.startswith('先講答案') and len(plain) <= 130: h = h.replace('<p>', '<p class="ans">', 1)
     h = re.sub(r'(<h3>常見問[答題].*?)(?=\n<hr>|\Z)', r'<section class="faq">\1</section>', h, flags=re.S)
     h = re.sub(r'<section class="faq">.*?</section>', lambda m: re.sub(r'<p>(?=<strong>[^<]*[？?]</strong><br>)', '<p class="qa">', m.group(0)), h, flags=re.S)
     h = re.sub(r'<p>(?=這一篇有影片版)', '<p class="watch">', h)
@@ -305,7 +306,7 @@ def article_page(p, prev, nxt):
   <div class="meta"><span>陳則皞</span><span>{p['date']}{'（' + p['updated'] + ' 更新）' if p['updated'] else ''}</span><span><a href="/blog/all/#{p['pref']}">{html.escape(p['series'])}</a></span></div>
   <a class="top-cta" href="https://tally.so/r/mVX4vM" target="_blank" rel="noopener">想直接聊你的歌？預約諮詢（30 天內折抵）→</a>
   <article{' class="col"' if p['layout'] == 'column' else ''}>
-{column_layout(p['html']) if p['layout'] == 'column' else p['html']}
+{column_layout(p['html'], p['box']) if p['layout'] == 'column' else p['html']}
 {figs}
   </article>
   <div class="tags">{tags}</div>
@@ -414,7 +415,7 @@ for f in sorted(glob.glob(f'{SITE}/blog-src/*.md')):
     title = normalize_punct(fm['title'])
     desc = normalize_punct(re.sub(r'\s+', ' ', re.sub(r'[#*`>|\-]', '', body.strip().split('\n\n')[0])))[:110]
     if (fm.get('description') or '').strip(): desc = normalize_punct(fm['description'].strip())   # 2026-12-31：手寫的搜尋簡介優先
-    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, layout=(fm.get('layout') or '').strip() or None, desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
+    posts.append(dict(id=pid, pref=pref, series=fm.get('series', '其他'), title=title, date=fm.get('date', TODAY), updated=(fm.get('updated') or '').strip() or None, keywords=listval(fm.get('keywords')), tags=listval(fm.get('tags')), assets=listval(fm.get('assets')), cover=(fm.get('cover') or '').strip() or None, author_id=(fm.get('author_id') or '').strip() or None, layout=(fm.get('layout') or '').strip() or None, box=(fm.get('answer_box') or '').strip() != 'no', desc=desc, faq=faq_pairs(body), html=md_to_html(body.strip())))
 SERIES = {p['pref']: p['series'] for p in posts}
 ids = [p['id'] for p in posts]; assert len(set(ids)) == len(ids), '重複 id'
 
