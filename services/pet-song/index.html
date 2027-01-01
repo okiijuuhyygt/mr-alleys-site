@@ -393,7 +393,9 @@ var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8
   function source(r,buf,to){var s=ctx.createBufferSource();s.buffer=buf;s.connect(to);r.src.push(s);return s}
 
   function say(r,buf,t){
-    var s=source(r,buf,r.out);r.from=t-left;
+    var one=ctx.createGain();one.gain.value=buf.numberOfChannels===1?Math.SQRT1_2:1; /* 單聲道會被複製到左右兩邊、變大 3 dB，這裡扣回來 */
+    one.connect(r.out);
+    var s=source(r,buf,one);r.from=t-left;
     s.onended=function(){if(run!==r)return;left=0;r.from=null;
       if(!r.music){stop(0);return} /* 沒有配樂：說完就收 */
       if(MUSIC_STAY){var e=ctx.currentTime+MUSIC_STAY;r.out.gain.setValueAtTime(1,e);r.out.gain.linearRampToValueAtTime(0,e+FADE_END);r.music.stop(e+FADE_END+.05)}
