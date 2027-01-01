@@ -283,8 +283,8 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
       <p><span>從巷口到門口，牠只要十一秒。</span><span>我一直以為，是我回去看牠。</span><span>後來才想到，牠這輩子大部分的時間，都在等那十一秒。</span></p>
       <p><span>上個月我又回去了一次。門口只剩一條毯子。</span><span>我停好車，沒有熄火。</span><span>我想讓車聲，再響一下。</span></p>
     </div>
-    <div class="player" data-song="gougou" role="group" hidden></div>
-    <noscript><audio controls preload="none" src="gougou.m4a"></audio></noscript>
+    <div class="player" data-song="home" role="group" hidden></div>
+    <noscript><audio controls preload="none" src="song-home.m4a"></audio></noscript>
   </article></section>
 
   <section class="story s2"><article class="w">
@@ -301,13 +301,13 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
   </article></section>
 
   <section class="yours"><div class="w">
-    <p class="sub">這兩個故事，是從很多人寫過的告別裡收集來的，不是某一位客人的事。第二首歌是示範曲。</p>
+    <p class="sub">這兩個故事，是從很多人寫過的告別裡收集來的，不是某一位客人的事。歌是示範曲。</p>
     <p class="ask1"><b>你跟牠的那一個，</b><b>我還沒聽過。</b></p>
     <a class="go" href="https://tally.so/r/peG1RE">說說你們的事<svg viewBox="0 0 34 15" aria-hidden="true"><path d="M2 8.6l5-.9 5 .5 6-.7 6 .3 7-.4M24 2l2.600 2.700 4.900 2.900-4 2.200-3.400 3.600" fill="none" stroke="#2b221e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
     <p class="sub">會打開一張短表單，先寫名字和一兩件事就可以。</p>
   </div></section>
 
-  <!-- 收起來的舊內容（2027-01-02）：開場、小男孩和 Jacky。〈狗勾gogo〉現在配第一個故事，這段要放回來的話先把那邊換掉，同一首不要出現兩次 -->
+  <!-- 收起來的舊內容（2027-01-02）：開場、小男孩和 Jacky、〈狗勾gogo〉。要放回來：拿掉這組 template 標籤就好，唱盤會自己接上（歌的設定在 SONGS.gougou） -->
   <template id="jacky-later">
   <section class="quiet"><div class="w say">
     <p>牠走了以後，家裡突然很安靜。</p>
@@ -508,7 +508,7 @@ var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8
   }
 
   btn.addEventListener('click',function(){run?stop(FADE_OUT):start()});
-  /* 頁內任何唱盤開始播就停；按到〈狗勾gogo〉的連結也停 */
+  /* 頁內任何唱盤開始播就停；按到〈狗勾gogo〉的連結（收起來了）也停 */
   function away(e){if(e.target.closest&&e.target.closest('a[href*="/gougou"]'))stop(FADE_OUT)}
   document.addEventListener('click',away,true);document.addEventListener('auxclick',away,true);
   document.addEventListener('play',function(e){if(!e.target.paused)stop(FADE_OUT)},true);
@@ -525,10 +525,10 @@ var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8
    兩個的 ?v= 都加一（手機才不會讀到舊的），len 改成新的秒數。
    cover 圓標上的圖（正方形）；link／say 下面那行小字的連結和字，沒有就不寫 */
 var SONGS = {
-  /* home 現在沒有放在頁面上，留著：要用就把某個故事的 data-song 改成 home */
   home: {title:'你還在老家', by:'示範曲', src:'song-home.m4a?v=2', len:83.7, cover:'label-home.svg', lyrics:'song-home.json?v=2'},
   back: {title:'我回來了', by:'示範曲', src:'song-back.m4a?v=2', len:79.0, cover:'label-back.svg', lyrics:'song-back.json?v=2'},
-  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou.m4a?v=3', len:191.3, cover:'cover.jpg',
+  /* 收起來的：配「小男孩和 Jacky」那段，template 打開就會用到 */
+  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou.m4a?v=2', len:191.3, cover:'cover.jpg',
    link:'https://music.mralleys.com/gougou/', say:'也可以到各平台聽〈狗勾gogo〉'}
 };
 /* ▲▲▲ 只改上面。音檔按了播放才下載 ▲▲▲ */
