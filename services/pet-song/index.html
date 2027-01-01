@@ -496,7 +496,7 @@ var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8
     if(r.from!=null&&t>r.from+left)left=t-r.from;
     if(fade){var now=g.value;g.cancelScheduledValues(0);g.setValueAtTime(now,t);g.linearRampToValueAtTime(0,t+fade)}else r.out.disconnect();
     r.src.forEach(function(s){try{s.stop(t+fade)}catch(e){}});
-    setTimeout(function(){if(!run){ctx.suspend();session('auto')}},fade*1000+100);
+    setTimeout(function(){if(!run){ctx.suspend();if(!document.querySelector('.player.on'))session('auto')}},fade*1000+100);
   }
 
   btn.addEventListener('click',function(){run?stop(FADE_OUT):start()});
@@ -513,10 +513,10 @@ var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8
 </script>
 <script>
 /* ▼▼▼ 唱盤。加歌：照第一首的樣子多寫一組就好，兩首以上歌單會自己出現 ▼▼▼
-   src 音檔（-17 LUFS 的 m4a，跟旁白一樣大聲，放在同一個資料夾）、len 長度（秒）、cover 圓標上的圖（正方形）
+   src 音檔（用 網頁版音檔.py 轉，比旁白小聲約 6 LU；換檔時把 ?v= 加一，手機才不會放到舊的）、len 長度（秒）、cover 圓標上的圖（正方形）
    link／say：下面那行小字的連結和字，沒有就不要寫 */
 var SONGS = [
-  {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou.m4a', len:191.3, cover:'cover.jpg',
+  {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou.m4a?v=2', len:191.3, cover:'cover.jpg',
    link:'https://music.mralleys.com/gougou/', say:'也可以到各平台聽〈狗勾gogo〉'}
 ];
 /* ▲▲▲ 只改上面。音檔按了播放才下載；放不出來就收起唱盤，露出原本的連結 ▲▲▲ */
@@ -527,6 +527,44 @@ var SONGS = [
   var au=$('audio'),seek=$('.seek input'),vol=$('.vol input'),volBar=$('.vol .bar'),mute=$('.mute'),times=box.querySelectorAll('.time span'),arm=$('.arm'),list=$('.songs'),out=$('.out');
   if(!au.canPlayType||!au.canPlayType('audio/mp4'))return;
   var song=null,at=0,ready=false,drag=false,down=false,OPEN=38.5,CLOSE=54; /* at：現在第幾秒；唱臂外圈、內圈的角度 */
+  var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var START=900,AGAIN=350,k=0,pend=START,timer=0,off=false,web=null; /* 淡入毫秒：從頭放、暫停再放或拉進度；k：淡入到哪裡 0–1；off：靜音 */
+
+  /* 淡入。一般瀏覽器直接改 <audio> 的 volume；iPhone 不准，改接 Web Audio（跟旁白同一種做法） */
+  function level(){
+    var v=Math.pow(vol.value/100,2)*k;
+    if(web){web.gain.gain.setTargetAtTime(off?0:v,web.ctx.currentTime,.008);return}
+    au.muted=off;if(!IOS)au.volume=v;
+  }
+  function hush(ms){clearInterval(timer);k=0;pend=ms;level()}
+  function rise(){
+    if(!pend||au.paused||au.seeking)return;
+    var ms=pend,t0=performance.now();pend=0;clearInterval(timer);
+    timer=setInterval(function(){var x=Math.min(1,(performance.now()-t0)/ms);k=x*x*(3-2*x);level();if(x===1)clearInterval(timer)},15);
+  }
+  function wire(){
+    var AC=window.AudioContext||window.webkitAudioContext;if(!IOS||web===false||!AC)return;
+    try{
+      if(navigator.audioSession)navigator.audioSession.type='playback';
+      if(!web){
+        var c=new AC(),s=c.createMediaElementSource(au),g=c.createGain(),n=c.createAnalyser();
+        g.gain.value=0;s.connect(g);g.connect(c.destination);s.connect(n);au.muted=false;web={ctx:c,gain:g,tap:n,heard:false};
+        c.onstatechange=function(){if(web&&web.ctx===c&&c.state==='interrupted')au.pause()}; /* 來電 */
+      }
+      web.ctx.resume();
+    }catch(e){}
+  }
+  /* 保險：接了 Web Audio 卻兩秒都沒聲音，就換一個乾淨的 <audio> 直接放，只是少了淡入 */
+  function listen(){
+    if(!web||web.heard)return;var me=web,buf=new Uint8Array(2048),n=0,id=setInterval(function(){
+      if(web!==me||au.paused){clearInterval(id);return}
+      me.tap.getByteTimeDomainData(buf);
+      if(buf.some(function(b){return Math.abs(b-128)>1})){me.heard=true;clearInterval(id);return}
+      if(++n<20)return;
+      clearInterval(id);web=false;me.ctx.close();
+      var fresh=au.cloneNode(),t=au.currentTime;au.pause();au.replaceWith(fresh);au=fresh;hook();ready=false;at=t;play();
+    },100);
+  }
 
   function mmss(t){t=Math.floor(t);return Math.floor(t/60)+':'+('0'+t%60).slice(-2)}
   function words(t){t=Math.floor(t);return Math.floor(t/60)+' 分 '+t%60+' 秒'}
@@ -549,17 +587,18 @@ var SONGS = [
   }
   function play(){
     if(!au.getAttribute('src')){ready=false;au.src=song.src}
-    down=true;var p=au.play();if(p&&p.catch)p.catch(function(){look()}); /* 放不出來的原因看 error 事件 */
+    if(at<1)hush(START);wire();down=true;var p=au.play();if(p&&p.catch)p.catch(function(){look()}); /* 放不出來的原因看 error 事件 */
     draw(at);
     if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:song.title,artist:song.by||'',artwork:song.cover?[{src:new URL(song.cover,location.href).href}]:[]});
   }
   function toggle(){au.paused?play():au.pause()}
-  function jump(t){at=Math.max(0,Math.min(t,len()-.2));if(ready)au.currentTime=at;draw(at)}
+  function jump(t){at=Math.max(0,Math.min(t,len()-.2));if(ready){if(!au.paused)hush(AGAIN);au.currentTime=at}draw(at)}
 
+  function hook(){
   au.addEventListener('loadedmetadata',function(){ready=true;if(at)au.currentTime=at;draw(at)});
   au.addEventListener('timeupdate',function(){if(!ready||drag||au.seeking)return;at=au.currentTime;draw(at)});
-  au.addEventListener('play',look);au.addEventListener('pause',look);
-  au.addEventListener('playing',function(){box.classList.add('spin')});
+  au.addEventListener('play',look);au.addEventListener('pause',function(){hush(AGAIN);look()});
+  au.addEventListener('playing',function(){box.classList.add('spin');rise();listen()});au.addEventListener('seeked',rise);
   au.addEventListener('waiting',function(){box.classList.remove('spin')});
   au.addEventListener('ended',function(){down=false;at=0;au.currentTime=0;look();draw(0)});
   au.addEventListener('error',function(){
@@ -568,6 +607,8 @@ var SONGS = [
     if(ready){ready=false;draw(at);return} /* 放到一半斷線：停在原地，再按一次會重新抓 */
     box.hidden=true;if(go)go.hidden=false;
   });
+  }
+  hook();
 
   $('.play').addEventListener('click',toggle);$('.deck').addEventListener('click',toggle);
   seek.addEventListener('input',function(){drag=true;draw(+seek.value)});
@@ -578,19 +619,19 @@ var SONGS = [
 
   /* 音量。iPhone 不准網頁改音量（改了也沒用），先給靜音鍵，確定改得動才換成拉桿 */
   function loud(){
-    var v=+vol.value,q=au.muted||!v;box.classList.toggle('quiet',q);
-    volBar.style.setProperty('--p',v+'%');vol.setAttribute('aria-valuetext',au.muted?'靜音':v+'%');
+    var v=+vol.value,q=off||!v;box.classList.toggle('quiet',q);
+    volBar.style.setProperty('--p',v+'%');vol.setAttribute('aria-valuetext',off?'靜音':v+'%');
     if(!volBar.hidden)mute.setAttribute('aria-label',q?'打開聲音':'靜音');
   }
   mute.addEventListener('click',function(){
-    if(!au.muted&&!+vol.value){vol.value=60;au.volume=.36}else au.muted=!au.muted;
-    loud();
+    if(!off&&!+vol.value)vol.value=60;else off=!off;
+    level();loud();
   });
-  vol.addEventListener('input',function(){au.muted=false;au.volume=Math.pow(vol.value/100,2);loud()});
-  var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),probe=document.createElement('audio');
+  vol.addEventListener('input',function(){off=false;level();loud()});
+  var probe=document.createElement('audio');
   probe.volume=.4;
   setTimeout(function(){
-    if(ios||Math.abs(probe.volume-.4)>.01)return;
+    if(IOS||Math.abs(probe.volume-.4)>.01)return;
     volBar.hidden=false;$('.vol').classList.remove('fix');mute.querySelectorAll('span').forEach(function(x){x.hidden=true});loud();
   },0);
 
