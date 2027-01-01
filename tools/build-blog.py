@@ -125,6 +125,8 @@ def column_layout(h, box=True):
     first = re.match(r'<p>(.*?)</p>', h, re.S)
     plain = re.sub(r'<[^>]+>', '', first.group(1)) if first else ''
     if box and plain.startswith('先講答案') and len(plain) <= 130: h = h.replace('<p>', '<p class="ans">', 1)
+    # 答案那段用「：」收尾、後面接清單的，清單一起放進框裡
+    h = re.sub(r'\A<p class="ans">((?:(?!</p>).)*：)</p>(\s*)(<([uo]l)>.*?</\4>)', r'<div class="ans"><p>\1</p>\2\3</div>', h, flags=re.S)
     h = re.sub(r'(<h3>常見問[答題].*?)(?=\n<hr>|\Z)', r'<section class="faq">\1</section>', h, flags=re.S)
     h = re.sub(r'<section class="faq">.*?</section>', lambda m: re.sub(r'<p>(?=<strong>[^<]*[？?]</strong><br>)', '<p class="qa">', m.group(0)), h, flags=re.S)
     h = re.sub(r'<p>(?=這一篇有影片版)', '<p class="watch">', h)
@@ -297,7 +299,7 @@ def article_page(p, prev, nxt):
             figs += f'<figure><img src="/blog/assets/{a}" alt="{html.escape(cap)}" loading="lazy"><figcaption>{html.escape(cap)}</figcaption></figure>'
     tags = ''.join(f'<span>{html.escape(t)}</span>' for t in dict.fromkeys(p['keywords'] + p['tags']))
     nav = '<nav class="nav2">' + (f'<a href="/blog/{prev["id"]}/">← {html.escape(prev["title"][:22])}</a>' if prev else '<span></span>') + (f'<a href="/blog/{nxt["id"]}/">{html.escape(nxt["title"][:22])} →</a>' if nxt else '<span></span>') + '</nav>'
-    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101c">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
+    return head(f'{p["title"]}｜巷弄故事館音樂製作專欄', p['desc'], url, f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ('<link rel="stylesheet" href="/css/blog-column.css?v=20270101d">\n' if p['layout'] == 'column' else ''), image=cover_url) + f'''
 <body>
 <div class="wrap">
   <a class="back" href="/blog/">← 專欄</a>

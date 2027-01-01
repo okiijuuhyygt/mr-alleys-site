@@ -25,3 +25,6 @@ article.col li{margin:0 0 8px}
 article.col .tbl{margin:0 0 22px}
 /* 按鈕單獨一段才是按鈕；夾在句子裡的就用一般連結的樣子，不擠壞行距 */
 article.col p:not(.btn-row) .btn{display:inline;margin:0;padding:0;border:0;box-shadow:none;background:none;font-family:inherit;font-size:inherit;letter-spacing:0;color:var(--quest);font-weight:700;text-decoration:underline;transform:none}
+article.col div.ans{margin-bottom:18px}
+article.col div.ans p{font-size:inherit;margin:0 0 8px}
+article.col div.ans :is(ul,ol){margin:0}
