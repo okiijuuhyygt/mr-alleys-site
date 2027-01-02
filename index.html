@@ -35,11 +35,11 @@
 <!-- 2027-01-02 手繪皮膚（耗耗：整個官網換成〈33ㄉ酒〉那種手繪）。舊樣式 css/styles.css 一行沒動、照樣載；
      皮膚檔 css/skin-sketch.css 載在它後面，先把舊外觀歸零再畫新的。class="sk" 是皮膚才有的圖，沒載皮膚時不出現。
      這頁用到的字抽成小檔（assets/sketch/fonts/）。後台改字多出來的新字，js/skin-sketch.js 發現小檔裡沒有，才去載 Google 字型補（平常不載，那份光清單就 100KB）。 -->
-<link rel="preload" as="font" type="font/woff2" href="assets/sketch/fonts/marker.woff2?v=20270102c" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/sketch/fonts/marker.woff2?v=20270102d" crossorigin>
 
 <link rel="stylesheet" href="css/styles.css?v=20261126h">
 <style>.sk{display:none}</style>
-<link rel="stylesheet" href="css/skin-sketch.css?v=20270102c">
+<link rel="stylesheet" href="css/skin-sketch.css?v=20270102d">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -192,7 +192,7 @@
     <p class="section__sub" id="showcaseSub"></p>
   </div>
   <div class="showcase">
-    <div class="sk sk-anim sk-scene showcase__radio" data-sk-src="/assets/sketch/radio.svg?v=20270102c"></div>
+    <div class="sk sk-anim sk-scene showcase__radio" data-sk-src="/assets/sketch/radio.svg?v=20270102d"></div>
     <p class="showcase__intro" id="showcaseIntro"></p>
     <div class="showcase__player">
       <iframe id="showcasePlayer"
@@ -218,12 +218,16 @@
     <h2 class="section__title" id="processHeadline">製作流程</h2>
     <p class="section__sub" id="processSub"></p>
   </div>
+  <div class="process-wrap sk-anim">
+  <span class="sk process__mic" role="img" aria-label="一支麥克風"></span>
   <div class="process" id="processSteps">
     <div class="process-step reveal process-step--clickable" role="button" tabindex="0"><div class="process-step__num">01</div><h4 class="process-step__title">INPUT</h4><p class="process-step__desc">你寄來 demo / 想法 / 宅錄</p><span class="process-step__more">點一下看說明 ▸</span></div>
     <div class="process-step reveal process-step--clickable" role="button" tabindex="0"><div class="process-step__num">02</div><h4 class="process-step__title">PRE-CHECK</h4><p class="process-step__desc">我評估範圍 + 報價</p><span class="process-step__more">點一下看說明 ▸</span></div>
     <div class="process-step reveal process-step--clickable" role="button" tabindex="0"><div class="process-step__num">03</div><h4 class="process-step__title">PRODUCTION</h4><p class="process-step__desc">依服務項目進行製作</p><span class="process-step__more">點一下看說明 ▸</span></div>
     <div class="process-step reveal process-step--clickable" role="button" tabindex="0"><div class="process-step__num">04</div><h4 class="process-step__title">REVIEW</h4><p class="process-step__desc">你聽 → 提修改 → 我修</p><span class="process-step__more">點一下看說明 ▸</span></div>
     <div class="process-step reveal process-step--clickable" role="button" tabindex="0"><div class="process-step__num">05</div><h4 class="process-step__title">MASTER</h4><p class="process-step__desc">成品交付 / 上架</p><span class="process-step__more">點一下看說明 ▸</span></div>
+  </div>
+  <span class="sk process__disc" role="img" aria-label="一張唱片"></span>
   </div>
 </section>
 
@@ -253,7 +257,7 @@
     <p class="sk contact__more"><a href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener">用 LINE 聊聊</a><a href="/blog/">音樂專欄</a></p>
     <ul class="contact__socials" id="contactSocials"><li><a href="https://www.threads.com/@andylin19981111" target="_blank" rel="noopener">→ Threads</a></li><li><a href="https://www.instagram.com/mr.alleys" target="_blank" rel="noopener">→ Instagram</a></li><li><a href="/services/consult/" target="_blank" rel="noopener">→ 服務說明</a></li><li><a href="https://streetvoice.com/Alleysmusic/" target="_blank" rel="noopener">→ StreetVoice 街聲</a></li></ul>
   </div>
-  <div class="sk sk-anim sk-scene contact__scene" data-sk-src="/assets/sketch/alley-dawn.svg?v=20270102c"></div>
+  <div class="sk sk-anim sk-scene contact__scene" data-sk-src="/assets/sketch/alley-dawn.svg?v=20270102d"></div>
 </section>
 
 <!-- ============ Footer ============ -->
@@ -393,6 +397,6 @@
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){var f=document.getElementById('chatFab');if(!f)return;var y=window.scrollY||0;window.addEventListener('scroll',function(){var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});})();</script>
 <script src="/js/page-blocks.js?v=20261109" defer></script>
-<script src="/js/skin-sketch.js?v=20270102c" defer></script>
+<script src="/js/skin-sketch.js?v=20270102d" defer></script>
 </body>
 </html>
