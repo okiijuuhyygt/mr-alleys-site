@@ -72,6 +72,7 @@ html th{background:var(--old);font-weight:700;border-bottom:2px solid var(--ink)
 /* 配圖 */
 html figure{margin:26px 0}
 html figure img{display:block;max-width:100%;height:auto;border:2.5px solid var(--ink);border-radius:9px 6px 10px 7px/7px 10px 6px 9px;background:var(--sheet);box-shadow:4px 5px 0 rgba(43,29,18,.26)}
+html figure img.dg{width:100%;max-width:520px;margin-inline:auto}
 html figcaption{font-size:14.5px;line-height:1.7;color:var(--soft);margin-top:10px}
 /* 問答：問題用手寫字 */
 html article.col .faq p{margin:0 0 26px}
