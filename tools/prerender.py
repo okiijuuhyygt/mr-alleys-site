@@ -93,7 +93,43 @@ def _lines(v):
     return [str(x).strip() for x in (v or []) if str(x or '').strip()]
 
 
-def set_home_seo(doc, seo):
+def home_services(c):
+    """首頁要列的服務：帶 homeBlock 的看 pageBlocks 開關；code 照顯示順序排 CH-01、02…（js/main.js homeServices 同一邏輯）。"""
+    pb = c.get('pageBlocks') or {}
+    on = lambda k: str((pb.get(k) or {}).get('enabled')).lower() == 'true'
+    out = []
+    for s in c.get('services') or []:
+        if s.get('homeBlock') and not on(s['homeBlock']):
+            continue
+        out.append(dict(s, code='CH-%02d' % (len(out) + 1)))
+    return out
+
+
+def home_hidden_urls(c):
+    """首頁收起來的服務的說明頁路徑（結構化資料的服務清單要跟著略過）。"""
+    shown = {s.get('id') for s in home_services(c)}
+    return [(s.get('detailUrl') or '').strip() for s in c.get('services') or [] if s.get('id') not in shown and (s.get('detailUrl') or '').strip()]
+
+
+def set_home_makes_offer(doc, c):
+    """結構化資料的 makesOffer：照首頁現在列的服務產生（2027-01-02 起；原本是手寫的舊清單）。
+    有明確定價（priceLabel 以 NT$ 開頭且有 priceNumeric）才寫 price，其餘只寫名稱與說明頁。"""
+    lines = []
+    for s in home_services(c):
+        o = {"@type": "Offer", "name": str(s.get('title') or '').strip()}
+        u = (s.get('detailUrl') or '').strip()
+        if u.startswith('/'):
+            o["url"] = 'https://mralleys.com' + u
+        if str(s.get('priceLabel') or '').strip().startswith('NT$') and s.get('priceNumeric'):
+            o["price"] = str(s['priceNumeric'])
+            o["priceCurrency"] = "TWD"
+        lines.append('        ' + json.dumps(o, ensure_ascii=False).replace('</', '<\\/'))
+    if not lines:
+        return doc
+    return re.sub(r'("makesOffer": \[\n).*?(\n\s*\])', lambda m: m.group(1) + ',\n'.join(lines) + m.group(2), doc, count=1, flags=re.S)
+
+
+def set_home_seo(doc, seo, hidden_urls=()):
     """seo.home → 首頁 head 的 description／keywords／結構化資料（knowsAbout、hasOfferCatalog）。"""
     if not seo:
         return doc
@@ -101,7 +137,8 @@ def set_home_seo(doc, seo):
     ka = _lines(seo.get('knowsAbout'))
     if ka:
         doc = re.sub(r'("knowsAbout": )\[[^\]]*\]', lambda m: m.group(1) + json.dumps(ka, ensure_ascii=False).replace('</', '<\\/'), doc, count=1)
-    offers = [o for o in seo.get('offers') or [] if o.get('name') and o.get('url')]
+    offers = [o for o in seo.get('offers') or [] if o.get('name') and o.get('url')
+              and not any(str(o['url']).rstrip('/').endswith(h.rstrip('/')) for h in hidden_urls)]
     if offers:
         lines = []
         for o in offers:
@@ -154,7 +191,8 @@ def render_home(c):
     path = os.path.join(SITE, 'index.html')
     doc = open(path, encoding='utf-8').read()
     m = c.get('meta', {}); h = c.get('hero', {})
-    doc = set_home_seo(doc, (c.get('seo') or {}).get('home'))
+    doc = set_home_seo(doc, (c.get('seo') or {}).get('home'), home_hidden_urls(c))
+    doc = set_home_makes_offer(doc, c)
 
     # console bar
     doc = set_inner(doc, 'brandNameEn', esc(m.get('brandNameEn') or 'MR. ALLEYS'))
@@ -186,7 +224,7 @@ def render_home(c):
 
     # services grid（卡片本體；點擊彈窗由 JS 綁定）
     cards = []
-    for svc in c.get('services') or []:
+    for svc in home_services(c):
         label, cls = status_for(svc)
         cards.append(
             f'<button type="button" class="service-card reveal" data-service-id="{attr(svc.get("id"))}" aria-label="{attr(svc.get("title"))}">'

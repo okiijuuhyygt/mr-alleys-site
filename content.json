@@ -83,6 +83,7 @@
     },
     {
       "id": "course",
+      "homeBlock": "home.service.course",
       "code": "CH-02",
       "title": "寫歌課｜實體小班・一對一",
       "subtitle": "沒寫過歌也可以，兩種上法選一種",
@@ -109,6 +110,7 @@
     },
     {
       "id": "vocal-edit",
+      "homeBlock": "home.service.vocalEdit",
       "code": "CH-03",
       "title": "人聲修整｜Vocal Editing",
       "subtitle": "原創、翻唱、影像配唱的人聲音準與拍子",
@@ -776,6 +778,7 @@
       "notionUrl": "/services/workshop/"
     }
   ],
+  "_servicesHomeNote": "2027-01-02 耗耗核定：首頁服務項目只留三張（諮詢→人聲製作→完整製作）。寫歌課、人聲修整的資料留在 services 原位，各帶一個 homeBlock，指到 pageBlocks 的開關（home.service.course／home.service.vocalEdit），後台「頁面區塊顯示」勾了就回到首頁原本的位置。首頁卡片與視窗上的 CH-01、02… 改成照「現在顯示的順序」自動排，services 裡的 code 欄首頁不再使用。servicesHidden 是另一回事：整筆下架存檔、後台不列，兩邊不重疊。結構化資料的服務清單（seo.home.offers）也會跟著略過收起來那幾張（用 detailUrl 對）。",
   "_servicesOrderNote": "2026-08-24 耗耗核定：推課期排法（諮詢→寫歌課→人聲修整→完整製作）。一日工作坊移入 servicesHidden（資料保留，要開回來把它移回 services 並重排 code）。開賣結束後可換回價格階梯排法：諮詢→人聲修整→寫歌課→完整製作。",
   "pageBlocks": {
     "course.trial": {
@@ -836,6 +839,14 @@
     },
     "home.footerBuild": {
       "label": "首頁（/）：頁尾的「BUILD v0.2 …」那一行。2027-01-02 換手繪版時收起來",
+      "enabled": false
+    },
+    "home.service.course": {
+      "label": "首頁（/）：服務項目裡的「寫歌課」那張卡片。2027-01-02 收起來（課程頁 /course-hub/ 照常在）。打開後排在諮詢後面，編號自動往後推",
+      "enabled": false
+    },
+    "home.service.vocalEdit": {
+      "label": "首頁（/）：服務項目裡的「人聲修整 Vocal Editing」那張卡片。2027-01-02 收起來（說明頁 /services/vocal/ 照常在）。打開後排在寫歌課後面，編號自動往後推",
       "enabled": false
     }
   },

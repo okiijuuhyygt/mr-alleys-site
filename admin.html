@@ -654,7 +654,7 @@ function renderEditor() {
 
   <!-- SERVICES -->
   <details class="panel" open>
-    <summary>SERVICES · 4 個服務 (重點區)</summary>
+    <summary>SERVICES · 服務項目 (重點區)</summary>
     <div class="panel-body" id="servicesEditor"></div>
   </details>
 
@@ -790,7 +790,7 @@ function renderEditor() {
         <span class="label">${escapeHtml(svc.title || '(未命名)')}</span>
       </div>
       <div class="field-row">
-        <div class="field"><label>代號</label><input type="text" data-path="services[${i}].code"></div>
+        <div class="field"><label>代號</label><input type="text" data-path="services[${i}].code"><div class="hint">首頁的 CH-01、02… 已改成照顯示順序自動排，這格首頁不再使用</div></div>
         <div class="field">
           <label>模式</label>
           <select data-path="services[${i}].mode">

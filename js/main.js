@@ -98,10 +98,20 @@ function renderHero() {
 // ---------------------------------------------------------
 // Services grid
 // ---------------------------------------------------------
+// 2027-01-02：首頁只列「沒收起來」的服務。服務帶 homeBlock 的，看 pageBlocks[homeBlock].enabled（後台「頁面區塊顯示」）；
+// 編號 CH-01、02… 照顯示順序自動排，不吃 content.json 的 code。tools/prerender.py 同一邏輯。
+function homeServices() {
+  const pb = CONTENT.pageBlocks || {};
+  const on = (k) => { const b = pb[k]; return Boolean(b && (b.enabled === true || b.enabled === 'true')); };
+  return (CONTENT.services || [])
+    .filter((s) => !s.homeBlock || on(s.homeBlock))
+    .map((s, i) => Object.assign({}, s, { code: 'CH-' + String(i + 1).padStart(2, '0') }));
+}
+
 function renderServices() {
   const grid = $('servicesGrid');
   grid.innerHTML = '';
-  (CONTENT.services || []).forEach((svc) => {
+  homeServices().forEach((svc) => {
     const status = statusForService(svc);
     const card = document.createElement('button');
     card.type = 'button';
@@ -412,7 +422,7 @@ function renderMarquee() {
 // Service modal
 // ---------------------------------------------------------
 function openServiceModal(id) {
-  const svc = (CONTENT.services || []).find(s => s.id === id);
+  const svc = homeServices().find(s => s.id === id);
   if (!svc) return;
   CURRENT_SERVICE = svc;
 
