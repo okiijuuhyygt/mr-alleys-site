@@ -783,11 +783,11 @@
   "_servicesOrderNote": "2026-08-24 耗耗核定：推課期排法（諮詢→寫歌課→人聲修整→完整製作）。一日工作坊移入 servicesHidden（資料保留，要開回來把它移回 services 並重排 code）。開賣結束後可換回價格階梯排法：諮詢→人聲修整→寫歌課→完整製作。",
   "pageBlocks": {
     "course.trial": {
-      "label": "一對一頁（/course/）：「還不確定？先上一堂體驗課」整區",
+      "label": "一對一頁（/course/）：「還不確定？先上一堂體驗課」整區（打開前要先改內文：表單已沒有這個選項）",
       "enabled": false
     },
     "course.groupInterest": {
-      "label": "一對一頁（/course/）：「實體團班（籌備中）」意願登記卡",
+      "label": "一對一頁（/course/）：「實體團班（籌備中）」意願登記卡（打開前要先改內文：表單已沒有這個選項）",
       "enabled": false
     },
     "course.groupClass": {
