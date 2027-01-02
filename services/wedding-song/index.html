@@ -20,32 +20,32 @@
 <link rel="icon" href="/favicon-classic.png?v=20270102c">
 <link rel="apple-touch-icon" href="/apple-touch-icon-classic.png?v=20270102c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap"></noscript>
-<link rel="preload" as="font" type="font/woff2" href="fonts/marker.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/noto-400.woff2" crossorigin>
-<link rel="stylesheet" href="turntable/turntable.css?v=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap"></noscript>
+<link rel="stylesheet" href="turntable/turntable.css?v=2">
 <style>
 /* 這頁用到的字抽成小檔。之後改文案有新字時，瀏覽器會從上面的 Google 字型補那幾個字，不用重做小檔。 */
-@font-face{font-family:"Song Marker";src:url(fonts/marker.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Song Noto";src:url(fonts/noto-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Song Noto";src:url(fonts/noto-500.woff2) format("woff2");font-weight:500;font-display:swap}
-/* 第二版多出來的字 */
-@font-face{font-family:"Song Marker";src:url(fonts/marker-2.woff2?v=2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+3008,U+3009,U+4E01,U+4E3B,U+4E8C,U+4F4E,U+4F4F,U+5012,U+501F,U+502B,U+5077,U+5112,U+5165,U+525B,U+5341,U+5343,U+53D7,U+53E3,U+53EB,U+5409,U+54ED,U+54F2,U+559D,U+588A,U+591C,U+5931,U+5979,U+59AE,U+59B3,U+59D4,U+5B78,U+5B83,U+5BE6,U+5BF6,U+5C48,U+5E03,U+5EA6,U+5EDA,U+5F48,U+5FC3,U+5FD8,U+623F,U+62AC,U+64CB,U+64CD,U+6557,U+6795,U+6797,U+6821,U+689D,U+6B62,U+6C23,U+6C34,U+6D77,U+6DE8,U+700F,U+751C,U+76E4,U+773C,U+775B,U+775C,U+7B11,U+7B49,U+7D18,U+8036,U+80B2,U+82F1,U+89BD,U+89D2,U+8A9E,U+8B6F,U+8DD1,U+8DEF,U+8ECA,U+8F03,U+8F2A,U+9060,U+9192,U+91CD,U+91CF,U+9589,U+9664,U+967D,U+96A8,U+9AEE}
-@font-face{font-family:"Song Noto";src:url(fonts/noto-400-2.woff2?v=2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+3008,U+3009,U+4E01,U+4E3B,U+4E8C,U+4F4E,U+4F4F,U+5012,U+501F,U+502B,U+5077,U+5112,U+5165,U+525B,U+5341,U+5343,U+53D7,U+53E3,U+53EB,U+5409,U+54ED,U+54F2,U+559D,U+588A,U+591C,U+5931,U+5979,U+59AE,U+59B3,U+59D4,U+5B78,U+5B83,U+5BE6,U+5BF6,U+5C48,U+5E03,U+5EA6,U+5EDA,U+5F48,U+5FC3,U+5FD8,U+623F,U+62AC,U+64CB,U+64CD,U+6557,U+6795,U+6797,U+6821,U+689D,U+6B62,U+6C23,U+6C34,U+6D77,U+6DE8,U+700F,U+751C,U+76E4,U+773C,U+775B,U+775C,U+7B11,U+7B49,U+7D18,U+8036,U+80B2,U+82F1,U+89BD,U+89D2,U+8A9E,U+8B6F,U+8DD1,U+8DEF,U+8ECA,U+8F03,U+8F2A,U+9060,U+9192,U+91CD,U+91CF,U+9589,U+9664,U+967D,U+96A8,U+9AEE}
-:root{color-scheme:light;--page:#efe3c9;--old:#e2cfa6;--sheet:#f1e6cd;--ink:#2b221e;--soft:#58483b;--red:#c14a33;--beam:#664632;--night:#46534e;--cream:#f0e4c8;--dim:#d3cbb2;--display:"Song Marker","LXGW Marker Gothic","Song Noto","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+/* 2027-01-03 耗耗：標題不要手寫字，跟專欄一樣用黑體。
+   蘋果的裝置用系統的蘋方（PingFang TC）：專欄在 iPhone 上也是它，粗體是真的粗體，而且一個字都不用下載；
+   其他裝置才會去抓下面的思源黑體小檔（400 內文、700 標題，整頁的字都在裡面），粗體不靠瀏覽器硬描。 */
+@font-face{font-family:"Song Noto";src:url(fonts/noto-400.woff2?v=5) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Song Noto";src:url(fonts/noto-700.woff2?v=5) format("woff2");font-weight:600 900;font-display:swap}
+:root{color-scheme:light;--page:#efe3c9;--old:#e2cfa6;--sheet:#f1e6cd;--ink:#2b221e;--soft:#58483b;--red:#c14a33;--beam:#664632;--night:#46534e;--cream:#f0e4c8;--dim:#d3cbb2;--display:"PingFang TC","Song Noto","Noto Sans TC","Microsoft JhengHei",sans-serif;--title:#3a312c;
 --rule:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%206%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%202.4L16%202.1L30%202.8L44%202.2L58%202.0L72%202.8L86%203.9L100%203.7L114%203.6L128%202.4L142%203.1L156%202.5L170%202.3L184%202.1L198%202.4L212%203.9L226%203.7L240%203.7L254%203.7L268%202.3L282%202.6L296%203.3L310%203.5L324%203.8L338%203.8L352%202.1L366%203.2L380%203.4L394%203.0L408%202.3L422%202.9L436%202.1L450%204.0L464%203.8L478%203.1L492%202.6L506%203.9L520%203.2L534%203.8L548%203.8L562%203.0L576%202.8L590%203.2%27%20fill%3D%27none%27%20stroke%3D%27%232b221e%27%20stroke-width%3D%271.6%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:var(--page)}
-body{position:relative;color:var(--ink);font:17px/1.95 "Song Noto","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{position:relative;color:var(--ink);font:17px/1.95 var(--display);overflow-x:clip;-webkit-text-size-adjust:100%}
 /* 舊紙的顆粒：一張小圖鋪滿，不動，也不擋點按 */
 body::after,.grain::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(grain.png) 0 0/224px}
 body::after{z-index:9;opacity:.55}
 .grain::after{z-index:3;opacity:0}
 svg{display:block}
-h1,h2,h3,summary,.brand,.go,.hand{font-family:var(--display);font-weight:400;font-synthesis:none}
-h1{font-size:clamp(30px,3.7vw,54px);line-height:1.4}
-h2{font-size:clamp(28px,3.1vw,42px);line-height:1.42;margin-bottom:.7em}
-h3{font-size:22px;line-height:1.5}
+h1,h2,h3,summary,.brand,.go,.hand{font-family:var(--display);font-weight:700;letter-spacing:.015em;font-synthesis:none;text-wrap:balance}
+h1,h2,h3,.ask1{font-weight:800;color:var(--title)}
+summary b{display:inline-block;font-weight:inherit}
+li,dd,p{text-wrap:pretty}
+h1{font-size:clamp(29px,3.3vw,48px);line-height:1.42}
+h2{font-size:clamp(25px,2.7vw,36px);line-height:1.45;margin-bottom:.75em}
+h3{font-size:19.5px;line-height:1.5}
 h1 b,h2 b{display:block;font-weight:inherit}
 a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:4px}
@@ -55,7 +55,7 @@ ul,ol{list-style:none;padding:0}
 nav{display:flex;justify-content:space-between;gap:16px;font-size:15px;padding-block:8px}
 nav a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
 nav a:hover{text-decoration:underline}
-.brand{font-size:20px}
+.brand{font-size:17.5px}
 
 /* 一張有抖邊的紙。影子也是一塊平的顏色 */
 .sheet{position:relative}
@@ -64,14 +64,14 @@ nav a:hover{text-decoration:underline}
 .paper path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .paper .sh{fill:#2b1d12;opacity:.34;transform:translate(1.1%,1.4%)}
 
-.go{display:inline-block;font-size:25px;line-height:1.4;text-decoration:none;padding:8px 2px 20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%2018%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%207.8L18%207.4L34%206.4L50%209.6L66%205.8L82%208.0L98%209.8L114%206.2L130%208.2L146%208.5L162%206.0L178%207.5L194%208.9L210%207.8L226%209.0L242%206.5L258%206.8L274%206.3L290%208.0%27%20fill%3D%27none%27%20stroke%3D%27%23c14a33%27%20stroke-width%3D%274.4%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E") 0 100%/100% 18px no-repeat}
+.go{display:inline-block;font-size:21px;line-height:1.4;text-decoration:none;padding:8px 2px 20px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20300%2018%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%207.8L18%207.4L34%206.4L50%209.6L66%205.8L82%208.0L98%209.8L114%206.2L130%208.2L146%208.5L162%206.0L178%207.5L194%208.9L210%207.8L226%209.0L242%206.5L258%206.8L274%206.3L290%208.0%27%20fill%3D%27none%27%20stroke%3D%27%23c14a33%27%20stroke-width%3D%274.4%27%20stroke-linecap%3D%27round%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E") 0 100%/100% 18px no-repeat}
 .go svg{display:inline-block;width:34px;height:17px;margin-left:12px;transition:transform .3s}
 .go:hover svg{transform:translateX(7px)}
 .sub{font-size:14.5px;line-height:1.8;margin-top:10px;color:var(--soft)}
 
 /* 旁白按鈕。播放中滑離開頭時，同一顆按鈕會跟在右下角，隨時可以關 */
 .voicebox{min-height:48px;margin:10px 0 0 -4px}
-.voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:inherit;font:400 19px/1.4 var(--display);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:inherit;font:700 17px/1.4 var(--display);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .voice svg{width:40px;height:40px;flex:none;overflow:visible}
 .voicebox .voice svg path[stroke]{stroke:currentColor}.voicebox .voice svg path[fill^="#"]{fill:currentColor}
 .voice .wave{opacity:.5}
@@ -88,7 +88,7 @@ nav a:hover{text-decoration:underline}
 
 /* 先聽聽看 */
 .songs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
-.play{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;color:inherit;font:400 19px/1.4 var(--display);font-synthesis:none;padding:0;cursor:pointer;touch-action:manipulation}
+.play{display:flex;align-items:center;gap:12px;min-height:48px;border:0;background:none;color:inherit;font:700 17px/1.4 var(--display);font-synthesis:none;padding:0;cursor:pointer;touch-action:manipulation}
 .play i{width:44px;height:44px;flex:none;border:2.6px solid currentColor;border-radius:50% 47% 52% 48%/48% 52% 47% 51%;display:grid;place-items:center}
 .play i::before{content:"";width:0;height:0;border:solid transparent;border-width:9px 0 9px 14px;border-left-color:currentColor;margin-left:4px}
 .play.on i::before{border:0;border-inline:5px solid currentColor;width:14px;height:16px;margin:0}
@@ -96,7 +96,7 @@ nav a:hover{text-decoration:underline}
 .play[disabled] i{border-style:dashed}
 
 .faq details{background:var(--rule) 0 100%/100% 6px no-repeat}
-summary{list-style:none;cursor:pointer;font-size:21px;line-height:1.55;padding:18px 44px 20px 0;position:relative}
+summary{list-style:none;cursor:pointer;font-size:18px;line-height:1.6;color:var(--title);padding:18px 44px 20px 0;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"";position:absolute;right:6px;top:28px;width:20px;height:13px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2020%2013%27%3E%3Cpath%20d%3D%27M2%202.6L6%207.2%2010%2011%2014.2%206.4%2018%202%27%20fill%3D%27none%27%20stroke%3D%27%232b221e%27%20stroke-width%3D%272.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s}
 details[open] summary::after{transform:rotate(180deg)}
@@ -114,7 +114,7 @@ footer a{min-height:44px;display:inline-flex;align-items:center}
  .songs{grid-template-columns:minmax(0,1fr)}
  summary,details>div{padding-right:34px}
 }
-@media(max-width:350px){h1{font-size:27px}h2{font-size:25px}.go{font-size:21px}}
+@media(max-width:370px){h2,.story h2,.ask1{font-size:23px}.go{font-size:19px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(prefers-reduced-motion:no-preference){
  .f{animation:boil .78s step-end infinite}
@@ -132,7 +132,7 @@ body{background:var(--page)}
 .top .head{min-height:calc(100svh - var(--peek));display:flex;flex-direction:column}
 .top .t{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:14px 30px}
 .top .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:10px clamp(24px,6vw,90px);align-items:end}
-.top h1{font-size:clamp(31px,5vw,76px);line-height:1.34;grid-column:1/-1}
+.top h1{font-size:clamp(29px,4.4vw,66px);line-height:1.36;grid-column:1/-1}
 .top .a{max-width:33em}
 
 /* 同一張桌子，牆會打開 */
@@ -156,8 +156,8 @@ body{background:var(--page)}
 .js .stand .p1{transition-delay:.25s}
 .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:28px 64px}
 .cap{padding:20px 26px 22px;color:var(--ink)}
-.cap em{font-style:normal;font-size:14.5px;color:#a33a26;display:block;line-height:1.5}
-.cap h3{font-size:clamp(23px,2.2vw,30px)}
+.cap em{font-style:normal;font-weight:700;font-size:14px;color:#a33a26;display:block;line-height:1.5}
+.cap h3{font-size:clamp(20px,1.9vw,26px)}
 .cap p{font-size:16.5px;line-height:1.75;margin-top:4px}
 .js .caps{position:absolute;z-index:4;inset:0;max-width:none;display:block;padding-block:0;pointer-events:none}
 .js .cap{position:absolute;left:max(24px,calc(50% - 560px));bottom:clamp(18px,4.5vh,46px);width:min(calc(100% - 48px),430px);opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .5s,visibility 0s .5s}
@@ -182,11 +182,11 @@ body{background:var(--page)}
 .pair .sheet:first-child{transform:rotate(-.9deg)}.pair .sheet:last-child{transform:translateY(20px) rotate(.7deg)}
 .pair li{padding:13px 0 15px;font-size:18px;line-height:1.65;background:var(--rule) 0 100%/100% 6px no-repeat}
 .pair li:last-child{background:none}
-.pair h3 small{display:block;font-size:15.5px;color:#a33a26;font-family:inherit}
+.pair h3 small{display:block;font-size:14.5px;font-weight:700;color:#a33a26}
 .dusk{background:#c6905f}
 .dusk .w{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(40px,7vw,104px)}
 .dusk dl div{padding:14px 0 18px;background:var(--rule) 0 100%/100% 6px no-repeat}
-dt{font-weight:500;font-size:18px}dd{line-height:1.8}
+dt{font-weight:700;font-size:17.5px;color:var(--title)}dd{line-height:1.8}
 .who svg{width:min(100%,360px);height:auto;margin-bottom:18px}
 .eve{background:#70513d}
 .eve .sheet{padding:clamp(30px,4vw,56px) clamp(24px,4.6vw,64px);max-width:940px;margin-inline:auto}
@@ -194,7 +194,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
 .last{--H:max(100svh,700px);--k:max(100vw,calc(var(--H)*1.6));--l:clamp(calc(100vw - var(--k)),calc(50vw - var(--k)*.6344),0px);position:relative;height:var(--H);overflow:clip;background:#46534e;color:var(--cream)}
 .last>svg{position:absolute;width:var(--k);height:auto;aspect-ratio:1.6;top:calc((var(--H) - var(--k)/1.6)*.55);left:var(--l)}
 .last .t{position:absolute;z-index:4;inset:max(36px,5.5vh) 0 auto}
-.last h2{font-size:clamp(30px,3.7vw,54px);margin-bottom:.2em}
+.last h2{font-size:clamp(26px,3.2vw,46px);margin-bottom:.2em}
 .last .sub{color:var(--dim)}
 .last .sub a{display:inline-block;padding-block:7px}
 .last .go path{fill:none;stroke:var(--cream)}
@@ -208,7 +208,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
  .top .t{padding-block:4px 20px;justify-content:flex-start}
  .top .cols{grid-template-columns:minmax(0,1fr);gap:8px}
  .top .a{font-size:16.5px;line-height:1.85}
- .top .go{font-size:22px;padding-bottom:16px}
+ .top .go{font-size:20px;padding-bottom:16px}
  .caps,.pair,.dusk .w{grid-template-columns:minmax(0,1fr)}
  .cap{padding:14px 22px 18px}
  .cap p{font-size:16px;line-height:1.7}
@@ -224,7 +224,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
 }
 @media(min-width:761px){.top .cols{grid-template-columns:minmax(0,1fr) max-content}.top .go{white-space:nowrap}}
 /* 矮的手機：紙條放到棚子上，不要蓋住杯子 */
-@media(max-width:380px){.top .go{font-size:min(22px,5.9vw)}.top .go,.last .go{white-space:nowrap}}
+@media(max-width:380px){.top .go{font-size:min(20px,5.3vw)}.top .go,.last .go{white-space:nowrap}}
 @media(max-width:760px) and (max-height:759px){.js .cap{bottom:auto;top:calc(12px + var(--H) - 100svh)}}
 @media(prefers-reduced-motion:no-preference){
  .steam{animation:steam 4.2s ease-in-out infinite}
@@ -247,7 +247,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
 
 /* ▼ 第二版：一首歌配一個故事，讀完接著聽 */
 .story .w,.yours .w{max-width:calc(880px + max(10vw,48px))}
-.story h2{font-size:clamp(28px,3.5vw,44px);margin-bottom:.9em}
+.story h2{font-size:clamp(25px,3vw,38px);margin-bottom:.95em}
 .story h2 b,.ask1 b{display:inline-block}
 .scene{border:3.5px solid var(--ink);border-radius:5px 3px 6px 3px/3px 6px 3px 5px;overflow:hidden}
 .scene svg{width:100%;height:auto;aspect-ratio:2/1}
@@ -263,7 +263,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
 .disk .player .sub a{color:var(--ink);text-underline-offset:5px;display:inline-block;padding-block:8px}
 .disk noscript audio{width:100%}
 .yours .sub:first-child{margin:0;max-width:40em}
-.ask1{font:400 clamp(26px,3.2vw,40px)/1.6 var(--display);font-synthesis:none;margin:clamp(40px,5vw,64px) 0 .5em}
+.ask1{font:800 clamp(24px,2.8vw,35px)/1.55 var(--display);letter-spacing:.015em;font-synthesis:none;margin:clamp(40px,5vw,64px) 0 .5em}
 .yours .go path{fill:currentColor;stroke:none}
 @media(max-width:760px){.scene svg{aspect-ratio:1/1}.tale{font-size:17.5px}.disk{margin-inline:-8px}}
 @media(prefers-reduced-motion:no-preference){.scene .steam{animation:steam 4.2s ease-in-out infinite}.scene .cold{animation:hum 5s step-end infinite}@keyframes hum{0%,46%,52%,100%{opacity:1}48%{opacity:.82}50%{opacity:.94}}}
@@ -307,6 +307,9 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
  .dusk dl,.whoend .w{grid-template-columns:minmax(0,1fr)}
  .whoend svg{max-width:330px;order:2}
 }
+/* 深底上的標題用奶油色，紙上和淺底用深褐 */
+.l1,.last,.whoend{--title:var(--cream)}
+.sheet{--title:#3a312c}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://mralleys.com/services/wedding-song/#page", "url": "https://mralleys.com/services/wedding-song/", "name": "客製化婚禮歌曲｜門打開的時候，放一首你們的歌｜巷弄故事館", "description": "把你們兩個真的發生過的事，寫成一首婚禮主題曲，進場、放成長影片、謝謝爸媽的時候放給大家聽。你們說故事，製作人陳則皞寫詞曲、編曲、錄音，也可以上架 Spotify、KKBOX。", "inLanguage": "zh-Hant-TW", "dateModified": "2027-01-02", "primaryImageOfPage": {"@type": "ImageObject", "url": "https://mralleys.com/services/wedding-song/og.jpg"}, "publisher": {"@id": "https://mralleys.com/#org"}, "breadcrumb": {"@id": "https://mralleys.com/services/wedding-song/#breadcrumb"}, "mainEntity": {"@id": "https://mralleys.com/services/wedding-song/#service"}, "hasPart": [{"@id": "https://mralleys.com/services/wedding-song/#faq"}, {"@id": "https://mralleys.com/services/wedding-song/#song-1"}, {"@id": "https://mralleys.com/services/wedding-song/#song-2"}, {"@id": "https://mralleys.com/services/wedding-song/#song-3"}]}, {"@type": "Service", "@id": "https://mralleys.com/services/wedding-song/#service", "name": "婚禮歌", "alternateName": ["婚禮歌曲", "婚禮主題曲", "客製化婚禮歌曲"], "serviceType": "客製化歌曲", "url": "https://mralleys.com/services/wedding-song/", "description": "把你們兩個真的發生過的事，寫成一首婚禮主題曲，進場、放成長影片、謝謝爸媽的時候放給大家聽。你們說故事，製作人陳則皞寫詞曲、編曲、錄音，也可以上架 Spotify、KKBOX。", "areaServed": "TW", "image": "https://mralleys.com/services/wedding-song/og.jpg", "provider": {"@id": "https://mralleys.com/#org"}}, {"@type": "ProfessionalService", "@id": "https://mralleys.com/#org", "name": "巷弄故事館 MR. ALLEYS", "alternateName": "Mr.Alleys", "url": "https://mralleys.com/", "founder": {"@id": "https://haohao.mralleys.com/#person"}, "makesOffer": {"@type": "Offer", "name": "諮詢費", "price": "1000", "priceCurrency": "TWD", "description": "30 天內開始製作，會全額折抵製作費。", "itemOffered": {"@type": "Service", "name": "諮詢", "description": "45 到 60 分鐘，線上也可以。", "url": "https://mralleys.com/services/consult/"}}, "sameAs": ["https://www.instagram.com/mr.alleys", "https://www.threads.com/@mr.alleys", "https://streetvoice.com/Alleysmusic/"]}, {"@type": "Person", "@id": "https://haohao.mralleys.com/#person", "name": "陳則皞", "jobTitle": "音樂製作人", "description": "音樂製作人，也是創作歌手，曾任台灣索尼音樂專屬簽約詞曲作者。", "url": "https://haohao.mralleys.com/", "worksFor": {"@id": "https://mralleys.com/#org"}, "sameAs": ["https://www.instagram.com/haohao.zip", "https://open.spotify.com/artist/2td4gZxQongsxOty2EnlB5", "https://musicbrainz.org/artist/2353f4cb-95d3-41fa-bf29-9af5c9e01581", "https://www.wikidata.org/wiki/Q142308579"]}, {"@type": "MusicRecording", "@id": "https://mralleys.com/services/wedding-song/#song-1", "name": "Serenade", "byArtist": [{"@type": "MusicGroup", "name": "曾英倫"}, {"@type": "MusicGroup", "name": "張紘譯"}], "url": "https://open.spotify.com/track/6YtuGgDY5E2UBFTXstPrYL"}, {"@type": "MusicRecording", "@id": "https://mralleys.com/services/wedding-song/#song-2", "name": "把我放在心裡的小事", "byArtist": {"@type": "MusicGroup", "name": "寶妮.H"}, "url": "https://open.spotify.com/track/5HkbyQWYvRY40R7gQwY3El"}, {"@type": "MusicRecording", "@id": "https://mralleys.com/services/wedding-song/#song-3", "name": "比例", "byArtist": [{"@type": "MusicGroup", "name": "林語千"}, {"@type": "MusicGroup", "name": "林育儒"}], "url": "https://open.spotify.com/track/1X60D10hB8GG91FwNkoV9p"}, {"@type": "FAQPage", "@id": "https://mralleys.com/services/wedding-song/#faq", "mainEntity": [{"@type": "Question", "name": "我們不懂音樂，也不太會說故事，要準備什麼？", "acceptedAnswer": {"@type": "Answer", "text": "三樣就夠：一件真的發生過的事、一到兩首你們喜歡的歌、一個一定要留在歌裡的東西，像是綽號、地名或一句話。不用會樂器，也不用看得懂譜。"}}, {"@type": "Question", "name": "日子已經訂了，要提早多久來談？", "acceptedAnswer": {"@type": "Answer", "text": "一首歌依規模，大約一到三個月。婚期訂了的話，建議提早三到五個月來談。"}}, {"@type": "Question", "name": "可以當婚禮進場音樂嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。進場、放成長影片、謝謝爸媽的時候都能放。諮詢的時候告訴我想放在哪裡，沒有人聲的伴奏也會一起給你們。"}}, {"@type": "Question", "name": "我們都不會唱歌，可以嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。我安排歌手來唱，也可以做成沒有人唱的演奏版。想自己唱，不管一個人還是兩個人，現場有配唱老師陪你們一句一句錄。"}}, {"@type": "Question", "name": "婚禮當天想自己唱，可以嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。我可以給你們伴奏，或是一個人聲比較小的版本墊在下面，讓你們跟著唱。歌還是會先錄好，當天也可以直接放。"}}, {"@type": "Question", "name": "客製化婚禮歌曲，跟放現成的歌差在哪裡？", "acceptedAnswer": {"@type": "Answer", "text": "歌裡的主角是你們兩個。怎麼認識的、對方一個只有你知道的習慣、只有你們聽得懂的那句話，都可以寫進歌詞。客人聽完，就知道你們是怎麼走到這裡的。"}}, {"@type": "Question", "name": "費用怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "看這首歌要做到哪裡。從寫詞曲開始，編曲、錄音、混音、母帶，每一關都是獨立的工，錄音規模、誰來唱、要不要上架也會影響。諮詢之後我會給你們一份報價，只列你們需要的項目。諮詢費 NT$1,000，30 天內開始製作，會全額折抵製作費。"}}, {"@type": "Question", "name": "歌詞寫得不像我們，可以改嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。做的過程會分階段跟你們確認，每一關你們聽過、點頭了才往下走。包含幾次修改會先寫在報價裡，超過的部分怎麼算也會事前講清楚。"}}, {"@type": "Question", "name": "可以在婚禮現場放，或是上架嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。使用權歸你們，會寫進合約。婚禮現場播放、自己留念、做成影片、上架串流都沒問題。之後如果想拿去做廣告或商品，先跟我說一聲，用途不同，規格和報價也會不同。"}}]}, {"@type": "BreadcrumbList", "@id": "https://mralleys.com/services/wedding-song/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "巷弄故事館", "item": "https://mralleys.com/"}, {"@type": "ListItem", "position": 2, "name": "婚禮歌", "item": "https://mralleys.com/services/wedding-song/"}]}]}</script>
 </head>
@@ -372,7 +375,7 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
   <div><dt>沒有人聲的伴奏</dt><dd>放在成長影片裡，或是那天想自己唱。</dd></div>
   <div><dt>寫進合約的使用權</dt><dd>自己聽、婚禮放、做成影片、上架，都在範圍裡。</dd></div>
   <div><dt>上架協助</dt><dd>想讓那天沒來的朋友也聽得到，我陪你們走完流程。</dd></div></dl></div></div></section>
-<section class="part eve faq"><svg class="edge" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 5.6L20 8.4L60 6.8L100 8.9L140 9.1L180 4.1L220 3.6L260 11.0L300 5.8L340 5.6L380 12.5L420 7.7L460 11.0L500 7.8L540 9.3L580 4.9L620 9.2L660 11.3L700 8.2L740 10.2L780 9.5L820 4.1L860 10.3L900 8.8L940 6.2L980 3.8L1020 11.3L1060 7.8L1100 10.0L1140 11.4L1180 9.9L1220 11.8L1260 7.1L1300 10.7L1340 7.5L1380 11.9L1420 11.4L1460 4.4L1500 4.7L1540 5.5L1580 12.2L1620 7.4L1660 30H-20Z" fill="#8b5a3f"/><path d="M-20 5.6L20 8.4L60 6.8L100 8.9L140 9.1L180 4.1L220 3.6L260 11.0L300 5.8L340 5.6L380 12.5L420 7.7L460 11.0L500 7.8L540 9.3L580 4.9L620 9.2L660 11.3L700 8.2L740 10.2L780 9.5L820 4.1L860 10.3L900 8.8L940 6.2L980 3.8L1020 11.3L1060 7.8L1100 10.0L1140 11.4L1180 9.9L1220 11.8L1260 7.1L1300 10.7L1340 7.5L1380 11.9L1420 11.4L1460 4.4L1500 4.7L1540 5.5L1580 12.2L1620 7.4" fill="none" stroke="#2b221e" stroke-width="3.4" vector-effect="non-scaling-stroke"/></svg><div class="w"><div class="sheet"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.3 -.2l4.3 0 4 .4 3.7-.2 3.9-.2 3.7 .1 3.8 .4 3.6-.1 4.3-.5 4 .3 3.5-.1 3.8 .4 3.7-.1 4.2 .1 3.8-.3 3.6-.1 3.9 .4 4.1-.5 3.5-.1 4.3 0 3.4 .1 3.8 .5 4-.2 4.1-.1 3.8 .2 3.7-.2 4.1 .1-.4 4 .3 3.9-.1 3.5-.2 4-.1 3.9 .3 3.9-.3 3.7 .2 3.8-.1 3.5 .4 4.4-.5 3.9 .3 3.2 0 4.1-.2 3.7 .3 4.2-.4 3.8 .1 4.1-.1 3.7 .4 3.9-.4 3.9 0 3.3 .3 4.4-.2 3.3-.2 4 .6 4-.3 3.8-4.1-.2-3.8 .4-3.5-.5-3.9 .6-4.2-.5-3.2 .2-3.9 .2-4.2 .1-4-.4-3.9 .3-3.9-.2-3.4 .2-4.1-.4-3.5 .4-4-.1-4.2-.2-3.7 .1-3.9 .1-3.7 .2-4-.6-3.9 .1-3.5 .2-3.9 .2-3.8-.4-4.2 .5-3.4-.4-.1-3.6-.4-4 .5-3.6-.1-4.2 .2-3.7 0-3.6 0-4.3 0-3.8-.5-3.7 .3-4 .2-4-.1-3.4 0-4 .1-4-.3-3.5 .3-4.3-.2-3.3-.2-4.4 .2-3.3-.3-3.9 0-3.7-.1-4.5 .5-3.6-.5-4 .6-3.4z"/><path d="M-.3 -.2l4.3 0 4 .4 3.7-.2 3.9-.2 3.7 .1 3.8 .4 3.6-.1 4.3-.5 4 .3 3.5-.1 3.8 .4 3.7-.1 4.2 .1 3.8-.3 3.6-.1 3.9 .4 4.1-.5 3.5-.1 4.3 0 3.4 .1 3.8 .5 4-.2 4.1-.1 3.8 .2 3.7-.2 4.1 .1-.4 4 .3 3.9-.1 3.5-.2 4-.1 3.9 .3 3.9-.3 3.7 .2 3.8-.1 3.5 .4 4.4-.5 3.9 .3 3.2 0 4.1-.2 3.7 .3 4.2-.4 3.8 .1 4.1-.1 3.7 .4 3.9-.4 3.9 0 3.3 .3 4.4-.2 3.3-.2 4 .6 4-.3 3.8-4.1-.2-3.8 .4-3.5-.5-3.9 .6-4.2-.5-3.2 .2-3.9 .2-4.2 .1-4-.4-3.9 .3-3.9-.2-3.4 .2-4.1-.4-3.5 .4-4-.1-4.2-.2-3.7 .1-3.9 .1-3.7 .2-4-.6-3.9 .1-3.5 .2-3.9 .2-3.8-.4-4.2 .5-3.4-.4-.1-3.6-.4-4 .5-3.6-.1-4.2 .2-3.7 0-3.6 0-4.3 0-3.8-.5-3.7 .3-4 .2-4-.1-3.4 0-4 .1-4-.3-3.5 .3-4.3-.2-3.3-.2-4.4 .2-3.3-.3-3.9 0-3.7-.1-4.5 .5-3.6-.5-4 .6-3.4z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><h2>你們可能想問</h2><details><summary>我們不懂音樂，也不太會說故事，要準備什麼？</summary><div><p>三樣就夠：一件真的發生過的事、一到兩首你們喜歡的歌、一個一定要留在歌裡的東西，像是綽號、地名或一句話。不用會樂器，也不用看得懂譜。</p></div></details><details><summary>日子已經訂了，要提早多久來談？</summary><div><p>一首歌依規模，大約一到三個月。婚期訂了的話，建議提早三到五個月來談。</p></div></details><details><summary>可以當婚禮進場音樂嗎？</summary><div><p>可以。進場、放成長影片、謝謝爸媽的時候都能放。諮詢的時候告訴我想放在哪裡，沒有人聲的伴奏也會一起給你們。</p></div></details><details><summary>我們都不會唱歌，可以嗎？</summary><div><p>可以。我安排歌手來唱，也可以做成沒有人唱的演奏版。想自己唱，不管一個人還是兩個人，現場有配唱老師陪你們一句一句錄。</p></div></details><details><summary>婚禮當天想自己唱，可以嗎？</summary><div><p>可以。我可以給你們伴奏，或是一個人聲比較小的版本墊在下面，讓你們跟著唱。歌還是會先錄好，當天也可以直接放。</p></div></details><details><summary>客製化婚禮歌曲，跟放現成的歌差在哪裡？</summary><div><p>歌裡的主角是你們兩個。怎麼認識的、對方一個只有你知道的習慣、只有你們聽得懂的那句話，都可以寫進歌詞。客人聽完，就知道你們是怎麼走到這裡的。</p></div></details><details><summary>費用怎麼算？</summary><div><p>看這首歌要做到哪裡。從寫詞曲開始，編曲、錄音、混音、母帶，每一關都是獨立的工，錄音規模、誰來唱、要不要上架也會影響。諮詢之後我會給你們一份報價，只列你們需要的項目。諮詢費 NT$1,000，30 天內開始製作，會全額折抵製作費。</p></div></details><details><summary>歌詞寫得不像我們，可以改嗎？</summary><div><p>可以。做的過程會分階段跟你們確認，每一關你們聽過、點頭了才往下走。包含幾次修改會先寫在報價裡，超過的部分怎麼算也會事前講清楚。</p></div></details><details><summary>可以在婚禮現場放，或是上架嗎？</summary><div><p>可以。使用權歸你們，會寫進合約。婚禮現場播放、自己留念、做成影片、上架串流都沒問題。之後如果想拿去做廣告或商品，先跟我說一聲，用途不同，規格和報價也會不同。</p></div></details><details class="more"><summary>想先多了解一點</summary><div><ul>
+<section class="part eve faq"><svg class="edge" viewBox="0 0 1600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 5.6L20 8.4L60 6.8L100 8.9L140 9.1L180 4.1L220 3.6L260 11.0L300 5.8L340 5.6L380 12.5L420 7.7L460 11.0L500 7.8L540 9.3L580 4.9L620 9.2L660 11.3L700 8.2L740 10.2L780 9.5L820 4.1L860 10.3L900 8.8L940 6.2L980 3.8L1020 11.3L1060 7.8L1100 10.0L1140 11.4L1180 9.9L1220 11.8L1260 7.1L1300 10.7L1340 7.5L1380 11.9L1420 11.4L1460 4.4L1500 4.7L1540 5.5L1580 12.2L1620 7.4L1660 30H-20Z" fill="#8b5a3f"/><path d="M-20 5.6L20 8.4L60 6.8L100 8.9L140 9.1L180 4.1L220 3.6L260 11.0L300 5.8L340 5.6L380 12.5L420 7.7L460 11.0L500 7.8L540 9.3L580 4.9L620 9.2L660 11.3L700 8.2L740 10.2L780 9.5L820 4.1L860 10.3L900 8.8L940 6.2L980 3.8L1020 11.3L1060 7.8L1100 10.0L1140 11.4L1180 9.9L1220 11.8L1260 7.1L1300 10.7L1340 7.5L1380 11.9L1420 11.4L1460 4.4L1500 4.7L1540 5.5L1580 12.2L1620 7.4" fill="none" stroke="#2b221e" stroke-width="3.4" vector-effect="non-scaling-stroke"/></svg><div class="w"><div class="sheet"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.3 -.2l4.3 0 4 .4 3.7-.2 3.9-.2 3.7 .1 3.8 .4 3.6-.1 4.3-.5 4 .3 3.5-.1 3.8 .4 3.7-.1 4.2 .1 3.8-.3 3.6-.1 3.9 .4 4.1-.5 3.5-.1 4.3 0 3.4 .1 3.8 .5 4-.2 4.1-.1 3.8 .2 3.7-.2 4.1 .1-.4 4 .3 3.9-.1 3.5-.2 4-.1 3.9 .3 3.9-.3 3.7 .2 3.8-.1 3.5 .4 4.4-.5 3.9 .3 3.2 0 4.1-.2 3.7 .3 4.2-.4 3.8 .1 4.1-.1 3.7 .4 3.9-.4 3.9 0 3.3 .3 4.4-.2 3.3-.2 4 .6 4-.3 3.8-4.1-.2-3.8 .4-3.5-.5-3.9 .6-4.2-.5-3.2 .2-3.9 .2-4.2 .1-4-.4-3.9 .3-3.9-.2-3.4 .2-4.1-.4-3.5 .4-4-.1-4.2-.2-3.7 .1-3.9 .1-3.7 .2-4-.6-3.9 .1-3.5 .2-3.9 .2-3.8-.4-4.2 .5-3.4-.4-.1-3.6-.4-4 .5-3.6-.1-4.2 .2-3.7 0-3.6 0-4.3 0-3.8-.5-3.7 .3-4 .2-4-.1-3.4 0-4 .1-4-.3-3.5 .3-4.3-.2-3.3-.2-4.4 .2-3.3-.3-3.9 0-3.7-.1-4.5 .5-3.6-.5-4 .6-3.4z"/><path d="M-.3 -.2l4.3 0 4 .4 3.7-.2 3.9-.2 3.7 .1 3.8 .4 3.6-.1 4.3-.5 4 .3 3.5-.1 3.8 .4 3.7-.1 4.2 .1 3.8-.3 3.6-.1 3.9 .4 4.1-.5 3.5-.1 4.3 0 3.4 .1 3.8 .5 4-.2 4.1-.1 3.8 .2 3.7-.2 4.1 .1-.4 4 .3 3.9-.1 3.5-.2 4-.1 3.9 .3 3.9-.3 3.7 .2 3.8-.1 3.5 .4 4.4-.5 3.9 .3 3.2 0 4.1-.2 3.7 .3 4.2-.4 3.8 .1 4.1-.1 3.7 .4 3.9-.4 3.9 0 3.3 .3 4.4-.2 3.3-.2 4 .6 4-.3 3.8-4.1-.2-3.8 .4-3.5-.5-3.9 .6-4.2-.5-3.2 .2-3.9 .2-4.2 .1-4-.4-3.9 .3-3.9-.2-3.4 .2-4.1-.4-3.5 .4-4-.1-4.2-.2-3.7 .1-3.9 .1-3.7 .2-4-.6-3.9 .1-3.5 .2-3.9 .2-3.8-.4-4.2 .5-3.4-.4-.1-3.6-.4-4 .5-3.6-.1-4.2 .2-3.7 0-3.6 0-4.3 0-3.8-.5-3.7 .3-4 .2-4-.1-3.4 0-4 .1-4-.3-3.5 .3-4.3-.2-3.3-.2-4.4 .2-3.3-.3-3.9 0-3.7-.1-4.5 .5-3.6-.5-4 .6-3.4z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><h2>你們可能想問</h2><details><summary><b>我們不懂音樂，</b><b>也不太會說故事，</b><b>要準備什麼？</b></summary><div><p>三樣就夠：一件真的發生過的事、一到兩首你們喜歡的歌、一個一定要留在歌裡的東西，像是綽號、地名或一句話。不用會樂器，也不用看得懂譜。</p></div></details><details><summary><b>日子已經訂了，</b><b>要提早多久來談？</b></summary><div><p>一首歌依規模，大約一到三個月。婚期訂了的話，建議提早三到五個月來談。</p></div></details><details><summary>可以當婚禮進場音樂嗎？</summary><div><p>可以。進場、放成長影片、謝謝爸媽的時候都能放。諮詢的時候告訴我想放在哪裡，沒有人聲的伴奏也會一起給你們。</p></div></details><details><summary><b>我們都不會唱歌，</b><b>可以嗎？</b></summary><div><p>可以。我安排歌手來唱，也可以做成沒有人唱的演奏版。想自己唱，不管一個人還是兩個人，現場有配唱老師陪你們一句一句錄。</p></div></details><details><summary><b>婚禮當天想自己唱，</b><b>可以嗎？</b></summary><div><p>可以。我可以給你們伴奏，或是一個人聲比較小的版本墊在下面，讓你們跟著唱。歌還是會先錄好，當天也可以直接放。</p></div></details><details><summary><b>客製化婚禮歌曲，</b><b>跟放現成的歌差在哪裡？</b></summary><div><p>歌裡的主角是你們兩個。怎麼認識的、對方一個只有你知道的習慣、只有你們聽得懂的那句話，都可以寫進歌詞。客人聽完，就知道你們是怎麼走到這裡的。</p></div></details><details><summary>費用怎麼算？</summary><div><p>看這首歌要做到哪裡。從寫詞曲開始，編曲、錄音、混音、母帶，每一關都是獨立的工，錄音規模、誰來唱、要不要上架也會影響。諮詢之後我會給你們一份報價，只列你們需要的項目。諮詢費 NT$1,000，30 天內開始製作，會全額折抵製作費。</p></div></details><details><summary><b>歌詞寫得不像我們，</b><b>可以改嗎？</b></summary><div><p>可以。做的過程會分階段跟你們確認，每一關你們聽過、點頭了才往下走。包含幾次修改會先寫在報價裡，超過的部分怎麼算也會事前講清楚。</p></div></details><details><summary><b>可以在婚禮現場放，</b><b>或是上架嗎？</b></summary><div><p>可以。使用權歸你們，會寫進合約。婚禮現場播放、自己留念、做成影片、上架串流都沒問題。之後如果想拿去做廣告或商品，先跟我說一聲，用途不同，規格和報價也會不同。</p></div></details><details class="more"><summary>想先多了解一點</summary><div><ul>
 <li><a href="https://mralleys.com/blog/q01/">做一首歌要多少錢？從 demo 到發行，每一關的費用怎麼算</a></li>
 <li><a href="https://mralleys.com/blog/se07-012/">想送一首歌當禮物？客製化歌曲怎麼做</a></li>
 <li><a href="https://mralleys.com/blog/se07-010/">客製化歌曲做好之後，版權算誰的？</a></li></ul></div></details></div></div></section>
@@ -479,13 +482,13 @@ dt{font-weight:500;font-size:18px}dd{line-height:1.8}
 /* ▼▼▼ 唱盤的歌，只放副歌。<div class="player" data-song="serenade"> 會變成放這首歌的唱盤（程式在 turntable/）▼▼▼
    換歌：一定要用 scripts/網頁版音檔.py 對這一頁的旁白轉，歌才不會比旁白大聲。蓋掉同名檔，?v= 加一，len 改成新的秒數 */
 var SONGS = {
-  serenade: {title:'Serenade', by:'曾英倫、張紘譯', src:'song-serenade.m4a?v=1', len:35.8, cover:'label-serenade.svg', link:'https://open.spotify.com/track/6YtuGgDY5E2UBFTXstPrYL', say:'到 Spotify 聽整首'},
-  little: {title:'把我放在心裡的小事', by:'寶妮.H', src:'song-little.m4a?v=1', len:34.4, cover:'label-little.svg', link:'https://open.spotify.com/track/5HkbyQWYvRY40R7gQwY3El', say:'到 Spotify 聽整首'},
+  serenade: {title:'Serenade', by:'曾英倫、張紘譯', src:'song-serenade.m4a?v=1', len:35.8, head:.4, cover:'label-serenade.svg', link:'https://open.spotify.com/track/6YtuGgDY5E2UBFTXstPrYL', say:'到 Spotify 聽整首'},
+  little: {title:'把我放在心裡的小事', by:'寶妮.H', src:'song-little.m4a?v=1', len:34.4, head:.82, cover:'label-little.svg', link:'https://open.spotify.com/track/5HkbyQWYvRY40R7gQwY3El', say:'到 Spotify 聽整首'},
   ratio: {title:'比例', by:'林語千、林育儒', src:'song-ratio.m4a?v=1', len:44.2, cover:'label-ratio.svg', link:'https://open.spotify.com/track/1X60D10hB8GG91FwNkoV9p', say:'到 Spotify 聽整首'}
 };
-/* ▲▲▲ 音檔按了播放才下載 ▲▲▲ */
+/* ▲▲▲ head＝音檔開頭沒聲音的秒數，按播放直接從那裡開始。唱盤滑進畫面才先載一段，按下去馬上有聲音 ▲▲▲ */
 </script>
-<script src="turntable/turntable.js?v=1"></script>
+<script src="turntable/turntable.js?v=2"></script>
 <!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
