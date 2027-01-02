@@ -1,0 +1,78 @@
+/* 唱盤（共用）。用法看 turntable.js 最上面。
+   顏色字型吃頁面的變數：--ink --soft --red --display，顆粒 --grain（沒有就用預設／不加顆粒） */
+.player .art{position:relative}
+.player .art svg{display:block;width:100%;height:auto}
+.player .art::after{content:"";position:absolute;pointer-events:none;background:var(--grain,none) 0 0/224px;opacity:.82}
+.player h3{font-family:var(--display,inherit);font-weight:400;line-height:1.5;margin:0}
+.player p{margin:0}
+.player .sub{font-size:14.5px;line-height:1.8;margin-top:12px;color:var(--soft,#58483b)}
+.player .f2,.player .f3{visibility:hidden}
+.player .voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:var(--ink,#2b221e);font:400 19px/1.4 var(--display,inherit);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.player .voice svg{width:40px;height:40px;flex:none;overflow:visible}
+.player .voice:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.player .voice:focus-visible{outline:3px solid var(--red,#c14a33);outline-offset:3px}
+.go[hidden],.player[hidden],.player [hidden]{display:none}
+.player{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:clamp(48px,6vw,84px)}
+.player .deck{cursor:pointer;-webkit-tap-highlight-color:transparent;filter:saturate(.86)}
+.player .deck::after{inset:5% 4%;border-radius:4%/6%}
+.disc{transform-origin:236px 222px}
+.arm{transform-origin:512px 104px;transform:rotate(var(--arm,24deg));transition:transform .8s steps(9)}
+.label{filter:saturate(.75) sepia(.2)}
+.player h3{font-size:clamp(25px,2.5vw,31px)}
+.player .by{color:var(--soft);font-size:15.5px;line-height:1.7}
+.player .voice{margin-left:-4px}
+.player .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
+.player .t1,.player.on .t0,.player .i1,.player.on .i0,.player.quiet .s0,.player:not(.quiet) .s1{display:none}
+.player.on .t1{display:inline}
+.player.on .i1{display:block}
+.player.on .play{color:#a33a26}
+.vol{display:flex;align-items:center;flex:1 1 150px;max-width:210px}
+.vol.fix{flex:none;max-width:none}
+.player .vol .voice svg{width:32px;height:32px}
+.player .vol:not(.fix) .voice{padding-right:4px;min-width:44px}
+/* 進度條是一段牽繩，拉的是項圈上的圓牌。真的 range，鍵盤、報讀軟體都能用 */
+.bar{position:relative;flex:1;height:44px;--p:0%}
+.bar i{position:absolute;inset:13px 11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.4 7.9L18.6 10.5L35.1 7.9L52.5 8.5L69.2 8.2L85.4 8.5L100.3 10.3L116.6 10.3L132.6 7.6L149.1 9.3L163.4 8.1L181.0 9.2L197.3 9.8L213.4 9.2L228.6 9.3L243.3 10.4L259.4 9.8L277.4 9.5L290.9 10.0L308.5 8.1L322.6 9.1L338.6 10.3L356.0 9.1L371.7 9.5L389.2 8.4L403.6 9.2L419.4 9.3L436.1 8.8' stroke='%232b221e' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+.bar i+i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.0 9.6L20.4 8.9L35.1 9.9L52.9 9.0L68.0 8.2L82.5 8.6L100.3 7.7L116.9 8.2L131.2 7.6L149.5 9.7L165.1 9.3L178.6 8.5L196.0 7.8L213.4 8.6L227.0 10.0L242.9 10.3L259.9 9.2L275.5 9.0L291.1 7.6L309.1 8.2L324.8 8.1L341.4 10.2L356.8 9.8L372.2 9.7L386.9 8.9L405.0 8.1L421.3 10.2L435.7 8.6' stroke='%232b221e' stroke-width='8'/%3E%3Cpath d='M3.0 9.6L20.4 8.9L35.1 9.9L52.9 9.0L68.0 8.2L82.5 8.6L100.3 7.7L116.9 8.2L131.2 7.6L149.5 9.7L165.1 9.3L178.6 8.5L196.0 7.8L213.4 8.6L227.0 10.0L242.9 10.3L259.9 9.2L275.5 9.0L291.1 7.6L309.1 8.2L324.8 8.1L341.4 10.2L356.8 9.8L372.2 9.7L386.9 8.9L405.0 8.1L421.3 10.2L435.7 8.6' stroke='%23c14a33' stroke-width='4.4'/%3E%3C/g%3E%3C/svg%3E");clip-path:inset(-4px calc(100% - var(--p)) -4px -4px)}
+.bar.s i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.6 10.0L19.5 10.5L36.1 9.5L52.3 9.8L69.0 9.6L87.2 9.8L102.8 10.1L121.0 7.8L136.1 10.4' stroke='%232b221e' stroke-width='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+.bar.s i+i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 18' preserveAspectRatio='none'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.3 10.3L21.7 7.8L37.3 8.8L53.6 7.9L69.1 8.8L85.7 8.9L101.6 7.8L120.1 8.8L136.0 9.7' stroke='%232b221e' stroke-width='8'/%3E%3Cpath d='M5.3 10.3L21.7 7.8L37.3 8.8L53.6 7.9L69.1 8.8L85.7 8.9L101.6 7.8L120.1 8.8L136.0 9.7' stroke='%23c14a33' stroke-width='4.4'/%3E%3C/g%3E%3C/svg%3E")}
+.bar input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;background:none;-webkit-appearance:none;appearance:none;cursor:pointer;touch-action:pan-y}
+.bar input:focus{outline:none}
+.bar input:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+.bar input::-webkit-slider-runnable-track{height:44px;background:none}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:7px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M26.5 15.2L25.8 19.0L22.5 23.0L19.1 26.0L15.2 26.6L10.7 25.8L6.4 23.1L4.0 19.9L3.0 15.4L3.9 10.8L6.7 6.8L11.0 3.8L14.5 4.0L19.4 3.9L23.7 7.4L25.2 10.5z' fill='%23ddb253' stroke='%232b221e' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='9.5' r='2.1' fill='%232b221e'/%3E%3C/svg%3E") center/contain no-repeat}
+.bar input::-moz-range-track{background:none}
+.bar input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M26.5 15.2L25.8 19.0L22.5 23.0L19.1 26.0L15.2 26.6L10.7 25.8L6.4 23.1L4.0 19.9L3.0 15.4L3.9 10.8L6.7 6.8L11.0 3.8L14.5 4.0L19.4 3.9L23.7 7.4L25.2 10.5z' fill='%23ddb253' stroke='%232b221e' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='15' cy='9.5' r='2.1' fill='%232b221e'/%3E%3C/svg%3E") center/contain no-repeat}
+.seek{margin:10px -4px 0}
+.time{display:flex;justify-content:space-between;font-size:14.5px;line-height:1.5;color:var(--soft);font-variant-numeric:tabular-nums}
+
+/* 歌詞：一次看得到五句，唱到的那句亮。框裡可以自己滑，按鈕打開看整份 */
+.lrc{margin-top:18px}
+.lrc .win{position:relative;height:212px;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 46px),transparent)}
+.lrc .win::-webkit-scrollbar{display:none}
+.lrc .win:focus-visible{outline:3px solid var(--red,#c14a33);outline-offset:2px}
+.lrc ol{list-style:none;margin:0;padding:24px 0 40px}
+.lrc li{font:400 20px/1.5 var(--display,inherit);font-synthesis:none;padding:4px 0;color:var(--ink,#2b221e);transition:opacity .45s,color .45s}
+.lrc li.gap{margin-top:20px}
+.lrc.live li{opacity:.72}
+.player.on .lrc.live li{opacity:.4}
+.player .lrc.live li.now{opacity:1;color:#a33a26}
+.lrc.open .win{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.lrc.open ol{padding:6px 0 8px}
+.player .lrc .voice{margin-left:-4px;font-size:17px}
+
+@media(max-width:760px){
+ .player{grid-template-columns:minmax(0,1fr)}
+ .player .deck{margin-inline:-10px -4px}
+}
+@media(prefers-reduced-motion:reduce){.player *{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){
+ .player .f{animation:tt-boil .66s step-end infinite}
+ .player .f2{animation-delay:-.44s}
+ .player .f3{animation-delay:-.22s}
+ .player .off *,.player:not(.on) .voice .f{animation-play-state:paused!important}
+ .player .disc{animation:tt-spin 2.4s steps(36) infinite;animation-play-state:paused}
+ .player.spin .deck:not(.off) .disc{animation-play-state:running}
+}
+@keyframes tt-boil{0%{visibility:visible}33.33%,100%{visibility:hidden}}
+@keyframes tt-spin{to{transform:rotate(360deg)}}

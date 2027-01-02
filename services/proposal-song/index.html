@@ -23,14 +23,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&amp;family=Noto+Sans+TC:wght@400;500&amp;display=swap">
 <link rel="preload" as="font" type="font/woff2" href="fonts/marker.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="fonts/noto-400.woff2" crossorigin>
+<link rel="stylesheet" href="turntable/turntable.css?v=1">
 <style>
 /* 這頁用到的字抽成小檔。之後改文案有新字時，瀏覽器會從上面的 Google 字型補那幾個字，不用重做小檔。 */
 @font-face{font-family:"Song Marker";src:url(fonts/marker.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Song Noto";src:url(fonts/noto-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Song Noto";src:url(fonts/noto-500.woff2) format("woff2");font-weight:500;font-display:swap}
 /* 第二版多出來的字 */
-@font-face{font-family:"Song Marker";src:url(fonts/marker-2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+3008,U+3009,U+300C,U+300D,U+4E2D,U+4ECA,U+4F4F,U+5012,U+5165,U+5343,U+53C8,U+53CD,U+5427,U+54C8,U+54FC,U+5687,U+590F,U+5931,U+5979,U+59AE,U+59B3,U+5B83,U+5BF6,U+5D4C,U+5E3D,U+5E73,U+5FEB,U+6025,U+61C9,U+6240,U+6293,U+62C9,U+6490,U+64CB,U+6557,U+675F,U+6795,U+67E5,U+689D,U+6A13,U+6B20,U+6B62,U+6D77,U+700F,U+774F,U+7AD9,U+7B49,U+7D50,U+7DCA,U+89BD,U+8B1D,U+8B8A,U+8D77,U+8DCC,U+8DEF,U+8DF3,U+8EAB,U+8ECA,U+8F03,U+8FD1,U+9060,U+99AC,U+9A0E,U+FF1B}
-@font-face{font-family:"Song Noto";src:url(fonts/noto-400-2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+3008,U+3009,U+300C,U+300D,U+4E2D,U+4ECA,U+4F4F,U+5012,U+5165,U+5343,U+53C8,U+53CD,U+5427,U+54C8,U+54FC,U+5687,U+590F,U+5931,U+5979,U+59AE,U+59B3,U+5B83,U+5BF6,U+5D4C,U+5E3D,U+5E73,U+5FEB,U+6025,U+61C9,U+6240,U+6293,U+62C9,U+6490,U+64CB,U+6557,U+675F,U+6795,U+67E5,U+689D,U+6A13,U+6B20,U+6B62,U+6D77,U+700F,U+774F,U+7AD9,U+7B49,U+7D50,U+7DCA,U+89BD,U+8B1D,U+8B8A,U+8D77,U+8DCC,U+8DEF,U+8DF3,U+8EAB,U+8ECA,U+8F03,U+8FD1,U+9060,U+99AC,U+9A0E,U+FF1B}
+@font-face{font-family:"Song Marker";src:url(fonts/marker-2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+4E2D,U+4ECA,U+4F4F,U+5012,U+5165,U+5343,U+53C8,U+5427,U+54C8,U+54FC,U+5687,U+590F,U+5931,U+5979,U+59AE,U+59B3,U+5BF6,U+5E3D,U+5E73,U+5EA6,U+5FEB,U+6025,U+6293,U+62C9,U+6490,U+64CB,U+6557,U+675F,U+6795,U+67E5,U+689D,U+6A13,U+6B20,U+6B62,U+6D77,U+700F,U+76E4,U+774F,U+7AD9,U+7B49,U+7D50,U+7DCA,U+89BD,U+8B1D,U+8D77,U+8DCC,U+8DEF,U+8DF3,U+8ECA,U+8F03,U+8FD1,U+9060,U+91CF,U+9577,U+9A0E}
+@font-face{font-family:"Song Noto";src:url(fonts/noto-400-2.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+4E2D,U+4ECA,U+4F4F,U+5012,U+5165,U+5343,U+53C8,U+5427,U+54C8,U+54FC,U+5687,U+590F,U+5931,U+5979,U+59AE,U+59B3,U+5BF6,U+5E3D,U+5E73,U+5EA6,U+5FEB,U+6025,U+6293,U+62C9,U+6490,U+64CB,U+6557,U+675F,U+6795,U+67E5,U+689D,U+6A13,U+6B20,U+6B62,U+6D77,U+700F,U+76E4,U+774F,U+7AD9,U+7B49,U+7D50,U+7DCA,U+89BD,U+8B1D,U+8D77,U+8DCC,U+8DEF,U+8DF3,U+8ECA,U+8F03,U+8FD1,U+9060,U+91CF,U+9577,U+9A0E}
 :root{color-scheme:light;--page:#efe3c9;--old:#e2cfa6;--sheet:#f1e6cd;--ink:#2b221e;--soft:#58483b;--red:#c14a33;--beam:#664632;--night:#46534e;--cream:#f0e4c8;--dim:#d3cbb2;--display:"Song Marker","LXGW Marker Gothic","Song Noto","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
 --rule:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%206%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%202.4L16%202.1L30%202.8L44%202.2L58%202.0L72%202.8L86%203.9L100%203.7L114%203.6L128%202.4L142%203.1L156%202.5L170%202.3L184%202.1L198%202.4L212%203.9L226%203.7L240%203.7L254%203.7L268%202.3L282%202.6L296%203.3L310%203.5L324%203.8L338%203.8L352%202.1L366%203.2L380%203.4L394%203.0L408%202.3L422%202.9L436%202.1L450%204.0L464%203.8L478%203.1L492%202.6L506%203.9L520%203.2L534%203.8L548%203.8L562%203.0L576%202.8L590%203.2%27%20fill%3D%27none%27%20stroke%3D%27%232b221e%27%20stroke-width%3D%271.6%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -72,7 +73,7 @@ nav a:hover{text-decoration:underline}
 .voicebox{min-height:48px;margin:10px 0 0 -4px}
 .voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:inherit;font:400 19px/1.4 var(--display);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .voice svg{width:40px;height:40px;flex:none;overflow:visible}
-.voice svg path[stroke]{stroke:currentColor}.voice svg path[fill^="#"]{fill:currentColor}
+.voicebox .voice svg path[stroke]{stroke:currentColor}.voicebox .voice svg path[fill^="#"]{fill:currentColor}
 .voice .wave{opacity:.5}
 .voice:hover .t0,.voice:hover .t1{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .voice .t1,.voicebox.on .t0{display:none}
@@ -234,33 +235,15 @@ dt{font-weight:500;font-size:18px}dd{color:var(--soft);line-height:1.8}
 .tale p+p{margin-top:2.4em}
 .tale p+p:last-child{margin-top:4.6em}
 .story article{position:relative}
-.sp{margin-top:clamp(44px,5.4vw,68px);padding:clamp(20px,2.4vw,30px) clamp(20px,3vw,38px);color:var(--ink)}
-.sp .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(18px,3vw,36px)}
-.sp button{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0;border:0;background:none;color:var(--ink);font:400 20px/1.4 var(--display);font-synthesis:none;cursor:pointer}
-.sp button[hidden]{display:none}
-.sp button svg{width:42px;height:42px;overflow:visible}
-.sp button span{min-width:2em}
-.sp button:hover span,.sp button:focus-visible span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-.sp .nm{flex:1 1 9em;min-width:0}
-.sp h3{font:400 clamp(21px,2.1vw,26px)/1.45 var(--display);font-synthesis:none;margin:0;text-wrap:balance}
-.sp h3 b{display:inline-block;font-weight:400;white-space:pre}
-.sp .by{font-size:15px;line-height:1.7;color:var(--soft)}
-.sp .row a{font-size:15px;padding-block:12px;color:var(--ink);text-underline-offset:5px;white-space:nowrap}
-.sp.sp-open .slot{position:relative;height:80px;margin-top:16px}
-.sp-open iframe{position:relative}
-.sp iframe{display:block;border:0;border-radius:12px}
-.sp .vn{font-size:14.5px;color:var(--red)}
-.sp .vn svg{display:none}
-/* 「再按一下播放」站在播放鍵正上方，箭頭往下指 */
-.sp-ask .vn{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:10px;padding-right:13px;font:400 20px/1.5 var(--display);font-synthesis:none}
-.sp-ask .vn svg{display:block;width:30px;height:15px;transform:rotate(90deg);color:var(--red)}
-.sp-ask .vn svg path{fill:currentColor;stroke:none}
-.sp-ask .slot{margin-top:8px!important}
-.sp .ld{position:absolute;inset:0;display:grid;place-items:center;border:2px dashed var(--soft);border-radius:12px;font-size:15px;color:var(--soft)}
+.disk{margin-top:clamp(44px,5.4vw,68px);padding:clamp(24px,3.4vw,44px) clamp(20px,3.6vw,48px);color:var(--ink)}
+.disk .player{margin-top:0}
+.disk .player h3{word-break:keep-all;text-wrap:balance}
+.disk .player .sub a{color:var(--ink);text-underline-offset:5px;display:inline-block;padding-block:8px}
+.disk noscript audio{width:100%}
 .yours .sub:first-child{margin:0;max-width:40em}
 .ask1{font:400 clamp(26px,3.2vw,40px)/1.6 var(--display);font-synthesis:none;margin:clamp(40px,5vw,64px) 0 .5em}
 .yours .go path{fill:currentColor;stroke:none}
-@media(max-width:760px){.scene svg{aspect-ratio:1/1}.sp .nm{flex-basis:8.8em}.sp .row{row-gap:4px}.sp-open .nm{flex-basis:100%}.tale{font-size:17.5px}.sp{margin-inline:-8px}}
+@media(max-width:760px){.scene svg{aspect-ratio:1/1}.tale{font-size:17.5px}.disk{margin-inline:-8px}}
 @media(prefers-reduced-motion:no-preference){.scene .steam{animation:steam 4.2s ease-in-out infinite}.scene .cold{animation:hum 5s step-end infinite}@keyframes hum{0%,46%,52%,100%{opacity:1}48%{opacity:.82}50%{opacity:.94}}}
 
 .story,.desk .story{padding-bottom:0}
@@ -327,7 +310,7 @@ dt{font-weight:500;font-size:18px}dd{color:var(--soft);line-height:1.8}
   <p><span>晚上我很睏，手機放在枕頭旁邊，撐著等她說晚安。</span><span>她說完晚安，我就不睏了。</span></p>
   <p><span>今天我又載她回家。</span><span>她坐上來，抓好，問了我一句。</span><span>這條路，是不是比較遠？</span></p>
  </div>
- <div class="sheet sp" data-track="7rleJFOLyWCLEQpXBWzgfR"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z"/><path d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><div class="row"><button type="button" hidden aria-label="播放〈我喜歡你好嗎〉"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><g class="f f1"><path d="M9.1 4.6L17.3 9.7L26.5 15.5L35.0 20.4L26.4 24.9L18.7 30.5L9.5 34.7L9.2 24.6L9.5 14.5z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g><g class="f f2"><path d="M9.4 4.7L17.1 9.9L27.0 14.5L35.1 20.0L26.3 24.8L18.1 30.3L10.2 35.3L9.9 24.7L9.8 15.1z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g><g class="f f3"><path d="M9.2 5.2L17.0 9.5L27.0 14.6L35.3 19.9L27.3 25.3L18.1 29.5L9.7 35.5L10.4 25.4L8.9 15.3z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g></g></svg><span>播放</span></button><div class="nm"><h3>我喜歡你好嗎</h3><p class="by">陳則皞</p></div><a href="https://open.spotify.com/track/7rleJFOLyWCLEQpXBWzgfR" target="_blank" rel="noopener">到 Spotify 聽整首</a></div><p class="vn" role="status"><span></span><svg viewBox="0 0 36 18" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M3.7 9.8l3.1 .1 2.8-.6 2.8-.4 2.8-.1 2.8 .1 3 .2 3 .3 3 .3 3.1-.5 .2-1.7-3-.9-3-.3-3-.3-3-.3-3.1-.2-3.1 0-3 .4-3 .5-2.8 1.5z" fill="#2b221e"/><path d="M21.3 2.6l3 2.7 3.2 2.3 1.8 .3-2.7 1.8-3.2 2.5-1.3 1.7 .9 1.1 1.9-.8 3.2-2.5 3.7-3.2-2.8-3-3.3-2.3-3.6-1.8z" fill="#2b221e"/></g></svg></p><div class="slot"></div></div>
+ <div class="sheet disk"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z"/><path d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><div class="player" data-song="likeyou" role="group" hidden></div><noscript><audio controls preload="none" src="song-likeyou.m4a"></audio></noscript></div>
 </article><svg class="sky" viewBox="0 0 1600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 16.4L60 10.4L140 9.9L220 8.9L300 18.0L380 12.3L460 7.8L540 8.4L620 6.3L700 15.4L780 11.7L860 10.4L940 8.9L1020 12.7L1100 7.8L1180 20.6L1260 6.3L1340 8.3L1420 15.0L1500 19.2L1580 14.1L1660 6.9V204H-20z" fill="#7d6474"/><path d="M-20 44.2L60 44.8L140 42.4L220 48.2L300 53.8L380 49.7L460 48.0L540 50.2L620 56.8L700 50.4L780 51.1L860 42.5L940 43.8L1020 51.5L1100 59.3L1180 48.7L1260 46.6L1340 43.3L1420 57.4L1500 52.2L1580 46.5L1660 47.3V204H-20z" fill="#5d5d78"/><path d="M-20 92.8L60 85.2L140 83.3L220 82.9L300 96.3L380 82.6L460 88.7L540 84.0L620 93.8L700 88.7L780 90.4L860 81.1L940 87.5L1020 96.2L1100 93.7L1180 86.0L1260 82.0L1340 83.2L1420 97.3L1500 93.1L1580 92.0L1660 84.6V204H-20z" fill="#5f7a90"/><path d="M-20 123.9L60 122.2L140 126.9L220 126.6L300 122.6L380 134.1L460 122.1L540 125.4L620 132.1L700 129.2L780 126.3L860 125.4L940 121.6L1020 130.2L1100 124.8L1180 127.9L1260 122.9L1340 124.4L1420 128.4L1500 133.4L1580 130.4L1660 126.2V204H-20z" fill="#8ba5ae"/><path d="M-20 175.0L60 161.7L140 158.9L220 169.9L300 170.3L380 165.2L460 163.8L540 162.9L620 170.3L700 169.9L780 159.4L860 161.1L940 159.4L1020 163.1L1100 163.6L1180 159.4L1260 160.1L1340 159.1L1420 165.1L1500 168.4L1580 168.5L1660 157.6V204H-20z" fill="#b3c6c8"/></svg></section>
 <section class="s2 story" id="little2"><article class="w">
  <h2><b>他說，</b><b>沒什麼</b></h2>
@@ -337,7 +320,7 @@ dt{font-weight:500;font-size:18px}dd{color:var(--soft);line-height:1.8}
   <p><span>他走路，都走在我前面一點點。</span><span>有一次我跌倒，他走回來，沒有急著拉我。</span><span>他在旁邊坐下來，陪我坐到我想站起來。</span><span>我說謝謝。他說，沒什麼。</span></p>
   <p><span>第一千天，換我去他家樓下。</span><span>天還沒有亮。</span><span>他下來看到我，嚇了一跳，問我怎麼這麼早。</span><span>我說，沒什麼。</span></p>
  </div>
- <div class="sheet sp" data-track="5ZCEdJ87kHlVaU1wY6Hnxn"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z"/><path d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><div class="row"><button type="button" hidden aria-label="播放〈把我放在心裡的小事 - 告白版〉"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><g class="f f1"><path d="M9.1 4.6L17.3 9.7L26.5 15.5L35.0 20.4L26.4 24.9L18.7 30.5L9.5 34.7L9.2 24.6L9.5 14.5z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g><g class="f f2"><path d="M9.4 4.7L17.1 9.9L27.0 14.5L35.1 20.0L26.3 24.8L18.1 30.3L10.2 35.3L9.9 24.7L9.8 15.1z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g><g class="f f3"><path d="M9.2 5.2L17.0 9.5L27.0 14.6L35.3 19.9L27.3 25.3L18.1 29.5L9.7 35.5L10.4 25.4L8.9 15.3z" fill="#ddb253" stroke="#2b221e" stroke-width="2.4"/></g></g></svg><span>播放</span></button><div class="nm"><h3><b>把我放在心裡的小事</b><b> - 告白版</b></h3><p class="by">寶妮.H</p></div><a href="https://open.spotify.com/track/5ZCEdJ87kHlVaU1wY6Hnxn" target="_blank" rel="noopener">到 Spotify 聽整首</a></div><p class="vn" role="status"><span></span><svg viewBox="0 0 36 18" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M3.7 9.8l3.1 .1 2.8-.6 2.8-.4 2.8-.1 2.8 .1 3 .2 3 .3 3 .3 3.1-.5 .2-1.7-3-.9-3-.3-3-.3-3-.3-3.1-.2-3.1 0-3 .4-3 .5-2.8 1.5z" fill="#2b221e"/><path d="M21.3 2.6l3 2.7 3.2 2.3 1.8 .3-2.7 1.8-3.2 2.5-1.3 1.7 .9 1.1 1.9-.8 3.2-2.5 3.7-3.2-2.8-3-3.3-2.3-3.6-1.8z" fill="#2b221e"/></g></svg></p><div class="slot"></div></div>
+ <div class="sheet disk"><svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="sh" d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z"/><path d="M-.2 .1l4.1-.1 3.6 .2 4.3-.2 3.6-.2 3.5 .1 4.2-.2 4 .1 3.5-.1 4.4 .5 3.7-.1 3.3-.2 4.2-.2 4.1 .2 3.3 .3 3.8 .1 4.1-.3 3.8 0 3.7-.3 4.3 .1 3.8 0 4 .5 3.7-.1 3.7 0 3.5-.2 4.4-.2 3.9 .5-.4 3.5 .1 3.8 .3 3.9-.6 3.6 .5 4.5-.2 3.5 0 4-.2 3.7 .2 3.9-.2 3.5 .1 4.4 0 3.6 0 3.5-.2 4.4 .5 3.5-.1 4.1 .2 4-.4 3.9 .4 3.5 0 3.8-.4 3.7 .4 3.8-.6 4.3 .5 3.6 0 3.5-.4 4.1-3.7-.1-4.1 .1-3.3 .4-3.9-.3-4.2 .3-3.7-.1-4.2-.4-3.2 .4-3.8-.1-4.2 0-3.6-.2-4-.1-3.7-.1-3.9 .6-4.3-.2-3.4 .1-3.9-.4-4 .5-3.5-.6-4.4 0-3.9 .3-3.8 .3-3.5-.6-3.9 .2-3.9-.1-4 0 .1-3.5 .1-4.3 .1-3.3 .1-3.9-.5-4.1 0-3.6 .1-3.9 0-3.8 .1-4.3 0-3.7 .4-3.9-.3-3.6 .3-4.2-.2-3.5 .1-3.6-.3-4 .1-3.9-.3-3.7 .6-4.2-.4-3.4-.2-4.5 0-3.3 .5-4.1-.1-4.1 0-3.6z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3.2"/></svg><div class="player" data-song="little2" role="group" hidden></div><noscript><audio controls preload="none" src="song-little2.m4a"></audio></noscript></div>
 </article></section>
 <section class="s2 ask yours"><div class="w">
  <p class="sub">故事是照歌寫的。</p>
@@ -461,59 +444,15 @@ dt{font-weight:500;font-size:18px}dd{color:var(--soft);line-height:1.8}
 })();
 </script>
 <script>
-/* 歌用 Spotify 官方嵌入：按了才去載，頁面本身不變慢。一次只有一個聲音：放歌時旁白停，按旁白時歌停 */
-(function(){
-  var talk=document.querySelector('#voice audio'),list=[],api=null,queue=[],asked=false;
-  function load(f){
-    if(api){f(api);return}
-    queue.push(f);if(asked)return;asked=true;
-    window.onSpotifyIframeApiReady=function(x){api=x;queue.splice(0).forEach(function(g){g(x)})};
-    var s=document.createElement('script');s.src='https://open.spotify.com/embed/iframe-api/v1';s.async=true;
-    s.onerror=function(){asked=false;queue=[];s.remove();list.forEach(function(p){if(p.wait)p.fail()})};
-    document.head.appendChild(s);
-  }
-  document.querySelectorAll('.sp').forEach(function(box){
-    var btn=box.querySelector('button'),slot=box.querySelector('.slot'),note=box.querySelector('.vn span'),timer=0,
-        p={c:null,on:false,wait:false,hush:0};
-    list.push(p);btn.hidden=false;
-    function say(t,ask){note.textContent=t;box.classList.toggle('sp-ask',!!ask)}
-    p.fail=function(){clearTimeout(timer);p.wait=false;if(p.c)p.c.destroy();p.c=null;slot.textContent='';box.classList.remove('sp-open');btn.hidden=false;say('這裡放不出來，按「到 Spotify 聽整首」過去聽')};
-    /* 別的聲音要出來了：在放就停；還在載入的，等它一出聲就停 */
-    p.stop=function(){if(p.wait)p.hush=Date.now()+8000;if(p.on&&p.c)p.c.pause()};
-    function state(on){
-      if(on===p.on)return;
-      if(on&&p.hush>Date.now()){p.hush=0;p.wait=false;p.c.pause();return}
-      p.on=on;box.classList.toggle('sp-on',on);
-      if(on){p.wait=false;p.hush=0;say('');talk.pause();list.forEach(function(x){if(x!==p)x.stop()})}
-    }
-    btn.addEventListener('click',function(){
-      talk.pause();list.forEach(function(x){if(x!==p)x.stop()});
-      /* 一按就先把播放器的位置打開，才不會像沒反應 */
-      p.wait=true;p.hush=0;say('');slot.innerHTML='<p class="ld">Spotify 打開中</p>';box.classList.add('sp-open');btn.hidden=true;
-      clearTimeout(timer);timer=setTimeout(p.fail,12000);
-      load(function(x){
-        if(!p.wait||p.c)return;
-        var el=document.createElement('div'),up=false,due=false,heard=false;slot.appendChild(el);
-        x.createController(el,{uri:'spotify:track:'+box.dataset.track,width:'100%',height:80},function(c){
-          p.c=c;
-          /* iPhone 會先回報在播、馬上又停，所以要看有沒有真的走到 0 秒以後 */
-          function ask(){due=true;if(!p.on){p.wait=false;p.hush=0;say('再按一下播放',true)}}
-          c.addListener('playback_update',function(e){if(p.c!==c)return;var d=e.data;if(!d.isPaused&&d.position>0)heard=true;state(!d.isPaused);if(due&&d.isPaused&&!heard)ask()});
-          c.addListener('ready',function(){
-            if(up||p.c!==c)return;up=true;
-            clearTimeout(timer);var ld=slot.querySelector('.ld');if(ld)ld.remove();
-            if(p.hush>Date.now()){ask();return}
-            c.play();
-            /* iPhone、Safari 不讓它自己出聲，直接請人再按一下；其他瀏覽器等兩秒沒出聲才說 */
-            timer=setTimeout(ask,/Apple/.test(navigator.vendor)?300:2000);
-          });
-        });
-      });
-    });
-  });
-  talk.addEventListener('play',function(){list.forEach(function(p){p.stop()})});
-})();
+/* ▼▼▼ 唱盤的歌，只放副歌。<div class="player" data-song="likeyou"> 會變成放這首歌的唱盤（程式在 turntable/）▼▼▼
+   換歌：一定要用 scripts/網頁版音檔.py 對這一頁的旁白轉，歌才不會比旁白大聲。蓋掉同名檔，?v= 加一，len 改成新的秒數 */
+var SONGS = {
+  likeyou: {title:'我喜歡你好嗎', by:'陳則皞', src:'song-likeyou.m4a?v=1', len:58.9, cover:'label-likeyou.svg', link:'https://open.spotify.com/track/7rleJFOLyWCLEQpXBWzgfR', say:'到 Spotify 聽整首'},
+  little2: {title:'把我放在心裡的小事 - 告白版', by:'寶妮.H', src:'song-little2.m4a?v=1', len:34.4, cover:'label-little2.svg', link:'https://open.spotify.com/track/5ZCEdJ87kHlVaU1wY6Hnxn', say:'到 Spotify 聽整首'}
+};
+/* ▲▲▲ 音檔按了播放才下載 ▲▲▲ */
 </script>
+<script src="turntable/turntable.js?v=1"></script>
 <!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
