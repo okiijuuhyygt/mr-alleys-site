@@ -12,7 +12,7 @@
 /* 這頁用到的字抽成小檔。手寫字（標題、按鈕）第一畫面就要，寫在這裡；
    內文的黑體（Sk Noto，81KB）第一畫面用不到，由 js/skin-sketch.js 等頁面載完再補上，先用手機自己的黑體。
    後台改字多出來的新字：skin-sketch.js 發現小檔沒有才去載 Google 字型。 */
-@font-face{font-family:"Sk Marker";src:url(../assets/sketch/fonts/marker.woff2?v=20270102n) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sk Marker";src:url(../assets/sketch/fonts/marker.woff2?v=20270102p) format("woff2");font-weight:400;font-display:swap}
 
 /* ── 0. 舊外觀歸零（svg 裡面的不碰，不然顏色會不見） ── */
 #sk body{all:revert}
@@ -29,7 +29,7 @@
   color-scheme:light;background:var(--page);scroll-behavior:smooth}
 #sk#sk body{position:relative;margin:0;background:var(--page);color:var(--ink);font:17px/1.95 var(--text);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 /* 舊紙的顆粒：一張小圖鋪滿，不動，也不擋點按 */
-#sk#sk body::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;background:url(../assets/sketch/grain.png?v=20270102n) 0 0/224px}
+#sk#sk body::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;background:url(../assets/sketch/grain.png?v=20270102p) 0 0/224px}
 #sk#sk *,#sk#sk *::before,#sk#sk *::after{box-sizing:border-box}
 #sk#sk :is(h1,h2,h3,h4,p,ul,ol,li,figure){margin:0;padding:0;min-width:0}
 #sk#sk :is(ul,ol){list-style:none}
