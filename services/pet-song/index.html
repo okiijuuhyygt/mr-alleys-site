@@ -504,81 +504,32 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
 })();
 </script>
 <script>
-/* ▼▼▼ 旁白＋配樂。換旁白：用同名新檔蓋掉 voice.m4a 就好，這裡不用改 ▼▼▼ */
-var VOICE = 'voice.m4a';      // 留空＝整顆按鈕不顯示
-var MUSIC = 'music.m4a';      // 留空＝只有旁白
-var MUSIC_DB = -20;           // 配樂比旁白小聲幾 dB（兩個檔都是 -17 LUFS）
-var MUSIC_LOOP = 75.9153125;  // 配樂一圈幾秒。music.m4a 前後各多 0.5 秒（尾巴＋整圈＋開頭），換曲子才要改
-var MUSIC_STAY = 240;         // 旁白說完後配樂再陪幾秒，然後用 8 秒慢慢淡掉；0＝一直循環
-/* ▲▲▲ 只改上面。兩個檔案都是點了才下載 ▲▲▲
-   用 Web Audio 播：iPhone 不讓網頁改 <audio> 的 volume，淡入淡出和音量差只能走這裡。 */
+/* ▼▼▼ 旁白＋配樂：已經混成一個 mp3。換旁白就換檔名 ▼▼▼ */
+var VOICE = 'voice-mix-0102.mp3';  // 留空＝整顆按鈕不顯示
+/* ▲▲▲ 一個原生 <audio>，點下去當場 play()，中間不等別的檔。跟求婚、婚禮頁同一種做法 ▲▲▲ */
 (function(){
-  var box=document.getElementById('voice'),AC=window.AudioContext||window.webkitAudioContext;
-  if(!box||!VOICE||!AC||!window.fetch||!window.Promise)return;
-  var FADE_IN=1.5,FADE_OUT=.6,FADE_END=8; /* 配樂淡入、關掉淡出、最後自己收掉（秒） */
-  var btn=box.querySelector('button'),ctx=null,files={},run=null,left=0; /* left：旁白上次停在第幾秒，再點從那裡接著說 */
-
-  /* iPhone 靜音鍵：Web Audio 預設會被靜音；iOS 17 起改成 playback 就跟一般影片一樣出聲 */
-  function session(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
+  var box=document.getElementById('voice');if(!box||!VOICE||!window.Audio)return;
+  var btn=box.querySelector('button'),au=document.createElement('audio');
+  au.preload='auto';au.setAttribute('playsinline','');au.hidden=true;au.src=VOICE;box.appendChild(au); /* 先載好，按下去才會馬上講話 */
   function look(on,wait){box.classList.toggle('on',on);box.classList.toggle('wait',!!wait)}
-  function load(u){
-    return files[u]||(files[u]=fetch(u).then(function(r){if(!r.ok)throw Error(r.status);return r.arrayBuffer()})
-      .then(function(d){return new Promise(function(ok,no){ctx.decodeAudioData(d,ok,no)})})
-      .catch(function(e){files[u]=null;throw e}));
-  }
-  function source(r,buf,to){var s=ctx.createBufferSource();s.buffer=buf;s.connect(to);r.src.push(s);return s}
-
-  function say(r,buf,t){
-    var one=ctx.createGain();one.gain.value=buf.numberOfChannels===1?Math.SQRT1_2:1; /* 單聲道會被複製到左右兩邊、變大 3 dB，這裡扣回來 */
-    one.connect(r.out);
-    var s=source(r,buf,one);r.from=t-left;
-    s.onended=function(){if(run!==r)return;left=0;r.from=null;
-      if(!r.music){stop(0);return} /* 沒有配樂：說完就收 */
-      if(MUSIC_STAY){var e=ctx.currentTime+MUSIC_STAY;r.out.gain.setValueAtTime(1,e);r.out.gain.linearRampToValueAtTime(0,e+FADE_END);r.music.stop(e+FADE_END+.05)}
-    };
-    s.start(t,left);
-  }
-  function music(r,buf,t){
-    var vol=ctx.createGain(),g=vol.gain,s=r.music=source(r,buf,vol),v=Math.pow(10,MUSIC_DB/20);
-    g.setValueAtTime(0,t);g.linearRampToValueAtTime(v,t+FADE_IN);vol.connect(r.out);
-    s.loop=true;s.loopStart=.25;s.loopEnd=.25+MUSIC_LOOP; /* 取剛好一圈，前後都有多的，接點不會斷 */
-    s.onended=function(){if(run===r)stop(0)};
-    s.start(t,.5);
-  }
-  function start(){
-    document.querySelectorAll('audio').forEach(function(a){a.pause()}); /* 唱盤在放歌就先停 */
-    ctx=ctx||new AC();session('playback');ctx.resume();
-    ctx.onstatechange=function(){if(ctx.state==='interrupted')stop(0)}; /* 來電 */
-    var r=run={out:ctx.createGain(),src:[],music:null,from:null};
-    r.out.connect(ctx.destination);look(true,true);
-    var m=MUSIC?load(MUSIC).catch(function(){return null}):Promise.resolve(null);
-    load(VOICE).then(function(v){
-      return Promise.race([m,new Promise(function(ok){setTimeout(ok,4000)})]).then(function(b){
-        if(run!==r)return;
-        var t=ctx.currentTime+.05;look(true);
-        if(b){music(r,b,t);t+=FADE_IN}
-        else m.then(function(b){if(b&&run===r)music(r,b,ctx.currentTime+.05)}); /* 配樂太慢：先說話，配樂到了再淡入 */
-        say(r,v,t);
-      });
-    }).catch(function(){if(run===r){stop(0);box.hidden=true}}); /* 旁白讀不到就收起來，不留壞按鈕 */
-  }
-  function stop(fade){
-    var r=run;if(!r)return;run=null;look(false);
-    var t=ctx.currentTime,g=r.out.gain;
-    if(r.from!=null&&t>r.from+left)left=t-r.from;
-    if(fade){var now=g.value;g.cancelScheduledValues(0);g.setValueAtTime(now,t);g.linearRampToValueAtTime(0,t+fade)}else r.out.disconnect();
-    r.src.forEach(function(s){try{s.stop(t+fade)}catch(e){}});
-    setTimeout(function(){if(!run){ctx.suspend();if(!document.querySelector('.player.on'))session('auto')}},fade*1000+100);
-  }
-
-  btn.addEventListener('click',function(){run?stop(FADE_OUT):start()});
+  function stop(){au.pause()}
+  btn.addEventListener('click',function(){
+    if(!au.paused){stop();return}
+    if(au.error)au.load();
+    look(true,true);
+    var p=au.play(); /* 唱盤的程式聽得到 play 事件，會自己先停 */
+    if(p)p.catch(function(e){if(e&&e.name==='AbortError')return;look(false);if(au.error)box.hidden=true});
+  });
+  au.addEventListener('playing',function(){look(true)});
+  au.addEventListener('pause',function(){look(false)});
+  au.addEventListener('ended',function(){look(false)});
   /* 頁內任何唱盤開始播就停；按到〈狗勾gogo〉的連結也停 */
-  function away(e){if(e.target.closest&&e.target.closest('a[href*="/gougou"]'))stop(FADE_OUT)}
+  function away(e){if(e.target.closest&&e.target.closest('a[href*="/gougou"]'))stop()}
   document.addEventListener('click',away,true);document.addEventListener('auxclick',away,true);
-  document.addEventListener('play',function(e){if(!e.target.paused)stop(FADE_OUT)},true);
+  document.addEventListener('play',function(e){if(e.target!==au&&!e.target.paused)stop()},true);
   /* 切到別的分頁、鎖螢幕、離開頁面：直接停。只有再點按鈕才會響 */
-  document.addEventListener('visibilitychange',function(){if(document.hidden)stop(0)});
-  addEventListener('pagehide',function(){stop(0)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop()});
+  addEventListener('pagehide',stop);
   if(window.IntersectionObserver)new IntersectionObserver(function(e){box.classList.toggle('away',!e[e.length-1].isIntersecting)}).observe(box);
   box.hidden=false;
 })();
