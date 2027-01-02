@@ -1,0 +1,18 @@
+/* =========================================================
+   巷弄故事館 付款、登入、學員頁 輕換皮（2027-01-02）
+   原稿：workspace/drafts/20270102-官網換皮/工具-服務頁/skin-lite.src.css（組其他頁.py 複製過來）
+   只換底色、字色、按鈕色、紙紋；結構、字型、表單欄位、程式都沒動。舊 css 照樣載，這支載在最後。
+   吃到的頁（<html class="skl">）：course/pay、course-online/learn/{index,login,unit}、course-online/thanks
+   退回：拿掉那頁 <!-- SKL:head --> 裡的 <link>。
+   ========================================================= */
+.skl{--paper:#efe3c9;--paper-soft:#f1e6cd;--paper-edge:#d9c39b;--ink:#2b221e;--ink-soft:#58483b;--ink-mute:#6b594a;--brass:#a33a26;--brass-light:#e2cfa6;--brass-deep:#7d2c1c;--quest:#a33a26;--shadow:rgba(43,29,18,.42);color-scheme:light;background:#efe3c9}
+.skl body{position:relative;min-height:100vh;background:#efe3c9;color:var(--ink)}
+.skl body::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;background:url(../assets/sketch/grain.png?v=20270102a) 0 0/224px}
+.skl .crs-sec,.skl .crs-input,.skl .hw-file,.skl .adm-hw .body{background-color:#f6ecd6}
+.skl .pay-opt.on,.skl .pay-opt:has(input:checked),.skl .lrn-cta{background:#ecdcb8}
+.skl .crs-btn:not(.alt){background:#a33a26;color:#f0e4c8}
+.skl .crs-btn:not(.alt):hover{background:#b0402b}
+.skl .crs-btn[disabled]{background:#9a8f80}
+.skl .svc-badge{color:#f0e4c8}
+.skl .crs-msg.err{border-color:#a33a26;color:#7d2c1c}
+.skl :is(a,button,input):focus-visible{outline:3px solid #c14a33;outline-offset:3px}

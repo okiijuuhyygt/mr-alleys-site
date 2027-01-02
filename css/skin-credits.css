@@ -1,0 +1,37 @@
+/* =========================================================
+   巷弄故事館 /credits/ 選歌手頁 手繪皮膚（2027-01-02）
+   原稿：workspace/drafts/20270102-官網換皮/工具-服務頁/skin-credits.src.css（組credits.py 產生）
+   這頁本身是一台「選角＋對戰」的電玩：像素小人、血條、K.O. 是它的內容，不是外框，所以照舊留像素風；
+   換的是機台外面：紙底和紙紋、配色、上面那條、標題的字、開頭一張手繪的機台。
+   舊的 css/styles.css、credits/credits.css、credits.js 一行沒動；這支載在最後（<html class="skc">）。
+   退回：拿掉 <!-- SKS:head --> 裡那行 <link … skin-credits.css>（開頭的圖會自己藏起來）。
+   ========================================================= */
+.skc{--sks-on:1;--paper:#efe3c9;--paper-soft:#f1e6cd;--paper-edge:#d9c39b;--ink:#2b221e;--ink-soft:#58483b;--ink-mute:#6b594a;
+  --brass:#c14a33;--brass-light:#e3c46f;--brass-deep:#7d2c1c;--quest:#3d5a4c;--quest-light:#5f7d6e;--rec-red:#a33a26;--shadow:#2b221e;
+  --display:"Sk Marker","LXGW Marker Gothic","Noto Sans TC","PingFang TC",sans-serif;color-scheme:light;background:#efe3c9}
+.skc body{position:relative;background:#efe3c9;background-image:none}
+.skc body::before{display:none}
+.skc body::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;background:url(../assets/sketch/grain.png?v=20270102a) 0 0/224px}
+.skc .console-bar{background:#3b2f28;color:#f0e4c8;border-bottom:3px solid #2b221e}
+.skc .cr-bar__home{font:400 17px/1.4 var(--display);font-synthesis:none;letter-spacing:.02em;color:#f0e4c8;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+.skc .cr-bar__home:hover{color:#e3c46f}
+.skc .cr-main{padding-top:26px}
+.skc .sks-fig{display:block;max-width:560px;margin:0 auto 22px;aspect-ratio:800/440;overflow:hidden;background:#46504e;border:3px solid var(--ink);border-radius:9px 5px 10px 6px/6px 10px 5px 9px;box-shadow:5px 6px 0 rgba(43,29,18,.3);transform:rotate(-.5deg)}
+.skc .sks-fig svg{display:block;width:100%;height:100%}
+.skc .cr-head .section__rule{display:none}
+.skc .cr-title{gap:2px}
+.skc .cr-title__en{font:400 16px/1.5 var(--display);font-synthesis:none;letter-spacing:.14em;color:var(--rec-red);text-shadow:none}
+.skc .cr-title__zh{font:400 clamp(34px,5vw,48px)/1.3 var(--display);font-synthesis:none;letter-spacing:.04em;color:var(--ink);text-shadow:none}
+.skc .vs-title{font-family:var(--display);font-synthesis:none}
+.skc :is(a,button):focus-visible{outline:3px solid #c14a33;outline-offset:3px}
+.skc .f2,.skc .f3{visibility:hidden}
+@keyframes skc-boil{0%{visibility:visible}33.33%,100%{visibility:hidden}}
+@keyframes skc-wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .skc .sks-fig .f{animation:skc-boil .78s step-end infinite}
+ .skc .sks-fig .f2{animation-delay:-.52s}
+ .skc .sks-fig .f3{animation-delay:-.26s}
+ .skc .sks-fig .tail{transform-box:fill-box;transform-origin:100% 80%;animation:skc-wag 2.6s steps(4,jump-none) infinite}
+ .skc .sk-off *{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){.skc .sks-fig *{animation:none!important}}
