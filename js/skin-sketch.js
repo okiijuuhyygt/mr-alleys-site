@@ -31,7 +31,7 @@
   later(function () {
     if (!('FontFace' in window) || !document.fonts) return;
     try {
-      var f = new FontFace('Sk Noto', 'url(/assets/sketch/fonts/noto-400.woff2?v=20270102a) format("woff2")', { weight: '400' });
+      var f = new FontFace('Sk Noto', 'url(/assets/sketch/fonts/noto-400.woff2?v=20270102b) format("woff2")', { weight: '400' });
       f.load().then(function (x) { document.fonts.add(x); }).catch(function () {});
     } catch (e) {}
   });

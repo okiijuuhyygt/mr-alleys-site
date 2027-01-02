@@ -12,7 +12,7 @@
 /* 這頁用到的字抽成小檔。手寫字（標題、按鈕）第一畫面就要，寫在這裡；
    內文的黑體（Sk Noto，81KB）第一畫面用不到，由 js/skin-sketch.js 等頁面載完再補上，先用手機自己的黑體。
    後台改字多出來的新字：skin-sketch.js 發現小檔沒有才去載 Google 字型。 */
-@font-face{font-family:"Sk Marker";src:url(../assets/sketch/fonts/marker.woff2?v=20270102a) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Sk Marker";src:url(../assets/sketch/fonts/marker.woff2?v=20270102b) format("woff2");font-weight:400;font-display:swap}
 
 /* ── 0. 舊外觀歸零（svg 裡面的不碰，不然顏色會不見） ── */
 #sk body{all:revert}
@@ -29,7 +29,7 @@
   color-scheme:light;background:var(--page);scroll-behavior:smooth}
 #sk#sk body{position:relative;margin:0;background:var(--page);color:var(--ink);font:17px/1.95 var(--text);overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 /* 舊紙的顆粒：一張小圖鋪滿，不動，也不擋點按 */
-#sk#sk body::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;background:url(../assets/sketch/grain.png?v=20270102a) 0 0/224px}
+#sk#sk body::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;background:url(../assets/sketch/grain.png?v=20270102b) 0 0/224px}
 #sk#sk *,#sk#sk *::before,#sk#sk *::after{box-sizing:border-box}
 #sk#sk :is(h1,h2,h3,h4,p,ul,ol,li,figure){margin:0;padding:0;min-width:0}
 #sk#sk :is(ul,ol){list-style:none}
@@ -148,6 +148,10 @@
 #sk#sk .contact__more{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:14px}
 #sk#sk .contact__socials{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:6px}
 #sk#sk .contact__socials a{display:inline-flex;align-items:center;min-height:44px;font-size:16.5px}
+/* 天快亮的門口：貼齊頁尾、左右滿版 */
+#sk#sk .sk-scene{display:block;overflow:hidden}
+#sk#sk .sk-scene svg{display:block;width:100%;height:100%}
+#sk#sk .contact__scene{height:clamp(250px,36vw,700px);margin:clamp(34px,5vw,64px) calc(var(--pad)*-1) calc(clamp(56px,7vw,104px)*-1);border-top:5px solid var(--ink);background:#e9c79a}
 #sk#sk .site-footer{position:relative;background:#3b2f28;color:var(--dim);font-size:14.5px;line-height:1.8;padding:26px var(--pad) 40px}
 #sk#sk .site-footer a{display:inline-flex;align-items:center;min-height:44px;opacity:.7}
 #sk#sk .qr-card{padding:40px var(--pad);text-align:center;background:var(--page)}
@@ -205,6 +209,7 @@
 #sk .f2,#sk .f3{visibility:hidden}
 @keyframes sk-boil{0%{visibility:visible}33.33%,100%{visibility:hidden}}
 @keyframes sk-wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+@keyframes sk-flag{0%,100%{transform:rotate(0)}50%{transform:rotate(16deg)}}
 @keyframes sk-hum{0%,44%,52%,100%{opacity:1}46%{opacity:.86}49%{opacity:.95}}
 @media(prefers-reduced-motion:reduce){#sk#sk *,#sk#sk *::before,#sk#sk *::after{transition:none!important;animation:none!important}#sk{scroll-behavior:auto}}
 @media(prefers-reduced-motion:no-preference){
@@ -213,8 +218,9 @@
  #sk .f3{animation-delay:-.26s}
  #sk .hero__scene .tail{transform-box:fill-box;transform-origin:100% 80%;animation:sk-wag 2.6s steps(4,jump-none) infinite}
  #sk .hero__scene .lit,#sk .hero__scene .glow{animation:sk-hum 6s step-end infinite}
+ #sk .contact__scene .flag{transform-box:fill-box;transform-origin:0 100%;animation:sk-flag 2.2s steps(3,jump-none) infinite}
  /* 離開畫面就停 */
- #sk .sk-off *{animation-play-state:paused!important}
+ #sk .sk-off *,#sk .sk-off *::before,#sk .sk-off *::after,#sk .sk-off::before{animation-play-state:paused!important}
 }
 
 /* ── 11. 寬螢幕 ── */
