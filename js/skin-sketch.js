@@ -31,7 +31,7 @@
   later(function () {
     if (!('FontFace' in window) || !document.fonts) return;
     try {
-      var f = new FontFace('Sk Noto', 'url(/assets/sketch/fonts/noto-400.woff2?v=20270102f) format("woff2")', { weight: '400' });
+      var f = new FontFace('Sk Noto', 'url(/assets/sketch/fonts/noto-400.woff2?v=20270102g) format("woff2")', { weight: '400' });
       f.load().then(function (x) { document.fonts.add(x); }).catch(function () {});
     } catch (e) {}
   });
@@ -46,7 +46,7 @@
       var hand = fam.get(e);
       if (hand === undefined) { hand = getComputedStyle(e).fontFamily.replace(/"/g, '').indexOf('Sk Marker') === 0; fam.set(e, hand); }
       var have = hand ? HAVE_M : HAVE_N;
-      for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); if (c > 0x2E7F && c < 0xFE00 && have.indexOf(t[i]) < 0) return true; }
+      for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); if (c > 0x2E7F && c < 0xD800 && have.indexOf(t[i]) < 0) return true; }
     }
     return false;
   }
