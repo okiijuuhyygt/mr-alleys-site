@@ -1,0 +1,7 @@
+/* 開場店名＝耗耗手寫字（2027-01-02 第二次寫的那版）。字還在 HTML 裡（後台、搜尋、報讀照舊），只是藏起來、換成向量圖。拿掉這段就回網頁字型 */
+#sk#sk .hero__inner{padding-top:44px}
+#sk#sk .hero__title-zh{width:187px;max-width:100%;aspect-ratio:707.9/253.7;margin-left:-2px;font-size:0;line-height:0;color:transparent;background:url(/assets/title-hand-20270102.svg) 0 0/100% 100% no-repeat}
+#sk#sk .hero__title-en{margin-top:8px}
+@media(min-width:768px){#sk#sk .hero__inner{padding-top:26px}#sk#sk .hero__title-zh{width:289px;margin-left:-3px}#sk#sk .hero__title-en{margin-top:4px}#sk#sk .hero__sub{margin-top:4px}}
+@media(min-width:768px) and (max-height:800px){#sk#sk .hero__inner{padding-top:14px}#sk#sk .hero__title-zh{width:199px}#sk#sk .hero__title-en{margin-top:0}#sk#sk .hero__sub{margin-top:-4px}}
+@media(max-width:767px) and (max-height:600px){#sk#sk .hero__inner{padding-top:14px}}
