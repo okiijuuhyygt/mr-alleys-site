@@ -14,11 +14,14 @@
       "▌ QUEST  — 接案 / 修整 / 製作",
       "▌ OUTPUT — 上架 ready 的成品"
     ],
-    "ctaPrimary": "▼ 服務項目",
+    "ctaPrimary": "服務項目",
     "ctaSecondary": "♪ 已上架歌曲"
   },
   "about": {
-    "headline": "WORKSHOP NOTES — 關於巷弄",
+    "headline": "關於巷弄",
+    "shortKeep": [
+      1
+    ],
     "manifesto": [
       "我是製作人Hao，14歲寫了第一首歌，寫了十年才開始做音樂製作，同時是創作歌手也是製作人。",
       "巷弄故事館與其說是錄音室或工作室，更像是一條把你的想法接到上架的過程。",
@@ -198,14 +201,14 @@
     }
   ],
   "showcase": {
-    "headline": "ALREADY ON AIR — 已上線",
+    "headline": "已上線",
     "intro": "",
     "spotifyPlaylistId": "4RXBEgeJiThrAK4wvNJMxf",
     "playlistUrl": "https://youtube.com/playlist?list=PLMDDlXKidQ7Dxdm9wJfUm9sd73J2X4Zoj&si=yyhqf-Vii5iRsyKU",
     "playlistLabel": "YouTube"
   },
   "process": {
-    "headline": "SIGNAL FLOW — 製作流程",
+    "headline": "製作流程",
     "steps": [
       {
         "step": "01",
@@ -240,7 +243,7 @@
     ]
   },
   "contact": {
-    "headline": "TRANSMIT — 聯絡",
+    "headline": "聯絡",
     "email": "mr.alleysmusic@gmail.com",
     "socials": [
       {
@@ -271,7 +274,7 @@
     "customUrl": ""
   },
   "marquee": {
-    "enabled": "true",
+    "enabled": "false",
     "speed": 28,
     "items": [
       "從 demo 到上架，陪你一起完成",
@@ -810,8 +813,33 @@
     "home.creditsEntry": {
       "label": "首頁（/）：「已上線」歌單下面的「▶ 選歌手」按鈕（連到 /credits/ 選歌手頁）",
       "enabled": true
+    },
+    "home.visitorBar": {
+      "label": "首頁（/）：最上面那條黑色的列（訪客數、EST. 2015 / MR. ALLEYS）。2027-01-02 換手繪版時收起來",
+      "enabled": false
+    },
+    "home.guildBoard": {
+      "label": "首頁（/）：開場的 INPUT／QUEST／OUTPUT 三行。2027-01-02 換手繪版時收起來",
+      "enabled": false
+    },
+    "home.heroMoreCta": {
+      "label": "首頁（/）：開場的「已上架歌曲」「音樂專欄」兩顆按鈕（收起來時開場只有「服務項目」一顆，音樂專欄的連結在最下面聯絡那段）",
+      "enabled": false
+    },
+    "home.aboutFull": {
+      "label": "首頁（/）：「關於巷弄」顯示完整四段自介（關著時只顯示一段，其餘在「關於巷弄故事館」那頁）",
+      "enabled": false
+    },
+    "home.qrCard": {
+      "label": "首頁（/）：頁尾上面的 QR 名片。2027-01-02 換手繪版時收起來",
+      "enabled": false
+    },
+    "home.footerBuild": {
+      "label": "首頁（/）：頁尾的「BUILD v0.2 …」那一行。2027-01-02 換手繪版時收起來",
+      "enabled": false
     }
   },
+  "_reskinNote": "2027-01-02 首頁換手繪版：①區塊標題只留中文（原本是「PRODUCTION DESK／ALREADY ON AIR — 已上線／SIGNAL FLOW — 製作流程／WORKSHOP NOTES — 關於巷弄／TRANSMIT — 聯絡」，要英文回來就在後台標題欄填回「英文 — 中文」）②跑馬燈關掉（後台「跑馬燈」改回開啟就回來，字都還在）③開場按鈕原本是「▼ 服務項目」④about.shortKeep＝關於巷弄收起來時留下第幾段（從 0 算），完整四段用上面的 home.aboutFull 打開 ⑤其餘收起來的區塊都在 pageBlocks 的 home.*。",
   "_hideOnlineBackup": {
     "_說明": "2026-11-24 隱藏線上寫歌課前的原文（回台中打開總開關後，把這些字貼回去；content.json 的文字是靜態的，不會跟著總開關自己換）。原檔也備份在 content.json.bak-20261124-hide-online",
     "services.course.title": "寫歌課｜實體小班・線上影片課・一對一",

@@ -222,7 +222,12 @@ def render_home(c):
     en, zh = split_head(a.get('headline'), 'WORKSHOP NOTES')
     doc = set_inner(doc, 'aboutHeadline', esc(en))
     doc = set_inner(doc, 'aboutSub', esc(zh))
-    doc = set_inner(doc, 'aboutManifesto', ''.join(f'<p>{esc(x)}</p>' for x in a.get('manifesto') or []))
+    # 2027-01-02：自介平常只留 about.shortKeep 指定的那幾段，其餘加 hidden（字還在 HTML 裡）；pageBlocks["home.aboutFull"] 打開就全顯示。js/main.js 同一邏輯。
+    _full = str(((c.get('pageBlocks') or {}).get('home.aboutFull') or {}).get('enabled')).lower() == 'true'
+    _keep = a.get('shortKeep') if isinstance(a.get('shortKeep'), list) else None
+    doc = set_inner(doc, 'aboutManifesto', ''.join(
+        f'<p{"" if _full or _keep is None or i in [int(k) for k in _keep] else " hidden"}>{esc(x)}</p>'
+        for i, x in enumerate(a.get('manifesto') or [])))
     doc = set_inner(doc, 'aboutStats', ''.join(
         f'<div class="stat-card reveal"><span class="stat-card__label">{esc(s.get("label"))}</span>'
         f'<div><span class="stat-card__value">{esc(s.get("value"))}</span>'

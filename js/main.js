@@ -203,9 +203,15 @@ function renderAbout() {
 
   const m = $('aboutManifesto');
   m.innerHTML = '';
-  (a.manifesto || []).forEach(line => {
+  // 2027-01-02：自介平常只留一段（about.shortKeep 指定留第幾段，從 0 算），其餘收著；
+  // 後台「頁面區塊顯示」的 home.aboutFull 打開就四段全出來。tools/prerender.py 同一邏輯，要一起改。
+  const fullBlk = (CONTENT.pageBlocks || {})['home.aboutFull'];
+  const full = Boolean(fullBlk && (fullBlk.enabled === true || fullBlk.enabled === 'true'));
+  const keep = Array.isArray(a.shortKeep) ? a.shortKeep.map(Number) : null;
+  (a.manifesto || []).forEach((line, i) => {
     const p = document.createElement('p');
     p.textContent = line;
+    if (!full && keep && !keep.includes(i)) p.hidden = true;
     m.appendChild(p);
   });
 
