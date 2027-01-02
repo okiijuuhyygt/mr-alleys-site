@@ -502,7 +502,7 @@ dt{font-weight:700;font-size:17.5px;color:var(--title)}dd{line-height:1.8}
 /* ▼▼▼ 唱盤的歌，只放副歌。<div class="player" data-song="serenade"> 會變成放這首歌的唱盤（程式在 turntable/）▼▼▼
    換歌：音量用原檔的，不增減、不收高頻（耗耗 2027-01-03，scripts/網頁版音檔.py 會把歌切小聲，不要用）。蓋掉同名檔，?v= 加一，len 改成新的秒數 */
 var SONGS = {
-  serenade: {title:'Serenade', by:'曾英倫、張紘譯', src:'song-serenade-trim.m4a', len:35.4, cover:'label-serenade.svg', link:'https://open.spotify.com/track/6YtuGgDY5E2UBFTXstPrYL', say:'到 Spotify 聽整首'},
+  serenade: {title:'Serenade', by:'曾英倫、張紘譯', src:'song-serenade-trim.m4a', len:35.4, cover:'label-serenade.svg', lyrics:'song-serenade.json', link:'https://open.spotify.com/track/6YtuGgDY5E2UBFTXstPrYL', say:'到 Spotify 聽整首'},
   little: {title:'把我放在心裡的小事', by:'寶妮.H', src:'song-little-trim.m4a', len:33.6, cover:'label-little.svg', lyrics:'song-little.json', link:'https://open.spotify.com/track/5HkbyQWYvRY40R7gQwY3El', say:'到 Spotify 聽整首'},
   ratio: {title:'比例', by:'林語千、林育儒', src:'song-ratio-full.m4a', len:44.2, cover:'label-ratio.svg', lyrics:'song-ratio.json', link:'https://open.spotify.com/track/1X60D10hB8GG91FwNkoV9p', say:'到 Spotify 聽整首'}
 };

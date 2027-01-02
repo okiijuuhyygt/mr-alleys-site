@@ -1,0 +1,43 @@
+{
+ "audio": "song-serenade-trim.m4a",
+ "length": 35.41,
+ "end": 31.4,
+ "lines": [
+  {
+   "t": 0.15,
+   "text": "Cause this serenade, serenade"
+  },
+  {
+   "t": 4.1,
+   "text": "is written for"
+  },
+  {
+   "t": 5.05,
+   "text": "your Saturday, Saturday"
+  },
+  {
+   "t": 8.93,
+   "text": "And I gotta say, gotta say"
+  },
+  {
+   "t": 11.82,
+   "text": "I can't show you before"
+  },
+  {
+   "t": 13.32,
+   "text": "I sing to babe, sing to babe"
+  },
+  {
+   "t": 17.86,
+   "text": "Don't get me wrong"
+  },
+  {
+   "t": 19.25,
+   "text": ""
+  },
+  {
+   "t": 25.03,
+   "text": "there's vibe between us"
+  }
+ ]
+}
