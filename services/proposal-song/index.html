@@ -27,8 +27,8 @@
 /* 2027-01-03 耗耗：標題不要手寫字，跟專欄一樣用黑體。
    蘋果的裝置用系統的蘋方（PingFang TC）：專欄在 iPhone 上也是它，粗體是真的粗體，而且一個字都不用下載；
    其他裝置才會去抓下面的思源黑體小檔（400 內文、700 標題，整頁的字都在裡面），粗體不靠瀏覽器硬描。 */
-@font-face{font-family:"Song Noto";src:url(fonts/noto-400.woff2?v=6) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Song Noto";src:url(fonts/noto-700.woff2?v=6) format("woff2");font-weight:600 900;font-display:swap}
+@font-face{font-family:"Song Noto";src:url(fonts/noto-400.woff2?v=7) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Song Noto";src:url(fonts/noto-700.woff2?v=7) format("woff2");font-weight:600 900;font-display:swap}
 :root{color-scheme:light;--page:#efe3c9;--old:#e2cfa6;--sheet:#f1e6cd;--ink:#2b221e;--soft:#58483b;--red:#c14a33;--beam:#664632;--night:#46534e;--cream:#f0e4c8;--dim:#d3cbb2;--display:"PingFang TC","Song Noto","Noto Sans TC","Microsoft JhengHei",sans-serif;--title:#3a312c;
 --rule:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20600%206%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M2%202.4L16%202.1L30%202.8L44%202.2L58%202.0L72%202.8L86%203.9L100%203.7L114%203.6L128%202.4L142%203.1L156%202.5L170%202.3L184%202.1L198%202.4L212%203.9L226%203.7L240%203.7L254%203.7L268%202.3L282%202.6L296%203.3L310%203.5L324%203.8L338%203.8L352%202.1L366%203.2L380%203.4L394%203.0L408%202.3L422%202.9L436%202.1L450%204.0L464%203.8L478%203.1L492%202.6L506%203.9L520%203.2L534%203.8L548%203.8L562%203.0L576%202.8L590%203.2%27%20fill%3D%27none%27%20stroke%3D%27%232b221e%27%20stroke-width%3D%271.6%27%20vector-effect%3D%27non-scaling-stroke%27/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;margin:0}
@@ -453,8 +453,8 @@ dt{font-weight:700;font-size:17.5px;color:var(--title)}dd{color:var(--soft);line
 /* ▼▼▼ 唱盤的歌，只放副歌。<div class="player" data-song="likeyou"> 會變成放這首歌的唱盤（程式在 turntable/）▼▼▼
    換歌：音量用原檔的，不增減、不收高頻（耗耗 2027-01-03，scripts/網頁版音檔.py 會把歌切小聲，不要用）。蓋掉同名檔，?v= 加一，len 改成新的秒數 */
 var SONGS = {
-  likeyou: {title:'我喜歡你好嗎', by:'陳則皞', src:'song-likeyou-full.m4a', len:58.9, cover:'label-likeyou.svg', link:'https://open.spotify.com/track/7rleJFOLyWCLEQpXBWzgfR', say:'到 Spotify 聽整首'},
-  little2: {title:'把我放在心裡的小事 - 告白版', by:'寶妮.H', src:'song-little2-trim.m4a', len:33.6, cover:'label-little2.svg', link:'https://open.spotify.com/track/5ZCEdJ87kHlVaU1wY6Hnxn', say:'到 Spotify 聽整首'}
+  likeyou: {title:'我喜歡你好嗎', by:'陳則皞', src:'song-likeyou-full.m4a', len:58.9, cover:'label-likeyou.svg', lyrics:'song-likeyou.json', link:'https://open.spotify.com/track/7rleJFOLyWCLEQpXBWzgfR', say:'到 Spotify 聽整首'},
+  little2: {title:'把我放在心裡的小事 - 告白版', by:'寶妮.H', src:'song-little2-trim.m4a', len:33.6, cover:'label-little2.svg', lyrics:'song-little2.json', link:'https://open.spotify.com/track/5ZCEdJ87kHlVaU1wY6Hnxn', say:'到 Spotify 聽整首'}
 };
 /* ▲▲▲ 音檔開頭沒聲音的部分要先剪掉，不要叫播放器跳過去：iPhone 會卡住不出聲 ▲▲▲ */
 </script>
