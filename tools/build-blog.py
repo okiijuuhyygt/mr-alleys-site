@@ -241,10 +241,9 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 # 2027-01-02 耗耗：整站換手繪皮膚。專欄的舊樣式（blog.css、blog-column.css）照載、一行沒動，後面多載這一段蓋外觀。
 # 退回舊樣子：把 SKIN 改成空字串（SKIN = ''），重跑這支。後台 /blog/admin/、/blog/edit/ 不經過這裡，不受影響。
 # 皮膚原稿與組法：workspace/drafts/20270102-官網換皮/工具-專欄/（組專欄.py）；css 或字型檔改了，SKIN_V 要一起改。
-SKIN_V = '20270102a'
-SKIN = f'''<link rel="preload" as="font" type="font/woff2" href="/assets/sketch/fonts/blog-marker-a.woff2?v={SKIN_V}" crossorigin>
-<link rel="stylesheet" href="/css/skin-blog.css?v={SKIN_V}">
-<script src="/js/skin-blog.js?v={SKIN_V}" defer></script>
+# 字：專欄一律黑體，不載手寫字、不載補字的 js（耗耗 2027-01-02 09:12／09:18 定；手寫字只給官網其他頁面）。
+SKIN_V = '20270102b'
+SKIN = f'''<link rel="stylesheet" href="/css/skin-blog.css?v={SKIN_V}">
 '''
 def head(title, desc, url, extra='', image=None):
     return f'''<!DOCTYPE html>
