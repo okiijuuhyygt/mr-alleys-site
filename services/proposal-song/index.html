@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon-classic.png?v=20270102c">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="turntable/turntable.css?v=3">
+<link rel="stylesheet" href="turntable/turntable.css?v=4">
 <style>
 /* 這頁用到的字抽成小檔。之後改文案有新字時，瀏覽器會從上面的 Google 字型補那幾個字，不用重做小檔。 */
 /* 2027-01-03 耗耗：標題不要手寫字，跟專欄一樣用黑體。
@@ -79,7 +79,14 @@ nav a:hover{text-decoration:underline}
 .voice .t1,.voicebox.on .t0{display:none}
 .voicebox.on .t1{display:inline}
 .voicebox.on:not(.wait) .wave{opacity:1}
+.voicebox.on:not(.wait) .voice{color:#f0a48f}
 .voicebox.on.away .voice{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;padding:4px 14px 4px 8px;font-size:17px;color:#a33a26;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px 10px 15px 11px/11px 15px 10px 14px}
+.voice{transition:transform .08s,background-color .2s;border-radius:14px}
+.voice.tap{transform:translateY(2px) scale(.96);background-color:rgba(140,110,85,.3);transition:none}
+.voice .t2,.voicebox.wait .t1{display:none}.voicebox.wait .t2{display:inline}
+.voicebox.wait .voice span{text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.voicebox.on .wave{animation:wave 1s step-end infinite}.voicebox.wait .wave{animation-duration:.5s}}
+@keyframes wave{0%{opacity:1}50%,100%{opacity:.25}}
 .vn{font-size:14.5px;line-height:1.6;min-height:0;padding-left:4px}
 .vn:empty{display:none}
 /* 瀏覽器自己的播放條，平常收著，按鈕放不出來才出現 */
@@ -300,7 +307,7 @@ dt{font-weight:700;font-size:17.5px;color:var(--title)}dd{color:var(--soft);line
  <div class="over">
   <nav class="w"><a class="brand" href="https://mralleys.com/">巷弄故事館</a></nav>
   <div class="w t"><h1><b>那天要說的話，</b><b>先寫成一首歌</b></h1>
-   <div class="voicebox" id="voice"><button class="voice" type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 15.3l6.6 .1 4.1-3.7 4-4.3-.8 4.2 .1 5.3-.1 5.3-.3 5.3 .4 4-2.8-3.2-5.1-4.9-6-.1 .8-4.3zM4.9 18.9l.4 6.7 7 .4 4.6 4.1 5.2 3.5 .9-6 .1-5.4 .1-5.3 0-5.3-.9-6.3-5.7 4.7-3.4 3.3-7.2 .1z" fill="#2b221e"/><g class="wave"><g class="f f1"><path d="M26.6 14.4l1.6 2.5 1.2 2.6-.6 2.7-1.5 2.4-.9 1.2M31.5 8.5l1.5 2.6 1.6 2.7 1.4 2.8 .8 3.1-.5 3-1.2 2.8-1.4 2.7-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g><g class="f f2"><path d="M26.6 14.1l1.6 2.6 1.3 2.7-.4 2.9-1.5 2.5-.7 1.3M31.8 8.8l1.4 2.6 1.5 2.6 1.3 2.7 .6 2.9-.6 2.9-1.2 2.7-1.5 2.6-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g><g class="f f3"><path d="M26.8 14.1l1.6 2.5 1.1 2.8-.5 2.8-1.6 2.6-.9 1.3M32 9l1.5 2.6 1.4 2.7 1.1 2.7 .6 2.9-.7 3-1.4 2.7-1.5 2.7-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g></g></g></svg><span class="t0">點一下，聽我說</span><span class="t1">點一下，關掉聲音</span></button><audio class="bar" src="voice-mix-0103.mp3" preload="auto" controls playsinline hidden aria-label="備用播放條"></audio><p class="vn" role="status"></p></div></div>
+   <div class="voicebox" id="voice"><button class="voice" type="button" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round"><path d="M7.3 15.3l6.6 .1 4.1-3.7 4-4.3-.8 4.2 .1 5.3-.1 5.3-.3 5.3 .4 4-2.8-3.2-5.1-4.9-6-.1 .8-4.3zM4.9 18.9l.4 6.7 7 .4 4.6 4.1 5.2 3.5 .9-6 .1-5.4 .1-5.3 0-5.3-.9-6.3-5.7 4.7-3.4 3.3-7.2 .1z" fill="#2b221e"/><g class="wave"><g class="f f1"><path d="M26.6 14.4l1.6 2.5 1.2 2.6-.6 2.7-1.5 2.4-.9 1.2M31.5 8.5l1.5 2.6 1.6 2.7 1.4 2.8 .8 3.1-.5 3-1.2 2.8-1.4 2.7-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g><g class="f f2"><path d="M26.6 14.1l1.6 2.6 1.3 2.7-.4 2.9-1.5 2.5-.7 1.3M31.8 8.8l1.4 2.6 1.5 2.6 1.3 2.7 .6 2.9-.6 2.9-1.2 2.7-1.5 2.6-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g><g class="f f3"><path d="M26.8 14.1l1.6 2.5 1.1 2.8-.5 2.8-1.6 2.6-.9 1.3M32 9l1.5 2.6 1.4 2.7 1.1 2.7 .6 2.9-.7 3-1.4 2.7-1.5 2.7-1.5 2.6" fill="none" stroke="#2b221e" stroke-width="2.5"/></g></g></g></svg><span class="t0">點一下，聽我說</span><span class="t1">點一下，關掉聲音</span><span class="t2">準備中，等一下</span></button><audio class="bar" src="voice-mix-0103.mp3" preload="auto" controls playsinline hidden aria-label="備用播放條"></audio><p class="vn" role="status"></p></div></div>
   </div>
 </header>
 <main class="desk">
@@ -400,28 +407,39 @@ dt{font-weight:700;font-size:17.5px;color:var(--title)}dd{color:var(--soft);line
 (function(){
   var box=document.getElementById('voice'),note=box.querySelector('.vn'),btn=box.querySelector('button'),talk=box.querySelector('audio');
   var all=[talk],slow=0;
-  function look(on){box.classList.toggle('on',on);btn.setAttribute('aria-pressed',on)}
+  var wait=false,used=false,t0=0,quick='',URL0=talk.getAttribute('src');
+  function look(on,w){wait=!!(on&&w);box.classList.toggle('on',on);box.classList.toggle('wait',wait);btn.setAttribute('aria-pressed',on)}
   function say(t){clearTimeout(slow);note.textContent=t}
   function why(e){
     if(e&&e.name==='AbortError')return; /* 按停造成的，不算壞 */
+    if(quick&&talk.getAttribute('src')===quick){quick='';talk.src=URL0;go();return} /* 先抓好的那份放不出來，改用網址 */
     look(false);talk.hidden=false; /* 放不出來才把瀏覽器自己的播放條叫出來 */
     say(e&&e.name==='NotAllowedError'?'瀏覽器擋住了聲音，請按下面的播放條':'聲音載入失敗，看一下網路再點一次');
   }
   /* 一定要在點下去的當下直接 play()，中間不能等別的事，iPhone 才放行 */
   function go(){
-    say('');talk.muted=false;talk.volume=1;look(true);
-    slow=setTimeout(function(){note.textContent='聲音載入中，等一下';slow=setTimeout(function(){talk.hidden=false},6000)},2500);
+    say('');used=true;t0=performance.now();talk.muted=false;talk.volume=1;look(true,true);
+    slow=setTimeout(function(){talk.hidden=false},8500);
     var p=talk.play();if(p)p.catch(why);
   }
-  btn.addEventListener('click',function(){
-    if(talk.error){talk.load();go();return}
-    if(!talk.paused){talk.pause();return}
-    go();
+  /* 手指一碰就有按下去的樣子，不等聲音 */
+  btn.addEventListener('pointerdown',function(){btn.classList.add('tap')});
+  ['pointerup','pointercancel','pointerleave'].forEach(function(n){btn.addEventListener(n,function(){setTimeout(function(){btn.classList.remove('tap')},160)})});
+  /* 先把整個檔抓進手機，按下去才不用現載（iPhone 不理 preload）。抓不到就照舊用網址放 */
+  addEventListener('load',function(){
+    if(!window.fetch||(navigator.connection||{}).saveData)return;
+    fetch(URL0).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){if(used)return;quick=URL.createObjectURL(b);talk.src=quick}).catch(function(){});
   });
-  talk.addEventListener('play',function(){look(true)});
-  talk.addEventListener('playing',function(){say('');look(true)});
-  talk.addEventListener('timeupdate',function(){if(talk.currentTime>0&&!talk.paused&&note.textContent)say('')});
-  talk.addEventListener('pause',function(){clearTimeout(slow);look(false)});
+  btn.addEventListener('click',function(){
+    var n=performance.now()-t0;
+    if(wait){if(n>8000){talk.src=URL0;go()}return} /* 還在載：多點幾下不會關掉；等太久再點＝重來 */
+    if(talk.error){talk.src=URL0;go();return}
+    if(talk.paused){go();return}
+    if(n>600)talk.pause(); /* 剛出聲的連點也不算 */
+  });
+  talk.addEventListener('play',function(){if(!wait&&!box.classList.contains('on'))look(true,true)});
+  talk.addEventListener('timeupdate',function(){if(talk.paused||!(talk.currentTime>0))return;if(wait){t0=performance.now();clearTimeout(slow);look(true)}if(note.textContent)say('')}); /* 真的有聲音才變紅 */
+  talk.addEventListener('pause',function(){if(!talk.paused)return;clearTimeout(slow);look(false)});
   talk.addEventListener('ended',function(){say('');look(false)});
   talk.addEventListener('error',function(){why(talk.error)});
 
@@ -458,7 +476,7 @@ var SONGS = {
 };
 /* ▲▲▲ 音檔開頭沒聲音的部分要先剪掉，不要叫播放器跳過去：iPhone 會卡住不出聲 ▲▲▲ */
 </script>
-<script src="turntable/turntable.js?v=3"></script>
+<script src="turntable/turntable.js?v=4"></script>
 <!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

@@ -70,3 +70,12 @@
 }
 @keyframes tt-boil{0%{visibility:visible}33.33%,100%{visibility:hidden}}
 @keyframes tt-spin{to{transform:rotate(360deg)}}
+/* 按下去的樣子、準備中 */
+.player .voice{transition:transform .08s,background-color .2s;border-radius:14px}
+.player .voice.tap{transform:translateY(2px) scale(.96);background-color:rgba(140,110,85,.3);transition:none}
+.player .deck{transition:transform .1s}.player .deck.tap{transform:scale(.985)}
+.player .t2,.player.wait .t1{display:none}.player.wait .t2{display:inline}
+@media(prefers-reduced-motion:no-preference){.player.wait .play svg{animation:tt-wait .5s step-end infinite}}
+@keyframes tt-wait{0%{opacity:1}50%,100%{opacity:.35}}
+/* iPhone 真機輪播線稿會漏畫，固定第一張 */
+@supports(-webkit-touch-callout:none){.player .f,.player .off .f{animation:none}}
