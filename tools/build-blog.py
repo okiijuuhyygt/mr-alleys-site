@@ -328,7 +328,6 @@ def article_page(p, prev, nxt):
   {FOOT}
 </div>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
-<script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
 </html>'''
@@ -358,7 +357,6 @@ def all_page(posts):
 </div>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script>(function(){{var q=document.getElementById('q'),none=document.getElementById('qNone'),secs=document.querySelectorAll('.series');q.addEventListener('input',function(){{var t=q.value.trim().toLowerCase(),hit=0;secs.forEach(function(sec){{var n=0;sec.querySelectorAll('li').forEach(function(li){{var ok=!t||li.textContent.toLowerCase().indexOf(t)>-1;li.hidden=!ok;if(ok)n++;}});sec.hidden=n===0;hit+=n;}});none.hidden=hit>0;}});}})();</script>
-<script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
 </html>'''
@@ -394,7 +392,6 @@ def index_page(posts):
   {FOOT}
 </div>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
-<script>(function(){{var f=document.getElementById('chatFab'),y=window.scrollY||0;window.addEventListener('scroll',function(){{var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;}},{{passive:true}});}})();</script>
 {GC}
 </body>
 </html>'''

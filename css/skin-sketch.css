@@ -175,14 +175,13 @@
 #sk#sk .sk-scene{display:block;overflow:hidden}
 #sk#sk .sk-scene svg{display:block;width:100%;height:100%}
 #sk#sk .contact__scene{height:clamp(250px,36vw,700px);margin:clamp(34px,5vw,64px) calc(var(--pad)*-1) calc(clamp(56px,7vw,104px)*-1);border-top:5px solid var(--ink);background:#e9c79a}
-#sk#sk .site-footer{position:relative;background:#3b2f28;color:var(--dim);font-size:14.5px;line-height:1.8;padding:26px var(--pad) 40px}
+#sk#sk .site-footer{position:relative;background:#3b2f28;color:var(--dim);font-size:14.5px;line-height:1.8;padding:26px var(--pad) calc(84px + env(safe-area-inset-bottom,0px))}
 #sk#sk .site-footer a{display:inline-flex;align-items:center;min-height:44px;opacity:.7}
 #sk#sk .qr-card{padding:40px var(--pad);text-align:center;background:var(--page);border-top:5px solid var(--ink)}
 #sk#sk .qr-card__img{display:block;width:200px;height:200px;margin:8px auto 0;border:3px solid var(--ink)}
 
-/* LINE 聊聊：開場那一畫面不出現，往下捲才有 */
+/* LINE 聊聊：固定在右下角，從頭到尾都在（2027-01-03 耗耗：往下滑、往上滑都要在） */
 #sk#sk .chat-fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:inline-flex;align-items:center;min-height:44px;padding:4px 16px 5px;font:700 16px/1.4 var(--display);color:var(--red2);text-decoration:none;background:var(--cream);border:2.5px solid var(--ink);border-radius:14px 10px 15px 11px/11px 15px 10px 14px;box-shadow:3px 4px 0 rgba(43,29,18,.34);transition:transform .25s,opacity .25s}
-#sk#sk .chat-fab.hide,#sk#sk:not(.sk-scrolled) .chat-fab{transform:translateY(80px);opacity:0;pointer-events:none}
 
 /* ── 9. 服務視窗、流程說明卡、優惠碼 ── */
 #sk#sk :is(.modal,.flow-card){position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(43,34,30,.66)}

@@ -37,7 +37,7 @@
      字是黑體（2027-01-03）：iPhone、Mac 用系統的蘋方，不用下載；其他手機、電腦才抓小字型檔（assets/sketch/fonts/noto-*）。後台改字多出來的新字，js/skin-sketch.js 發現小檔裡沒有，才去載 Google 字型補（平常不載，那份光清單就 100KB）。 -->
 <link rel="stylesheet" href="css/styles.css?v=20261126h">
 <style>.sk{display:none}</style>
-<link rel="stylesheet" href="css/skin-sketch.css?v=20270103a">
+<link rel="stylesheet" href="css/skin-sketch.css?v=20270103b">
 <link rel="preload" as="image" href="/assets/title-hand-20270102b.svg">
 <link rel="stylesheet" href="css/skin-hand.css?v=20270102b">
 <script type="application/ld+json">
@@ -405,11 +405,9 @@
 <style>
 .chat-fab{position:fixed;right:14px;bottom:16px;z-index:9;font-family:"Cubic 11","Press Start 2P","Noto Sans TC",monospace;font-size:.86rem;letter-spacing:.06em;color:#2a1f12;background:#ede2c4;border:0;margin:4px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.16),inset 3px 3px 0 rgba(255,255,255,.45),4px 0 0 #b8801f,-4px 0 0 #b8801f,0 4px 0 #b8801f,0 -4px 0 #b8801f,8px 4px 0 #6e4d10,4px 8px 0 #6e4d10;padding:9px 14px;text-decoration:none;transition:transform .25s,opacity .25s}
 .chat-fab:hover{background:#d4a13a}
-.chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
 </style>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
-<script>(function(){var f=document.getElementById('chatFab');if(!f)return;var y=window.scrollY||0;window.addEventListener('scroll',function(){var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});})();</script>
 <script src="/js/page-blocks.js?v=20261109" defer></script>
 <script src="/js/skin-sketch.js?v=20270103a" defer></script>
 </body>
