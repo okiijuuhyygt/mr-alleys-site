@@ -315,7 +315,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
       <p class="rest"><span>別想太多。</span></p>
     </div>
     <div class="player" data-song="gougou" role="group" hidden></div>
-    <noscript><p>〈狗勾gogo〉，陳則皞、jiMMY CHYN</p><audio controls preload="none" src="gougou.m4a"></audio></noscript>
+    <noscript><p>〈狗勾gogo〉，陳則皞、jiMMY CHYN</p><audio controls preload="none" src="gougou-full.m4a"></audio></noscript>
   </article></section>
 
   <section class="story s2"><article class="w">
@@ -328,7 +328,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
       <p class="rest"><span>今天加班，到家已經很晚了。</span><span>我沒有開燈，鑰匙放得很輕。</span><span>怕牠睡了。</span><span>我很小聲地說，我回來了。</span></p>
     </div>
     <div class="player" data-song="back" role="group" hidden></div>
-    <noscript><p>〈我回來了〉，示範曲</p><audio controls preload="none" src="song-back.m4a"></audio></noscript>
+    <noscript><p>〈我回來了〉，示範曲</p><audio controls preload="none" src="song-back-full.m4a"></audio></noscript>
   </article></section>
 
   <section class="story s3"><article class="w">
@@ -342,7 +342,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
       <p class="rest"><span>紙箱現在還在客廳。</span><span>睡覺的時候，我會把棉被的邊邊掀開一點。</span><span>躺好以後，我就不動了。</span><span>假裝沒有醒。</span></p>
     </div>
     <div class="player" data-song="love" role="group" hidden></div>
-    <noscript><p>〈愛不愛我你決定〉，示範曲</p><audio controls preload="none" src="song-love-0102.m4a"></audio></noscript>
+    <noscript><p>〈愛不愛我你決定〉，示範曲</p><audio controls preload="none" src="song-love-0102-full.m4a"></audio></noscript>
   </article></section>
 
   <section class="yours"><div class="w">
@@ -364,7 +364,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
       <p><span>上個月我又回去了一次。門口只剩一條毯子。</span><span>我停好車，沒有熄火。</span><span>我想讓車聲，再響一下。</span></p>
     </div>
     <div class="player" data-song="home" role="group" hidden></div>
-    <noscript><audio controls preload="none" src="song-home.m4a"></audio></noscript>
+    <noscript><audio controls preload="none" src="song-home-full.m4a"></audio></noscript>
   </article></section>
   </template>
 
@@ -505,7 +505,7 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 28px}
 </script>
 <script>
 /* ▼▼▼ 旁白＋配樂：已經混成一個 mp3。換旁白就換檔名 ▼▼▼ */
-var VOICE = 'voice-mix-0102.mp3';  // 留空＝整顆按鈕不顯示
+var VOICE = 'voice-mix-0103.mp3';  // 留空＝整顆按鈕不顯示
 /* ▲▲▲ 一個原生 <audio>，點下去當場 play()，中間不等別的檔。跟求婚、婚禮頁同一種做法 ▲▲▲ */
 (function(){
   var box=document.getElementById('voice');if(!box||!VOICE||!window.Audio)return;
@@ -541,10 +541,10 @@ var VOICE = 'voice-mix-0102.mp3';  // 留空＝整顆按鈕不顯示
    cover 圓標上的圖（正方形）；link／say 下面那行小字的連結和字，沒有就不寫 */
 var SONGS = {
   /* home 現在沒有放在頁面上，配收起來的 template#eleven-later */
-  home: {title:'你還在老家', by:'示範曲', src:'song-home.m4a?v=2', len:83.7, cover:'label-home.svg', lyrics:'song-home.json?v=2'},
-  back: {title:'我回來了', by:'示範曲', src:'song-back.m4a?v=2', len:79.0, cover:'label-back.svg', lyrics:'song-back.json?v=2'},
-  love: {title:'愛不愛我你決定', by:'示範曲', src:'song-love-0102.m4a', len:69.2, cover:'label-love.svg', lyrics:'song-love.json?v=1'},
-  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou.m4a?v=3', len:191.3, cover:'cover.jpg',
+  home: {title:'你還在老家', by:'示範曲', src:'song-home-full.m4a', len:83.7, cover:'label-home.svg', lyrics:'song-home.json?v=2'},
+  back: {title:'我回來了', by:'示範曲', src:'song-back-full.m4a', len:79.0, cover:'label-back.svg', lyrics:'song-back.json?v=2'},
+  love: {title:'愛不愛我你決定', by:'示範曲', src:'song-love-0102-full.m4a', len:69.2, cover:'label-love.svg', lyrics:'song-love.json?v=1'},
+  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou-full.m4a', len:191.3, cover:'cover.jpg',
    link:'https://music.mralleys.com/gougou/', say:'也可以到各平台聽〈狗勾gogo〉'}
 };
 /* ▲▲▲ 只改上面。音檔按了播放才下載 ▲▲▲ */
