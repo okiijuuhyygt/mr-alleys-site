@@ -6,7 +6,7 @@ series_key: se08
 date: 2026-08-29
 keywords: [一首歌 兩個版本 怎麼改, demo A版 B版 差在哪, 編曲 版本 差異, type beat 雙版本, 華語 R&B demo]
 tags: [Mr.Alleys, 編曲, demo, type beat, R&B, 寫歌]
-assets: []
+assets: [ins-store-008-fig-cut.jpg, ins-store-008-fig-peak.jpg]
 cover: ins-store-008-cover-s1.jpg
 description: 先講答案：一首歌要做兩個版本，真正該動的只有三件事，長度、編曲密度、情緒的出口擺在哪一段。只換個音色、換一輪 preset（效果器的預設參數）那種微調，聽的人根本分不出來，那只是把同一個版本存成兩個檔名而已。
 layout: column
@@ -29,6 +29,8 @@ layout: column
 
 這裡最容易犯的錯是等比例縮，每段都剪一點，結果整首歌變得很趕又講不清楚。
 
+<figure><img class="dg" src="/blog/assets/ins-store-008-fig-cut.jpg" width="800" height="620" loading="lazy" decoding="async" alt="剪短版的兩種做法（示意）：每段都剪一點，整首會很趕又講不清楚；整段拿掉（砍前奏、砍間奏、第二段主歌對半切），留下來的段落一秒不動"></figure>
+
 我的做法是**整段拿掉，留下來的段落一秒不動**。判斷該砍哪一段很簡單，先問這段拿掉之後故事還完整嗎，完整就砍，不完整就換下一段試。
 
 ## 密度：自己哼一遍就知道該給誰用
@@ -48,6 +50,8 @@ layout: column
 **每個版本都要指定一個最高點，然後其他地方全部替它讓路**。
 
 兩個版本可以指定不同的位置，一版讓最後一次副歌炸開，一版反過來，最後一段收得比誰都輕，把力氣壓在第二次副歌。
+
+<figure><img class="dg" src="/blog/assets/ins-store-008-fig-peak.jpg" width="800" height="680" loading="lazy" decoding="async" alt="兩個版本的情緒起伏（示意）：一版把最高點放在最後一次副歌炸開；另一版把力氣壓在第二次副歌，最後一段收得比誰都輕"></figure>
 
 同一份和弦、同一條旋律，**出口換位置，聽起來會像兩首歌**。
 

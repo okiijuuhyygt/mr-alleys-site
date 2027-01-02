@@ -6,7 +6,7 @@ series_key: se08
 date: 2026-08-22
 keywords: [華語 R&B 編曲, R&B 抒情 怎麼編, 編曲 留白, 和弦 延伸音, R&B type beat]
 tags: [Mr.Alleys, R&B, type beat, 編曲, 伴奏, 寫歌]
-assets: []
+assets: [ins-store-007-fig-drum.jpg]
 cover: ins-store-007-cover-s1.jpg
 description: 先講答案：華語 R&B 抒情跟一般流行抒情的差別，大半落在三個地方，鼓刻意留空、和弦掛上會咬人的延伸音、人聲擺得比伴奏近很多。速度可以一樣慢，情緒可以一樣重，這三個動作決定了它聽起來往哪邊倒。下面拆開講怎麼做、怎麼判斷，
 layout: column
@@ -30,6 +30,8 @@ layout: column
 **R&B 的鼓幾乎都在該打的地方不打**。
 
 大鼓踩得零散，小鼓落在第二、四拍但故意晚一點點到（laid-back，把整首歌拖出一種懶懶的重心），hi-hat 偶爾切成細碎的三連音當裝飾，然後大片留白。
+
+<figure><img class="dg" src="/blog/assets/ins-store-007-fig-drum.jpg" width="800" height="730" loading="lazy" decoding="async" alt="鼓的格子對照（示意）：流行抒情每一拍都踩滿；R&amp;B 抒情大鼓踩得零散、中間大片留白，小鼓落在第二、四拍但故意晚一點點到"></figure>
 
 我自己編這類東西的順序是，**先把鼓寫到「聽起來有點太少」的程度，再回頭補**。
 

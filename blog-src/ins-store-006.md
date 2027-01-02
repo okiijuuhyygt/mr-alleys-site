@@ -6,7 +6,7 @@ series_key: se08
 date: 2026-08-15
 keywords: [chill pop 編曲, 夏天的歌 怎麼編, type beat 挑選, BPM 抓多少, 夏日 pop demo]
 tags: [Mr.Alleys, chill pop, type beat, 編曲, 伴奏, 寫歌]
-assets: []
+assets: [ins-store-006-fig-bpm.jpg]
 cover: ins-store-006-cover-s1.jpg
 description: 先講答案：一首歌聽起來像夏天，關鍵是幾個編曲上的小動作，速度壓在走路的節奏、鼓打得鬆、和弦帶一點漂浮的延伸音、高頻留一層亮亮的空氣感。歌詞裡有沒有出現海，反而是最後才輪到的事。這篇把這幾個動作拆開講，順便講一條我自己做的
 layout: column
@@ -20,6 +20,8 @@ layout: column
 ## 判斷一首歌有沒有夏天感，先聽這四件事
 
 **速度**。這類東西我通常放在 BPM 90 到 110 之間，大概是傍晚在海堤上散步的腳步。太快變成派對，太慢會掉進深夜。
+
+<figure><img class="dg" src="/blog/assets/ins-store-006-fig-bpm.jpg" width="800" height="400" loading="lazy" decoding="async" alt="速度的位置：BPM 90 到 110 之間是傍晚在海堤上散步的腳步，太慢會掉進深夜，太快變成派對"></figure>
 
 **鼓夠不夠鬆**。大鼓不要踩滿，小鼓改用鼓刷或敲鼓框的聲音，hi-hat（那個一直在旁邊「嘶嘶」的小鈸）音量壓低一點。鼓一鬆，整首歌就會有那種「反正也不趕時間」的姿態。
 
