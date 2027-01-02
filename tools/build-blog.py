@@ -242,7 +242,7 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 # 退回舊樣子：把 SKIN 改成空字串（SKIN = ''），重跑這支。後台 /blog/admin/、/blog/edit/ 不經過這裡，不受影響。
 # 皮膚原稿與組法：workspace/drafts/20270102-官網換皮/工具-專欄/（組專欄.py）；css 或字型檔改了，SKIN_V 要一起改。
 # 字：專欄一律黑體，不載手寫字、不載補字的 js（耗耗 2027-01-02 09:12／09:18 定；手寫字只給官網其他頁面）。
-SKIN_V = '20270102e'
+SKIN_V = '20270102q'
 SKIN = f'''<link rel="stylesheet" href="/css/skin-blog.css?v={SKIN_V}">
 '''
 def head(title, desc, url, extra='', image=None):
