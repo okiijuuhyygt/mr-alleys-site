@@ -32,6 +32,7 @@
  .skc .sks-fig .f{animation:skc-boil .78s step-end infinite}
  .skc .sks-fig .f2{animation-delay:-.52s}
  .skc .sks-fig .f3{animation-delay:-.26s}
+ @supports(-webkit-touch-callout:none){.skc .sks-fig .f{animation:none;visibility:hidden}.skc .sks-fig .f.f1{visibility:visible}} /* iPhone 真機輪播會漏畫，固定第一張 */
  .skc .sks-fig .tail{transform-box:fill-box;transform-origin:100% 80%;animation:skc-wag 2.6s steps(4,jump-none) infinite}
  .skc .sk-off *{animation-play-state:paused!important}
 }

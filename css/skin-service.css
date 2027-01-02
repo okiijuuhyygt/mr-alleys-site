@@ -96,6 +96,7 @@
  .sks .sks-fig .f{animation:sks-boil .78s step-end infinite}
  .sks .sks-fig .f2{animation-delay:-.52s}
  .sks .sks-fig .f3{animation-delay:-.26s}
+ @supports(-webkit-touch-callout:none){.sks .sks-fig .f{animation:none;visibility:hidden}.sks .sks-fig .f.f1{visibility:visible}} /* iPhone 真機輪播會漏畫，固定第一張 */
  .sks .sks-fig .tail{transform-box:fill-box;transform-origin:100% 80%;animation:sks-wag 2.6s steps(4,jump-none) infinite}
  .sks .sks-fig .steam{animation:sks-steam 3s steps(7,jump-none) infinite}
  .sks .sks-fig .reel{transform-box:fill-box;transform-origin:center;animation:sks-spin 6s steps(12) infinite}
