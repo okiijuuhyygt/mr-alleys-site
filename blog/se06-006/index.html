@@ -42,6 +42,7 @@
 <h3>我自己的處理順序</h3>
 <p>簡單版是這樣：</p>
 <p><strong>先用 Gain 把峰值降到 -10dBFS 以下</strong>（留出空間，避免一進來就壓爆），</p>
+<figure><img class="dg" src="/blog/assets/se06-006-fig-brick.jpg" width="800" height="660" loading="lazy" decoding="async" alt="波形（示意）：被壓死的檔案整條波形幾乎是一塊實心的磚頭、起伏很小；第一步先用 Gain 把峰值降到 −10dBFS 以下，留出空間"></figure>
 <p>接一個多頻段壓縮器（Pro-MB 這類，對各頻段重新做動態，把硬邦邦的母帶鬆開），</p>
 <p>再用 EQ（Pro-Q 這類）修頻率，最後才視需要補一顆 limiter（限制器）把音量拉回商業水準。</p>
 <p>懶得自己弄的話，<strong>線上也有免費工具</strong>像 sunomaster、eMastered 可以先過一輪。</p>
