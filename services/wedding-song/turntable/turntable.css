@@ -3,11 +3,11 @@
 .player .art{position:relative}
 .player .art svg{display:block;width:100%;height:auto}
 .player .art::after{content:"";position:absolute;pointer-events:none;background:var(--grain,none) 0 0/224px;opacity:.82}
-.player h3{font-family:var(--display,inherit);font-weight:400;line-height:1.5;margin:0}
+.player h3{font-family:var(--display,inherit);font-weight:var(--heavy,800);letter-spacing:.015em;line-height:1.45;margin:0;color:var(--title,var(--ink,#2b221e))}
 .player p{margin:0}
 .player .sub{font-size:14.5px;line-height:1.8;margin-top:12px;color:var(--soft,#58483b)}
 .player .f2,.player .f3{visibility:hidden}
-.player .voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:var(--ink,#2b221e);font:400 19px/1.4 var(--display,inherit);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.player .voice{display:flex;align-items:center;gap:10px;width:max-content;min-height:48px;padding:4px 10px 4px 4px;border:0;background:none;color:var(--ink,#2b221e);font:700 17.5px/1.4 var(--display,inherit);font-synthesis:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .player .voice svg{width:40px;height:40px;flex:none;overflow:visible}
 .player .voice:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
 .player .voice:focus-visible{outline:3px solid var(--red,#c14a33);outline-offset:3px}
@@ -16,9 +16,10 @@
 .player .deck{cursor:pointer;-webkit-tap-highlight-color:transparent;filter:saturate(.86)}
 .player .deck::after{inset:5% 4%;border-radius:4%/6%}
 .disc{transform-origin:236px 222px}
-.arm{transform-origin:512px 104px;transform:rotate(var(--arm,24deg));transition:transform .8s steps(9)}
+.arm{transform-origin:512px 104px;transform:rotate(var(--arm,24deg));transition:transform .5s steps(8)}
+.player.on .arm{transition:transform .24s steps(6)} /* 針：按下去就落，不讓人等 */
 .label{filter:saturate(.75) sepia(.2)}
-.player h3{font-size:clamp(25px,2.5vw,31px)}
+.player h3{font-size:clamp(22px,2.2vw,27px)}
 .player .by{color:var(--soft);font-size:15.5px;line-height:1.7}
 .player .voice{margin-left:-4px}
 .player .ctl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 20px;margin-top:14px}
@@ -46,20 +47,13 @@
 .seek{margin:10px -4px 0}
 .time{display:flex;justify-content:space-between;font-size:14.5px;line-height:1.5;color:var(--soft);font-variant-numeric:tabular-nums}
 
-/* 歌詞：一次看得到五句，唱到的那句亮。框裡可以自己滑，按鈕打開看整份 */
-.lrc{margin-top:18px}
-.lrc .win{position:relative;height:212px;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 46px),transparent);mask-image:linear-gradient(transparent,#000 34px,#000 calc(100% - 46px),transparent)}
-.lrc .win::-webkit-scrollbar{display:none}
-.lrc .win:focus-visible{outline:3px solid var(--red,#c14a33);outline-offset:2px}
-.lrc ol{list-style:none;margin:0;padding:24px 0 40px}
-.lrc li{font:400 20px/1.5 var(--display,inherit);font-synthesis:none;padding:4px 0;color:var(--ink,#2b221e);transition:opacity .45s,color .45s}
-.lrc li.gap{margin-top:20px}
-.lrc.live li{opacity:.72}
-.player.on .lrc.live li{opacity:.4}
-.player .lrc.live li.now{opacity:1;color:#a33a26}
-.lrc.open .win{height:auto;overflow:visible;-webkit-mask-image:none;mask-image:none}
-.lrc.open ol{padding:6px 0 8px}
-.player .lrc .voice{margin-left:-4px;font-size:17px}
+/* 歌詞：固定三行高，中間是現在唱的那一句，上下句淡淡的，沒在播就只留一句。
+   不能捲、不接手指（pointer-events），手指從上面滑過去就是整頁在捲。要做成可以滑的之前先想清楚：耗耗 2027-01-03 就是嫌會滑到歌詞 */
+.lrc{--row:35px;--n:0;height:calc(var(--row)*3);margin-top:8px;overflow:hidden;overflow:clip;pointer-events:none;-webkit-user-select:none;user-select:none}
+.lrc ol{list-style:none;margin:0;padding:0;transform:translateY(calc((1 - var(--n))*var(--row)));transition:transform .4s cubic-bezier(.3,0,.2,1)}
+.lrc li{height:var(--row);line-height:var(--row);font-size:17px;white-space:nowrap;color:var(--ink,#2b221e);opacity:0;transform-origin:0 50%;transition:opacity .35s,color .35s,transform .35s}
+.lrc .soon,.player.on .lrc .near{opacity:.42}
+.lrc .now{opacity:1;color:#a33a26;font-weight:700;transform:scale(1.14)}
 
 @media(max-width:760px){
  .player{grid-template-columns:minmax(0,1fr)}
