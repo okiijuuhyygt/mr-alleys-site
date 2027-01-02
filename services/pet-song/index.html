@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&amp;display=swap"></noscript>
-<link rel="stylesheet" href="turntable/turntable.css?v=2">
+<link rel="stylesheet" href="turntable/turntable.css?v=3">
 <style>
 /* 這頁用到的字抽成小檔（同一套字型），手機不用下載 1MB 以上。
    之後改文案有新字時，瀏覽器會自動從上面的 Google 字型補那幾個字，不用重做小檔。 */
@@ -361,7 +361,7 @@ section{padding-block:clamp(64px,8vw,116px)}
       <p class="rest"><span>別想太多。</span></p>
     </div>
     <div class="player" data-song="gougou" role="group" hidden></div>
-    <noscript><p>〈狗勾gogo〉，陳則皞、jiMMY CHYN</p><audio controls preload="none" src="gougou-full.m4a"></audio></noscript>
+    <noscript><p>〈狗勾gogo〉，陳則皞、jiMMY CHYN</p><audio controls preload="none" src="gougou-trim.m4a"></audio></noscript>
   </article></section>
 
   <section class="story s2"><article class="w">
@@ -388,7 +388,7 @@ section{padding-block:clamp(64px,8vw,116px)}
       <p class="rest"><span>紙箱現在還在客廳。</span><span>睡覺的時候，我會把棉被的邊邊掀開一點。</span><span>躺好以後，我就不動了。</span><span>假裝沒有醒。</span></p>
     </div>
     <div class="player" data-song="love" role="group" hidden></div>
-    <noscript><p>〈愛不愛我你決定〉，示範曲</p><audio controls preload="none" src="song-love-0102-full.m4a"></audio></noscript>
+    <noscript><p>〈愛不愛我你決定〉，示範曲</p><audio controls preload="none" src="song-love-0102-trim.m4a"></audio></noscript>
   </article></section>
 
   <section class="yours"><div class="w">
@@ -590,13 +590,13 @@ var SONGS = {
   /* home 現在沒有放在頁面上，配收起來的 template#eleven-later */
   home: {title:'你還在老家', by:'示範曲', src:'song-home-full.m4a', len:83.7, cover:'label-home.svg', lyrics:'song-home.json?v=2'},
   back: {title:'我回來了', by:'示範曲', src:'song-back-full.m4a', len:79.0, cover:'label-back.svg', lyrics:'song-back.json?v=3'},
-  love: {title:'愛不愛我你決定', by:'示範曲', src:'song-love-0102-full.m4a', len:69.2, head:.54, cover:'label-love.svg', lyrics:'song-love.json?v=2'},
-  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou-full.m4a', len:191.3, head:.72, cover:'cover.jpg',
+  love: {title:'愛不愛我你決定', by:'示範曲', src:'song-love-0102-trim.m4a', len:68.6, cover:'label-love.svg', lyrics:'song-love-trim.json'},
+  gougou: {title:'狗勾gogo', by:'陳則皞、jiMMY CHYN', src:'gougou-trim.m4a', len:190.6, cover:'cover.jpg',
    link:'https://music.mralleys.com/gougou/', say:'也可以到各平台聽〈狗勾gogo〉'}
 };
-/* ▲▲▲ 只改上面。head＝音檔開頭沒聲音的秒數，按播放直接從那裡開始。唱盤滑進畫面才先載一段，按下去馬上有聲音 ▲▲▲ */
+/* ▲▲▲ 只改上面。音檔開頭沒聲音的部分要先剪掉，不要叫播放器跳過去：iPhone 會卡住不出聲 ▲▲▲ */
 </script>
-<script src="turntable/turntable.js?v=2"></script>
+<script src="turntable/turntable.js?v=3"></script>
 <!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>

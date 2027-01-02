@@ -1,11 +1,11 @@
 /* 手繪唱盤（寫成共用的，別頁要用就把 turntable/ 兩個檔搬過去）。改了這個檔或 turntable.css，每一頁引用的 ?v= 都要加一。
    頁面上要有：
-     <link rel="stylesheet" href="turntable/turntable.css?v=2">
+     <link rel="stylesheet" href="turntable/turntable.css?v=3">
      <div class="player" data-song="home" role="group" hidden></div>      要幾個放幾個，同一時間只會播一首
-     <script>var SONGS={home:{title:'歌名', by:'小字', src:'song.m4a?v=1', len:83.6, head:0, cover:'圓標圖.svg', lyrics:'song.json?v=1', link:'', say:''}}</script>
-     <script src="turntable/turntable.js?v=2"></script>                 放在上面那些的後面
-   src／len 必填，其他沒有就不寫。head＝音檔開頭有幾秒是沒聲音的，按播放直接從那裡開始，不讓人等。
-  音檔用 scripts/網頁版音檔.py 轉，歌詞時間軸用 scripts/歌詞對時.py 產生。
+     <script>var SONGS={home:{title:'歌名', by:'小字', src:'song.m4a?v=1', len:83.6, cover:'圓標圖.svg', lyrics:'song.json?v=1', link:'', say:''}}</script>
+     <script src="turntable/turntable.js?v=3"></script>                 放在上面那些的後面
+   src／len 必填，其他沒有就不寫。開頭沒聲音的部分直接從音檔剪掉：iPhone 在放出聲音以前不能指定秒數，會卡在 0:00。
+  歌詞時間軸用 scripts/歌詞對時.py 產生。
    data-fallback="某個元素的 id"：音檔放不出來時收起唱盤、露出那個元素。
    頁面自己的旁白：開始說話前把所有 <audio> pause()；聽 document 的 play 事件（capture）就知道唱盤開始放了。 */
 (function(){
@@ -22,12 +22,14 @@ function turntable(box,song){
   var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('clipPath').id=id;$('.label').setAttribute('clip-path','url(#'+id+')');
   if(!au.canPlayType||!au.canPlayType('audio/mp4'))return;
-  var HEAD=song.head||0,at=HEAD,ready=false,drag=false,down=false,OPEN=38.5,CLOSE=54; /* at：現在第幾秒；down：按過播放、針在唱片上；唱臂外圈、內圈的角度 */
+  var at=0,ready=false,drag=false,down=false,OPEN=38.5,CLOSE=54; /* at：現在第幾秒；down：按過播放、針在唱片上；唱臂外圈、內圈的角度 */
   var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  /* want：人要它放；live：這次載入真的出過聲；goal：等出聲才跳過去的秒數；ran：這次按下後走過沒；tries：自動重來幾次；idle／all：停著不動多久；last：上一次看到的秒數 */
+  var want=false,live=false,goal=0,ran=false,tries=0,idle=0,all=0,last=0,beat=0,run=0,still=0,stuck=false;
   var FADE=120,k=0,pend=true,timer=0,off=false; /* 淡入毫秒，只是不要有「啪」一聲，短到聽起來是按下就有；k：淡入到哪裡 0–1；off：靜音 */
 
   /* iPhone 不准網頁改音量，就直接放，不接 Web Audio：接了要多等它醒來，按下去才不會立刻有聲音 */
-  function level(){au.muted=off;if(!IOS)au.volume=Math.pow(vol.value/100,2)*k}
+  function level(){au.muted=off||goal>0;if(!IOS)au.volume=Math.pow(vol.value/100,2)*k}
   function hush(){clearInterval(timer);k=0;pend=true;level()}
   function rise(){
     if(!pend||au.paused||au.seeking)return;
@@ -46,9 +48,30 @@ function turntable(box,song){
     arm.style.setProperty('--arm',(down?Math.round((OPEN+(CLOSE-OPEN)*p)*2)/2:24)+'deg'); /* 半度一格，針落下的動作才不會一直被打斷 */
   }
   function look(){
-    var on=!au.paused;box.classList.toggle('on',on);if(!on)box.classList.remove('spin');
-    clearInterval(tick);if(on)tick=setInterval(function(){if(ready&&!drag&&!au.seeking)sing(au.currentTime)},100); /* timeupdate 一秒才四次，歌詞另外算 */
+    box.classList.toggle('on',want);if(!want)box.classList.remove('spin');
+    clearInterval(tick);if(want){beat=performance.now();tick=setInterval(watch,100)}
   }
+  /* 每 0.1 秒看一次秒數有沒有真的在走（timeupdate 一秒才四次，歌詞也靠這裡）。
+     有走唱片才轉。按下 1.5 秒還沒走就重新載入再放一次，還是不行就回到「播放」，不假裝在放。
+     資料還在進來、只是網路慢，多等一下；放到一半斷斷續續也多等一下 */
+  function watch(){
+    var n=performance.now(),d=Math.min(n-beat,300),t=au.currentTime;beat=n;
+    if(au.paused){if(!au.ended){want=false;look()}return}
+    if(!au.seeking&&t>last&&ready){
+      last=t;idle=all=still=0;
+      if(!live){live=true;if(goal>0){au.currentTime=goal;return}}
+      if(goal>0){if(t<goal-1)return;goal=0;level()}
+      ran=true;if((run+=d)>3000)tries=0;box.classList.add('spin');rise();if(!drag)sing(t);return;
+    }
+    var q=au.seeking||au.readyState>2;if(q!==stuck){stuck=q;idle=0} /* stuck：有資料卻不動。跟等網路分開計時，資料剛到才不會馬上被當成卡住 */
+    last=t;idle+=d;all+=d;if(++still>3)box.classList.remove('spin');
+    if(ran?idle>5000:tries?(stuck?idle>3000:idle>10000||all>15000):stuck?idle>1500:idle>1500||all>4000)tries?giveUp():again();
+  }
+  function fresh(){ready=live=ran=false;run=0;goal=at>.3?at:0;last=idle=all=0;hush();au.src=song.src}
+  function start(){var p=au.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name==='NotAllowedError')giveUp()})} /* 其他放不出來的原因看 error 事件和 watch */
+  function again(){tries++;run=0;box.classList.remove('spin');fresh();start()}
+  function giveUp(){want=false;down=at>.3;drop();look();draw(at)}
+  function drop(){ready=live=false;au.pause();au.removeAttribute('src');au.preload='none';au.load()} /* 丟掉壞的，下次按會從頭抓 */
 
   /* 歌詞：只看得到現在唱的那一句，上下句淡淡的。自己會換，不能滑，也不接手指（CSS 的 pointer-events），滑過去就是整頁在捲。
      時間軸跟音檔放在一起：{end, lines:[{t, text, gap}]}，t＝這句開口的秒數。沒有可靠對時的歌就不要寫 lyrics */
@@ -70,7 +93,7 @@ function turntable(box,song){
     }).catch(function(){lrc.hidden=true}); /* 讀不到就沒有歌詞，歌照放 */
   }
   /* 切到背景再回來、暫停：照音檔現在的秒數重對一次 */
-  function sync(){if(ready&&!drag&&!au.seeking&&au.getAttribute('src')){at=au.currentTime;draw(at)}}
+  function sync(){if(ready&&!drag&&!goal&&!au.seeking&&!au.ended&&au.getAttribute('src')){at=au.currentTime;draw(at)}}
   document.addEventListener('visibilitychange',function(){if(!document.hidden)sync()});
 
   function put(){
@@ -80,38 +103,44 @@ function turntable(box,song){
     out.parentNode.hidden=!song.link;if(song.link){out.href=song.link;out.textContent=song.say}
     look();draw(at);
   }
-  /* 先載好，按下去才會馬上有聲音，又不浪費流量：
-     快滑到了只讀檔頭；在唱盤前停半秒，才把針對到開頭。這時還不夠馬上播的瀏覽器（iPhone）才多載，夠的（Chrome）就不載。省流量模式只讀檔頭 */
+  /* 快滑到了先讀檔頭。在唱盤前停半秒，電腦才再多載一點；iPhone 不先載，也不在出聲以前碰 currentTime，免得卡死。省流量模式只讀檔頭 */
   var warm=0;
   function head(){if(!au.getAttribute('src')){ready=false;au.preload='metadata';au.src=song.src}}
   function near(){
-    if(down||!au.getAttribute('src'))return;
+    if(IOS||want||!au.getAttribute('src'))return;
     if(!ready){warm=setTimeout(near,300);return}
     if(au.readyState<3&&!(navigator.connection||{}).saveData)au.preload='auto';
-    if(au.currentTime<HEAD)au.currentTime=HEAD;
   }
   function play(){
-    if(!au.getAttribute('src')){ready=false;au.src=song.src}
-    hush();down=true;if(ready&&au.currentTime<HEAD)au.currentTime=HEAD;var p=au.play();box.classList.add('on','spin'); /* 畫面不等聲音的事件，按下去針就落、唱片就轉 */
-    if(p&&p.catch)p.catch(function(){look()}); /* 放不出來的原因看 error 事件 */
-    draw(at);
+    want=down=true;tries=idle=all=0;ran=false;last=au.currentTime;
+    if(au.getAttribute('src'))hush();else fresh();
+    start();look();draw(at); /* 針先落；唱片等真的有聲音才轉 */
     if(navigator.mediaSession&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:song.title,artist:'巷弄故事館',artwork:song.cover?[{src:new URL(song.cover,location.href).href}]:[]});
   }
-  function toggle(){au.paused?play():au.pause()}
-  function jump(t){at=Math.max(HEAD,Math.min(t,len()-.2));if(ready){if(!au.paused)hush();au.currentTime=at}draw(at)}
+  function toggle(){if(want){want=false;au.pause();look()}else play()}
+  /* 還沒出過聲就先記著，出聲了才跳 */
+  function jump(t){
+    at=Math.max(0,Math.min(t,len()-.2));
+    if(live){if(want)hush();if(goal)goal=at;au.currentTime=at}else goal=at;
+    level();
+    draw(at);
+  }
 
-  au.addEventListener('loadedmetadata',function(){ready=true;if(down||at>HEAD)au.currentTime=at;draw(at)});
-  au.addEventListener('timeupdate',function(){if(!ready||drag||au.seeking)return;at=au.currentTime;draw(at)});
-  au.addEventListener('play',look);au.addEventListener('pause',function(){hush();look();sync()});
-  au.addEventListener('playing',function(){box.classList.add('spin');rise()});au.addEventListener('seeked',rise);
+  au.addEventListener('loadedmetadata',function(){ready=true;draw(at)});
+  au.addEventListener('progress',function(){if(!au.seeking&&au.readyState<3)idle=0}); /* 資料有在進來 */
+  au.addEventListener('timeupdate',function(){if(!ready||drag||goal||au.seeking||au.ended)return;at=au.currentTime;draw(at)});
+  au.addEventListener('play',function(){if(au.paused)return;if(!want){want=down=true;tries=idle=all=0;ran=false;last=au.currentTime}look()}); /* 鎖定畫面、耳機按的也算 */
+  au.addEventListener('pause',function(){if(!au.paused)return;hush();want=false;look();sync()});
+  au.addEventListener('playing',rise);
+  au.addEventListener('seeked',function(){if(goal){goal=0;level()}rise()});
   au.addEventListener('waiting',function(){box.classList.remove('spin')});
-  au.addEventListener('ended',function(){down=false;at=HEAD;au.currentTime=HEAD;look();draw(at)});
+  au.addEventListener('ended',function(){want=down=false;at=goal=0;look();draw(0)}); /* 不用自己倒回去，再按播放瀏覽器會從頭放 */
   au.addEventListener('error',function(){
     if(!au.getAttribute('src'))return;
-    au.removeAttribute('src');au.preload='none';au.load();look();
-    if(!down){ready=false;return} /* 還沒按，只是先載沒載到：不吵，按的時候會重新抓 */
-    if(ready){ready=false;draw(at);return} /* 放到一半斷線：停在原地，再按一次會重新抓 */
-    if(go){box.hidden=true;go.hidden=false}else{down=false;draw(at)}
+    if(!want){drop();return} /* 還沒按，只是先載沒載到：不吵，按的時候會重新抓 */
+    if(!tries){again();return}
+    var mid=at>.3;giveUp();
+    if(go&&!mid){box.hidden=true;go.hidden=false}
   });
 
   $('.play').addEventListener('click',toggle);$('.deck').addEventListener('click',toggle);
