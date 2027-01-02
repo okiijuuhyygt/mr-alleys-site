@@ -127,6 +127,10 @@ html .intro a{color:var(--red2)}
 html .feed{gap:26px;margin:0}
 html .card{position:relative;isolation:isolate;padding:22px 22px 18px;border:0;background:none;box-shadow:none}
 html .card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--sheet-img) 0 0/100% 100% no-repeat;filter:drop-shadow(4px 6px 0 rgba(43,29,18,.26))}
+/* 卡片上的封面小圖（400×210，捲到才載）：手機放最上面整張寬；電腦放右邊一小張 */
+html .card__thumb{display:block;margin:0 0 14px;border:2.5px solid var(--ink);border-radius:6px 4px 7px 5px/5px 7px 4px 6px;overflow:hidden;background:var(--old);aspect-ratio:400/210}
+html .card__thumb img{display:block;width:100%;height:auto}
+@media(min-width:600px){html .card:has(>.card__thumb){display:grid;grid-template-columns:minmax(0,1fr) 236px;column-gap:22px;align-items:start}html .card:has(>.card__thumb)>*{grid-column:1}html .card:has(>.card__thumb)>.card__more{justify-self:start}html .card:has(>.card__thumb)>.card__thumb{grid-column:2;grid-row:1/span 4;margin:6px 0 0}}
 html .card__meta{font-size:14px;line-height:1.6;color:var(--soft);margin:0 0 4px;align-items:baseline}
 html .card__series{font:700 13.5px/1.6 var(--text);letter-spacing:.06em;color:var(--red2)}
 html .card__title{font-size:clamp(20px,2.2vw,22px);line-height:1.5;text-wrap:balance;margin:0 0 8px}

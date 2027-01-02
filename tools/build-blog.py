@@ -242,7 +242,7 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 # 退回舊樣子：把 SKIN 改成空字串（SKIN = ''），重跑這支。後台 /blog/admin/、/blog/edit/ 不經過這裡，不受影響。
 # 皮膚原稿與組法：workspace/drafts/20270102-官網換皮/工具-專欄/（組專欄.py）；css 或字型檔改了，SKIN_V 要一起改。
 # 字：專欄一律黑體，不載手寫字、不載補字的 js（耗耗 2027-01-02 09:12／09:18 定；手寫字只給官網其他頁面）。
-SKIN_V = '20270102c'
+SKIN_V = '20270102d'
 SKIN = f'''<link rel="stylesheet" href="/css/skin-blog.css?v={SKIN_V}">
 '''
 def head(title, desc, url, extra='', image=None):
@@ -295,6 +295,9 @@ def article_page(p, prev, nxt):
         if os.path.exists(csrc):
             os.makedirs(f'{SITE}/blog/assets', exist_ok=True); shutil.copy2(csrc, f'{SITE}/blog/assets/{p["cover"]}')
             cover_url = f'{BASE}/blog/assets/{p["cover"]}'
+            ld['@graph'][0]['image'] = cover_url   # 2027-01-02：JSON-LD 的圖也指到這篇自己的封面（沒有封面的才用全站那張）
+            tsrc = csrc[:-4] + '-t.jpg'            # 目錄頁 /blog/ 用的小圖（400×210），scripts/covers/sketch_blog_cover.py --thumb 出的
+            if os.path.exists(tsrc): shutil.copy2(tsrc, f'{SITE}/blog/assets/{p["cover"][:-4]}-t.jpg')
     figs = ''
     for a in p['assets']:
         src = f'{SITE}/blog-src/assets/{a}'
@@ -367,8 +370,11 @@ def index_page(posts):
     cards = ''
     for p in newest[:N]:
         ex = p['desc'] if len(p['desc']) < 110 else p['desc'][:108].rstrip('，。、；：') + '…'
+        # 2027-01-02：卡片放封面小圖（寫死寬高不跳版、捲到才載）。只有手繪皮膚開著（SKIN 不是空的）而且小圖檔存在才放；/blog/all/ 不放。
+        tn = (p.get('cover') or '')[:-4] + '-t.jpg'
+        thumb = f'<a class="card__thumb" href="/blog/{p["id"]}/" tabindex="-1" aria-hidden="true"><img src="/blog/assets/{tn}" width="400" height="210" loading="lazy" decoding="async" alt=""></a>\n' if SKIN and p.get('cover') and os.path.exists(f'{SITE}/blog-src/assets/{tn}') else ''
         cards += f'''<article class="card">
-  <div class="card__meta"><a class="card__series" href="/blog/all/#{p["pref"]}">{html.escape(p["series"])}</a><span class="card__date">{p["date"]}</span></div>
+{thumb}  <div class="card__meta"><a class="card__series" href="/blog/all/#{p["pref"]}">{html.escape(p["series"])}</a><span class="card__date">{p["date"]}</span></div>
   <h2 class="card__title"><a href="/blog/{p["id"]}/">{html.escape(p["title"])}</a></h2>
   <p class="card__ex">{html.escape(ex)}</p>
   <a class="card__more" href="/blog/{p["id"]}/">繼續閱讀 →</a>
