@@ -260,7 +260,7 @@ def head(title, desc, url, extra='', image=None):
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{image or (BASE + "/assets/og-image-v8.jpg?v=20261030")}">
+<meta property="og:image" content="{image or (BASE + "/assets/og-sketch-20270102.jpg?v=20270102a")}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon-sketch.png?v=20270102a">
@@ -285,7 +285,7 @@ def article_page(p, prev, nxt):
     author = {"@type":"Person","@id":p['author_id'],"name":"陳則皞","url":p['author_id'].split('#')[0]} if p['author_id'] else {"@type":"Person","name":"陳則皞","url":BASE+"/"}
     ld = {"@context":"https://schema.org","@graph":[
         {"@type":"Article","@id":url+"#article","headline":p['title'],"description":p['desc'],"inLanguage":"zh-Hant","datePublished":p['date'],"dateModified":p['updated'] or p['date'],"mainEntityOfPage":{"@type":"WebPage","@id":url},"keywords":", ".join(p['keywords']+p['tags']),"articleSection":p['series'],
-         "author":author,"publisher":{"@type":"Organization","name":"巷弄故事館 Mr.Alleys","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/apple-touch-icon.png"}},"image":BASE+"/assets/og-image-v8.jpg"},
+         "author":author,"publisher":{"@type":"Organization","name":"巷弄故事館 Mr.Alleys","url":BASE+"/","logo":{"@type":"ImageObject","url":BASE+"/apple-touch-icon.png"}},"image":BASE+"/assets/og-sketch-20270102.jpg"},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"巷弄故事館","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"音樂製作專欄","item":BASE+"/blog/"},{"@type":"ListItem","position":3,"name":p['title'],"item":url}]}]}
     if p['faq']:
         ld['@graph'].append({"@type":"FAQPage","@id":url+"#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in p['faq']]})
