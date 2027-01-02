@@ -238,6 +238,14 @@ figure{margin:18px 0}figure img{max-width:100%;border:2px solid var(--paper-edge
 .chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
 '''
+# 2027-01-02 耗耗：整站換手繪皮膚。專欄的舊樣式（blog.css、blog-column.css）照載、一行沒動，後面多載這一段蓋外觀。
+# 退回舊樣子：把 SKIN 改成空字串（SKIN = ''），重跑這支。後台 /blog/admin/、/blog/edit/ 不經過這裡，不受影響。
+# 皮膚原稿與組法：workspace/drafts/20270102-官網換皮/工具-專欄/（組專欄.py）；css 或字型檔改了，SKIN_V 要一起改。
+SKIN_V = '20270102a'
+SKIN = f'''<link rel="preload" as="font" type="font/woff2" href="/assets/sketch/fonts/blog-marker-a.woff2?v={SKIN_V}" crossorigin>
+<link rel="stylesheet" href="/css/skin-blog.css?v={SKIN_V}">
+<script src="/js/skin-blog.js?v={SKIN_V}" defer></script>
+'''
 def head(title, desc, url, extra='', image=None):
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant">
@@ -259,7 +267,7 @@ def head(title, desc, url, extra='', image=None):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
 <link rel="stylesheet" href="/css/blog.css?v=20261202k">
-{extra}</head>'''
+{extra}{SKIN}</head>'''
 # 2026-11-29 耗耗核可：文章頁也裝首頁同一段 GoatCounter（同帳號、path 用預設＝網址路徑）
 GC = '''<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
