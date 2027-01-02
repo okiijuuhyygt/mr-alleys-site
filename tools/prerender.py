@@ -230,11 +230,14 @@ def render_home(c):
             f'<button type="button" class="service-card reveal" data-service-id="{attr(svc.get("id"))}" aria-label="{attr(svc.get("title"))}">'
             f'<div class="service-card__head"><span class="service-card__code">{esc(svc.get("code") or "")}</span>'
             f'<span class="service-card__status {attr(cls)}">{esc(label)}</span></div>'
-            f'<h3 class="service-card__title">{esc(svc.get("title"))}</h3>'
+            '<h3 class="service-card__title">' + ''.join((f'<span class="nb">{esc(t)}</span>' if 1 < len(t) <= 6 else esc(t)) for t in re.split('([｜・])', str(svc.get('title') or ''))) + '</h3>'
             f'<p class="service-card__sub">{esc(svc.get("subtitle") or "")}</p>'
             f'<div class="service-card__foot"><span class="service-card__price"></span>'
             f'<span class="service-card__cta">{esc(svc.get("ctaLabel") or "→ 詳情")}</span></div></button>')
     doc = set_inner(doc, 'servicesGrid', '\n    ' + '\n    '.join(cards) + '\n  ')
+    # 三張卡下面那行「一對一寫歌課」：開關開著就把 hidden 拿掉（不跑 JS 的爬蟲也讀得到）；js/page-blocks.js 執行時同一邏輯
+    _line = str(((c.get('pageBlocks') or {}).get('home.courseLine') or {}).get('enabled')).lower() == 'true'
+    doc = set_attr(doc, 'homeCourseLine', 'hidden', None if _line else '')
 
     # process
     p = c.get('process', {})
@@ -307,9 +310,9 @@ def render_home(c):
 # 2026-11-24：線上影片課由 pageBlocks["courseOnline.enabled"] 總開關控制（預設關，跟 js/service-page.js 同一邏輯）。
 # 回台中打開總開關後重跑本支，這裡自動換回三種上法。
 COURSE_NAV_ON = ('<nav class="svc-others" aria-label="寫歌課"><div class="svc-others-label">寫歌課</div>'
-                 '<p class="svc-course-text">沒寫過歌也可以：初學者實體小班、線上影片課、一對一，三種上法。</p>'
-                 '<div class="svc-others-row"><a class="svc-other" href="/course-hub/">看寫歌課的三種上法 →</a></div></nav>')
-COURSE_NAV_OFF = COURSE_NAV_ON.replace('、線上影片課', '').replace('三種上法', '兩種上法')
+                 '<p class="svc-course-text">還沒有歌？想自己學寫，有一對一寫歌課。</p>'
+                 '<div class="svc-others-row"><a class="svc-other" href="/course/">一對一寫歌課 →</a></div></nav>')
+COURSE_NAV_OFF = COURSE_NAV_ON  # 2027-01-02 整站收斂：教學只剩一對一寫歌課，開關開或關都是同一行（js/service-page.js 同）
 COURSE_NAV = COURSE_NAV_OFF  # main() 依開關覆寫
 
 
@@ -358,7 +361,7 @@ def render_service(page, all_pages, services=()):
 
     doc = set_service_ld(doc, page, services)
     others = ''.join(f'<a class="svc-other" href="../{attr(p["slug"])}/">{esc(p["title"])}</a>'
-                     for p in all_pages if p['id'] != page['id'])
+                     for p in all_pages if p['id'] != page['id'] and not p.get('retired'))
     nav = f'<nav class="svc-others"><div class="svc-others-label">其他服務</div><div class="svc-others-row">{others}</div></nav>'
     doc = set_inner(doc, 'svcOthers', COURSE_NAV + nav)
     open(path, 'w', encoding='utf-8').write(doc)
@@ -373,9 +376,12 @@ def main():
     results = [render_home(c)]
     pages = c.get('servicePages') or []
     for p in pages:
+        if p.get('redirectTo'):
+            continue  # 整頁是轉址頁（2027-01-02 人聲修整 → 人聲製作），不重畫
         results.append(render_service(p, pages, (c.get('services') or []) + (c.get('servicesHidden') or [])))
     seo = c.get('seo') or {}
-    for key, rel in (('courseHub', 'course-hub/index.html'), ('course', 'course/index.html')):
+    # 2027-01-02：/course-hub/ 改成轉到 /course/ 的轉址頁，不再寫它的 head（seo.courseHub 資料留著）
+    for key, rel in (('course', 'course/index.html'),):
         if seo.get(key):
             results.append(render_head_only(rel, seo[key]))
     for path, n in results:

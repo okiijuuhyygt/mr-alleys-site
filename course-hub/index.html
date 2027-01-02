@@ -1,115 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="sks">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- 網頁標題（title）與 description 由 content.json 的 seo.courseHub 產生（後台「SEO」面板改；tools/prerender.py 寫入），直接改這裡會被蓋掉 -->
-<title>寫歌課總覽｜學寫歌、學作詞作曲：初學者小班・一對一｜巷弄故事館 MR. ALLEYS</title>
-<meta name="description" content="想學寫歌、學作詞作曲？巷弄故事館寫歌課有兩種上法：初學者實體小班、一對一。沒寫過歌從初階開始；已經寫過歌、想往進階走，一對一討論的都是你自己的歌。">
-<!-- 2026-11-26 耗耗：小班、一對一要讓 Google 搜得到 → 拿掉 noindex，加進 sitemap -->
-<link rel="canonical" href="https://mralleys.com/course-hub/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="巷弄故事館 · MR. ALLEYS">
-<meta property="og:title" content="寫歌課總覽｜兩種上法">
-<!-- 2026-11-24 線上影片課先收起來。原文：og:title「寫歌課總覽｜三種上法」；og:description「初學者實體小班、線上影片課（預購）、一對一。上課方式和能得到的回饋都不一樣，選一個適合你的。」；title／description 原文在 content.json 的 _hideOnlineBackup -->
-<meta property="og:description" content="初學者實體小班、一對一。上課方式和能得到的回饋都不一樣，選一個適合你的。">
-<meta property="og:url" content="https://mralleys.com/course-hub/">
-<meta property="og:image" content="https://mralleys.com/assets/og-hand-20270102.jpg?v=20270102a">
-<meta property="og:locale" content="zh_TW">
-<link rel="icon" href="/favicon-classic.png?v=20270102c">
-<link rel="apple-touch-icon" href="/apple-touch-icon-classic.png?v=20270102c">
-<link rel="stylesheet" href="../css/service-page.css?v=20261108a">
-<!-- crs-*、hub-* 元件跟線上課共用同一份 -->
-<link rel="stylesheet" href="../course-online/css/course-online.css?v=20261124a">
-<!-- SKS:head -->
-<!-- 2027-01-02 手繪皮膚：舊樣式（service-page.css、course.css／course-online.css）一行沒動、照樣載；皮膚檔載在它們後面。
-     退回舊樣子：拿掉下面兩行皮膚 <link>（開頭的手繪圖 .sks-fig 會自己藏起來）。這一段由 組課程頁.py 產生。 -->
-<style>.sks-fig{display:none}
-@font-face{font-family:"Sk Marker";src:url(/assets/sketch/svc/course-hub-marker.woff2?v=20270102c) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-hub-noto-400.woff2?v=20270102c) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-hub-noto-700.woff2?v=20270102c) format("woff2");font-weight:700;font-display:swap}</style>
-<link rel="preload" as="font" type="font/woff2" href="/assets/sketch/svc/course-hub-marker.woff2?v=20270102c" crossorigin>
-<link rel="stylesheet" href="/css/skin-service.css?v=20270102a">
-<link rel="stylesheet" href="/css/skin-course.css?v=20270102c">
-<meta name="theme-color" content="#efe3c9">
-<script>window.SKS_HAVE="、。「」・一七三上不中也事交人他以作你來信個們候元先免內兩其再分初別到功加務去可合同和品員哪問單器回在地堂填多失始學完定室家容寄實寫專對小屬工差己巷師帶幫幾店度弄式張影很後得想懂成我或手打找把捷接故敗整數料新方於易是時暫最會有服期東業樂樣次歌每沒法滿照片班理環當的目直看知碎確碼程稍種站第等節約給網線老者聊聽能自處表西觀解討詢試誤課調請論諮證譜讀買費資購起跟路身近送透這通速造連遇運過適選還都重量錄錯鎖鐘開間集零面音頁預題館饋首驗體點齊！（），／：；？｜"</script>
-<!-- /SKS:head -->
+<!-- 2027-01-02 整站收斂：這一頁改成轉址頁。原本的頁面在 git 歷史裡（這個 commit 的前一版），要還原就把那一版拿回來 -->
+<title>一對一寫歌課 · 巷弄故事館 MR. ALLEYS</title>
+<link rel="canonical" href="https://mralleys.com/course/">
+<meta http-equiv="refresh" content="0; url=/course/">
+<script>location.replace('/course/' + location.search + location.hash);</script>
 </head>
-<body data-page="course-hub">
-<div class="svc-wrap">
-  <a class="svc-back" href="/">← 回巷弄故事館</a>
-
-  <header class="svc-head">
-    <!-- SKS:fig --><div class="sks-fig sk-anim"><svg viewBox="0 0 800 440" role="img" aria-label="巷口一根木頭路牌，掛著幾塊指向不同方向的牌子，旁邊停著腳踏車，牆上的燈輕輕晃" preserveAspectRatio="xMidYMid slice"><g stroke-linecap="round" stroke-linejoin="round"><path d="M-9.3 -8.4l29.2-.7 29.4-.6 32.3 .9 30.1-1.1 30.2 .3 29 .2 30.7 .4 30.1-.8 33.2-.7 28.1-.6 31.4 1.2 29.9-.1 30.7-.7 29.5-.3 32.4-.1 28.3 2.6 32.4-.4 30.3-1.8 29.3 .9 29.6 1.3 32.1-1.1 29.1-1.9 31.7 2.9 29.2-.1 30.1-.2 32 0 29.1-.8 .9 29.2-1.1 32.6-.9 28.9 .9 33 1.1 28.9 0 30.9-.4 29.9 .9 32.9-1.2 29.2 .5 29.7-.6 33.4-1.4 30 .7 29.2 .6 31 1.3 32.3-30.3-.9-31.7 .8-29.3-.6-33.1-1.6-30-.2-30.4 1-29.2 .7-29.4 .7-30 .2-30.5-2.5-30.1-.3-30.6 1.1-30.8 1.4-32.8 0-29.6-1.4-28.5 .1-31.6 .9-29.6 .3-30.4-1.6-29.7-1-30.4 2.8-31.3-.8-32.2-2-29.5 1.1-29.3 2-31.4-3.1-31.1 1.6 2.9-30.6-2-30.3-.9-30.5 2.9-32.1-2.4-30.2 1.3-29.6-1.1-30.8 1.7-31.2-1.5-29.3 1.3-32.3-1.1-30.7 .4-29.9-.2-32.8-.6-30.2z" fill="#d9c39b"/><path d="M-9.8 351.5l31.3 1.4 29.4-.8 30.7 .4 29.9-1.6 30.8 2.1 30.5-1.8 29.7 1.3 29.8 .6 32.1-2 28.9 1.8 30.4-1.8 30.6 .7 30.7 .1 30.7 .7 29.7-1.4 30 .3 30.9 1 30.7-.5 29.6 1 31-1.7 31 1.3 28.9-.1 30.1-.3 32.4 1 28.2-.3 31.6-1 29.4 .5 .3 29-.2 30.8 .3 29.7 1.5 29.2-32 .9-30.1-.8-30.7-.2-29.3 .9-32 .8-30.1-.6-28.9-.7-30.7 .1-31 .4-29.9 .1-30.1 1.2-30.7-.7-31.3-.8-30.1-.1-29.3-.3-29.7 .4-31.4 1-31 .1-30.3-.2-28.9-1.2-32 1.6-29.7-1.9-30.7-.2-30.9 2-29-1.5-30.9 1.6-30.4-.2 .3-29.7 .3-31.3-.3-29.7z" fill="#b8ad9a"/><path d="M-9.8 403.3l59.6-1.5 57.6-2.4 60.2 2.4 56.6-3.5 59.2 .7 59.4 .8 56.8 .2 58.9-2.3 57.2-1.5 58.8 2.5 59.4-.7 57.2-1 58.6 .5 59.6 .1 1.8 53.4-58.9-1.8-60.8 1.2-59.1 1.5-56.2-3.2-58 2.2-61.2 .3-56.7-2.4-60.4-.4-56 1.1-58.7-1-60.8 3-57.9 .2-57.3-1.9-58.9-.3z" fill="#a79c89"/><path d="M-9.2 352.9l24.3-1 25.8 .8 25.4-.2 26.2-.4 24.9 1 27-2.2 26.2 .1 24.2 1.3 25.9 .2 24.8-.3 27.1-1.3 23.9 1.3 26.4 .5 26.2-1.4 25.8 .7 24.1-.9 26.1 0 26.7 1.5 25.5 0 24.3-.5 27.3-.9 23.9 1.4 26.3-.2 26.6-1.5 24.6 .2 26.6-.1 24.3 .5 25.5 1.2 27.6-1.9 25.5 2.3 25.3-1.5 25.8-.6" fill="none" stroke="#2b221e" stroke-width="3.4"/><path d="M-8.7 121.3l29.4-1.8 32.9 1.7 30.2-2.1 32 2 30.8-2.4 29.7 2.3 32.4-2.2 32.6 0-2.1 30.9 .7 29.6 .3 29-1.4 27.8 .4 27.8 1.9 29.8-.8 28.8 0 30.8-31-.8-31.7-1-32.1 1.2-30.6-1.7-31.4 0-29.9-.3-33.3 1.3-31.7-.3 2.2-29.8-.8-28.9 1.1-26.8-.7-29.9-.8-29.3 0-29.5-.8-29.6z" fill="#a9b3a6"/><path d="M240.9 118.9l-1.1 27.6-.1 25.6-.3 25.7 1.2 26.5-.3 23.5 .3 26.6-1.7 25.6 .9 26.9 .2 25.1M-9.1 119.7l23.6 1.2 26.1-.6 24.2-.1 24.1-.5 25.2 .6 26.8-1.1 24.1 .5 25.1-.2 24.9 1.1 24.1-1.2" fill="none" stroke="#2b221e" stroke-width="3"/><path d="M39.6 170.5l30.7-.8 29 0 30.4 .8 .8 26.5-1.1 26.4 1.1 26.2-31.1 .1-30 .9-28.8-.9 .1-25.9-.6-27.9z" fill="#f1e6cd"/><path d="M49.9 180l34.7 .1 35-.2 0 30.1 .4 30.4-35.3-.7-34.2-.1-.2-29.1z" fill="#7f96a0"/><path d="M40.9 171.1l28.5-1.4 31.6 .9 28.2-.4 .5 25.7 1.3 27.4-.3 25.8-30.9 .8-30.2-.7-29.2 1.4-1-27.1 .9-26.7zM50.9 180.7l23.2-1.6 22.8 2.1 23.7 0-1.5 29.4 2.1 28.9-24.5 .7-24.5-.4-23.2-.8 .6-29.1z" fill="none" stroke="#2b221e" stroke-width="2.6"/><path d="M84.5 180.2l.4 30.6 1.2 28.5" fill="none" stroke="#2b221e" stroke-width="2"/><path d="M598.9 89l31.6 1.2 33.4-1.4 31 1.9 29.7-.5 33 1.1 29.6-.6 31.8-1.8 1.7 31.5-1.3 27.3-.5 30.9 2.4 27-.8 29.2 .7 30.1-2.2 29.6 2.3 28.3-2.1 28-29.6 1.7-33.2 .2-30.1-1.7-32.3 1.7-30.5-1.1-30.9 .8-31.4-1.6-1.7-27.7-.7-30.7 .1-26.6 2.4-29.5-2.1-29.8 1.4-28.5-.9-28.5-.7-29.7z" fill="#a5b6bc"/><path d="M600.9 91l0 25.4-1.7 26 1 26.5 .8 25.1-1.8 25.9 .3 28 1.6 24.9-.9 25.9 .2 26-1.5 27.1M599.6 90.9l25.7-1.5 28.2-.6 25.2 1.5 27.3 .3 25.5 .2 26.5 .3 26.7-.8 25.7-1.4" fill="none" stroke="#2b221e" stroke-width="3"/><path d="M660.1 249.1l30.6 .3 28.8-.2 31.4-.1-1.8 35.6 .9 32.9-.3 34.3-30.7-.4-29.5 0-28.6 .4-1.5-33 1-34.4z" fill="#8a6244"/><path d="M659 249.7l30.4 0 29.6 1.3 30.7-1.3-.7 25.9 1.5 25.4-1.5 24.3 .4 25.8-30.5 .7-29.2 1-30.3-.8 .8-24.6-1.3-27.4 .6-24.5z" fill="none" stroke="#2b221e" stroke-width="2.8"/><path d="M740.2 306.2l-1.2 3-3 1.1-2.9-1-1.3-3.1 1.3-3.6 3.1-1.1 3 1.4z" fill="#f6ecd2" stroke="#2b221e" stroke-width="2"/><path d="M300.4 69.9l4.4-6.5 26-6.8 29.1-5.2 29.3-1.3 31.3-.7 29.6 1.2 25.3 1.6 24.9 4.2 20.3 5 21.6 6.2 19 4.9-.4 5.4-35.4 4.6-52.9 2.8-52.9 .2-47.9-3-45.9-6.6z" fill="#f3dcc0"/><g transform="translate(36 356) rotate(0) scale(1)"><path d="M42.8 -44l-2.4 12.5-5.8 12.1-9.8 9.8-11.4 7-13.7 1.1-12.7-1.4-12.5-6.9-9.5-8.5-5.2-11.9-3-13 2.9-14.8 6.1-11 9.5-9.9 11.5-5.8 12.4-2.9 13.5 3.2 12 5.7 9.7 9.7 7.3 12.1z" fill="none" stroke="#2b221e" stroke-width="3.2"/><path d="M192.4 -43.3l-1.5 12-6.9 13-9.1 8.5-11.6 6.4-12.6 3.1-14.7-3.3-10.8-5.1-10.6-10.3-6-11.8-1.9-13.1 3.1-14 5.4-11.3 9.4-9.6 11.5-5.6 13.9-2.8 13.2 2.2 12.2 5.7 8.7 10.5 6.2 11.9z" fill="none" stroke="#2b221e" stroke-width="3.2"/><path d="M.1 -43.3l17.6-23.7 19.1-21.9 17.8-23.6 31.4 2.4 32.2 1.6 10 22.4 10.9 21 11.4 20.9M53.6 -111.9l7.1 21.1 6.4 23.5 6.6 21.7-24.7-.2-23.9 1.7-25.5 .1M74.4 -45.4l14.9-21.1 13.7-20.7 15.2-20.1M45.5 -123.8l17.1 2M117.5 -107.3l-6.1-26 21.4-6.4" fill="none" stroke="#2b221e" stroke-width="3.2"/></g><ellipse cx="404" cy="378" rx="70" ry="8" fill="#2b1d12" opacity=".3"/><path d="M399.8 51.8l.4 27.2-.4 26.9 .7 27.1-.7 26.6-.2 27.9 .2 27 0 26.2 .7 27.6-.6 27.1 .6 26.3-.3 26.9-.6 27.8" fill="none" stroke="#2b221e" stroke-width="15"/><path d="M399.9 54.2l.2 26.8-.4 26.3 .2 27-.3 26.8 .5 25.9-.3 26.6 .2 27.2 .3 26.7-.6 26.8 .1 26.2 .1 26.9 .5 26.9" fill="none" stroke="#8a6244" stroke-width="8"/><path d="M391.9 84.7l28.2-.2 28.2-.4 27.8-.1 27.2 .3 28.8-1.1 28.4 .9 23.9 23.4-24.9 24.6-27.9-.2-28.3-.2-27.3 0-28.3 .2-27.2 .2-28 0-1.3-24.6z" fill="#c14a33" stroke="#2b221e" stroke-width="3"/><path d="M408.2 102.5l25.6-.2 25-.7 26.4 1 25.6-.3 25.2-.4M407.9 116.1l25.8 0 27-.6 26.8 .2" fill="none" stroke="#f1e6cd" stroke-width="3.4"/><path d="M408 150l-25.2-.6-24.7-.1-24.4 1.1-24.4-.6-23.7 .5-24.8-.7-24.9 .5-24.1 23.2 24.4 24.6 23.7-.6 25 .5 24.4 .4 24.9 0 25.4 .4 23.4-.7 25.5-.4 0-23.2z" fill="#f1e6cd" stroke="#2b221e" stroke-width="3"/><path d="M245.4 168.4l29.5-1.1 29.8 1.3 29 .1 28.8-1.2M245.4 181.6l24.4-.3 24.8 .1 23.3 .7" fill="none" stroke="#58483b" stroke-width="3.4"/><path d="M391.2 215.4l28.3 .1 27.2 1.3 27.9-.6 27.8-.2 27.7 .6 24.3 23.5-25 24-27.2-.2-27.8-.6-27.2 .7-27.2 .4-27.6-.9-.7-23.3z" fill="#5f7d6e" stroke="#2b221e" stroke-width="3"/><path d="M408.3 233.3l23.6 1.3 23.6-1.1 23.7 .5 24.3-.2M407.9 248.4l30-.2 29.6-.6" fill="none" stroke="#f1e6cd" stroke-width="3.4"/><path d="M410.4 49.8l-1.6 5.4-3.7 3.5-5.1 1.7-5.1-1.9-3.8-3.6-1.5-4.9 2.1-5.1 3.4-3.5 5-1.1 5.3 1 3.5 3.9z" fill="#e0b660" stroke="#2b221e" stroke-width="2.6"/><path d="M599.8 150.3l-19.8-.3-20.1-.1" fill="none" stroke="#2b221e" stroke-width="5"/><g class="sway" style="transform-origin:562px 150px"><path d="M562.3 149.9l-.1 32.4" fill="none" stroke="#2b221e" stroke-width="2.4"/><path d="M546.3 181.7l15.5 .3 15.8 .4 4.2 16.8 3.8 16.9-15.6-.4-15.9 .2-16.6 .1 4.3-16.9z" fill="#e3c46f" stroke="#2b221e" stroke-width="2.8"/><path d="M571.8 220l-1.4 3.8-5.3 1.9-6.4 0-5-2-1.5-3.5 1.5-3.7 5.2-2.4 6.4 0 5.1 2.4z" fill="#f6ecd2" stroke="#2b221e" stroke-width="2"/></g><path d="M292 350l-4.2-4.2-8.1-6.3-6.9-5.9-6.1-5.6-4.8-4.8-4.9-4-3.2-3.9-2.3-2.9" fill="none" stroke="#5f8a5a" stroke-width="4.840000000000001"/><path d="M291.8 350l-1.9-6.8-3.1-7.9-3.2-8.4-3.2-8.5-1.2-7.2-.2-5.5-.5-5.7-.5-4.6" fill="none" stroke="#5f8a5a" stroke-width="4.840000000000001"/><path d="M292 349l.8-5.9 1.2-8.4 1.1-9.9 2-7.4 2.2-7.5 3.1-7.1 3-5.7 1.8-4.7" fill="none" stroke="#5f8a5a" stroke-width="4.840000000000001"/><path d="M292.2 350l3.6-5.5 4.9-7.2 4.8-7.3 6-7.6 6-5.5 6.5-5.6 6.3-5.1 5.1-2.4" fill="none" stroke="#5f8a5a" stroke-width="4.840000000000001"/><path d="M273.1 347l18.7 .4 18.6-.2-1.9 15.3-3.8 15.6-25.7 .4-2.4-15.7z" fill="#b9694a" stroke="#2b221e" stroke-width="2.4"/><path d="M498.9 329.2l-.3-7.2 3.5-7.6 3.6-5.2 3.2 4.4 3.6 7.9 .6 5.1-3.4 3.6-7.1 0z" fill="#5f8a5a" stroke="#2b221e" stroke-width="2"/><path d="M512.3 317l1.8-7.6 3-8.1 2.4-4.3 4.4 2.9 2.8 9 1 5-3.5 3.9-7 .2z" fill="#5f8a5a" stroke="#2b221e" stroke-width="2"/><path d="M526.7 327.6l.2-6.5 3.4-9.3 3.1-3.7 3 3.4 3.8 8.1 .8 6.1-4.3 2.4-5.6 .3z" fill="#5f8a5a" stroke="#2b221e" stroke-width="2"/><path d="M507.5 338.2l1.2-6.9 2.8-9 2.7-4 3.2 3.7 4.8 7.8 .2 5.9-3.9 3.4-6.9 .3z" fill="#5f8a5a" stroke="#2b221e" stroke-width="2"/><path d="M519.3 340.5l1.2-7 3.9-8.7 2.6-5.1 3.1 4.3 4.7 8.1 1 6-5.4 2-6.4 1.1z" fill="#5f8a5a" stroke="#2b221e" stroke-width="2"/><path d="M505.2 350.2l14.9 .9 15.5-.8-5.1 25.9-21.2-.2z" fill="#b9694a" stroke="#2b221e" stroke-width="2.4"/><path d="M59.8 412l17.9 .7 17.3-.1 17.2-.6 18.2 .2M299.8 423l14.8 .1 14.7-1.1 15.7 1.5 15.4-1M640.8 402l14.5 .7 17.5-.9 14.4 1.2 17.6-.4 14.7 1.1" fill="none" stroke="#8d826f" stroke-width="2"/></g></svg></div><!-- /SKS:fig -->
-    <div class="svc-badge">MR.ALLEYS · 寫歌課</div>
-    <h1>寫歌課：選一種上法</h1>
-    <p class="crs-tagline"><span data-block-unless="courseOnline.enabled">兩種上法，適合不同的人。</span><span data-block="courseOnline.enabled" hidden>三種上法，適合不同的人。</span></p>
-  </header>
-
-  <p class="crs-lede">沒寫過歌、不會樂器、看不懂譜，都可以開始。<span data-block-unless="courseOnline.enabled">兩種</span><span data-block="courseOnline.enabled" hidden>三種</span>上法的上課方式、能得到的回饋都不一樣，先看哪一種適合你。實體小班在新店的工作室上課（捷運七張站）；一對一的時間地點請透過諮詢詢問。</p>
-
-  <div class="hub-cards">
-    <div class="crs-plan main">
-      <h3>初學者實體小班</h3>
-      <p class="fit">適合沒寫過歌、想有人當面帶、也想跟幾個同學一起寫的人。很容易上手，課程中有錄音環節，幫你把這首歌完成成 Demo，帶回去。</p>
-      <p class="facts">4 堂，每堂 3 小時｜新店的工作室（捷運七張站）｜滿 4 人開班、最多 6 人｜先填表單，人數到齊再通知你開課時間</p>
-      <div class="crs-price"><span class="now">NT$6,000</span><span class="note" style="display:inline;margin-left:6px;">／每人（4 堂）</span></div>
-      <a class="crs-btn" href="/course-group/">看實體小班 →</a>
-    </div>
-
-    <!-- 線上影片課卡片：由 pageBlocks["courseOnline.enabled"] 總開關控制（2026-11-24 先收起來） -->
-    <div class="crs-plan" data-block="courseOnline.enabled" hidden>
-      <span class="tag soft">預購中</span>
-      <h3>線上影片課（預購）</h3>
-      <p class="fit">適合時間零碎、想在家照自己的速度看影片的人。</p>
-      <p class="facts">4 個單元，約 160 分鐘影片｜有作業可以交、我們聽你的 Demo 給回饋（等於一次 NT$1,000 的諮詢）｜上線後每個單元的第一集免費看，其他集數購買後解鎖</p>
-      <div class="crs-price"><span class="now">NT$2,480</span><span class="note">預購中</span></div>
-      <a class="crs-btn alt" href="/course-online/">看線上影片課 →</a>
-      <a class="crs-btn alt" href="/course-online/learn/" style="margin-top:8px;">看課程目錄（4 個單元、34 集）→</a>
-    </div>
-
-    <div class="crs-plan">
-      <span class="tag soft">一對一</span>
-      <h3>一對一｜量身打造的寫歌課</h3>
-      <p class="fit">專屬你的時間，完整的課程體驗：每一堂討論的都是你自己的歌。</p>
-      <p class="facts">兩期、每期 4 堂，每堂 90 分鐘｜線上或面對面</p>
-      <div class="crs-price"><span class="now">NT$5,800</span><span class="note" style="display:inline;margin-left:6px;">／第一期（4 堂）</span></div>
-      <a class="crs-btn alt" href="/course/">看一對一課程 →</a>
-    </div>
-  </div>
-
-  <section class="crs-sec" data-block="courseOnline.enabled" hidden>
-    <h2>實體課跟線上課差在哪</h2>
-    <p>學的東西接近，差在上課的方式：</p>
-    <ul class="crs-list">
-      <li>實體小班：看得到其他學員的作品，聽老師的觀點和調整方式——別人遇到的問題，你自己寫的時候也可能會遇到。還有錄音環節，把你的歌錄成 Demo。</li>
-      <li>線上影片課：在家照自己的時間看，有作業可以交，我們聽你的 Demo 給回饋。</li>
-    </ul>
-  </section>
-
-  <div class="svc-cta">
-    <div>不確定哪一種適合你？</div>
-    <a href="https://line.me/R/oaMessage/%40285qszgm/?%E5%AF%AB%E6%AD%8C%E8%AA%B2" target="_blank" rel="noopener">💬 加 LINE 問我們</a>
-  </div>
-
-  <footer class="svc-foot">
-    巷弄故事館 · MR. ALLEYS ｜ <a href="/">回首頁</a> ｜ <a href="mailto:hao@mralleys.com">hao@mralleys.com</a>
-  </footer>
-</div>
-
-<!-- LINE 聊聊浮動鈕：跟 /course/ 同一個設計 -->
-<style>
-.chat-fab{position:fixed;right:14px;bottom:16px;z-index:9;font-family:"Cubic 11","Press Start 2P","Noto Sans TC",monospace;font-size:.86rem;letter-spacing:.06em;color:#2a1f12;background:#ede2c4;border:2px solid #b8801f;box-shadow:3px 3px 0 #6e4d10;padding:9px 14px;text-decoration:none;transition:transform .25s,opacity .25s}
-.chat-fab:hover{background:#d4a13a}
-.chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
-</style>
-<a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
-<script src="../js/page-blocks.js?v=20261124a" defer></script>
-<script>(function(){var f=document.getElementById('chatFab');if(!f)return;var y=window.scrollY||0;window.addEventListener('scroll',function(){var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});})();</script>
-<!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
-<script data-goatcounter="https://haohao.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-<!-- SKS:js --><script src="/js/skin-service.js?v=20270102a" defer></script><!-- /SKS:js -->
+<body>
+<p>這一頁搬家了：<a href="/course/">一對一寫歌課</a></p>
 </body>
 </html>

@@ -978,7 +978,7 @@ function renderEditor() {
       });
       inner += '</div></details>';
     }
-    [['courseHub', '寫歌課總覽', '/course-hub/'], ['course', '一對一寫歌課', '/course/']].forEach(([key, name, url]) => {
+    [['course', '一對一寫歌課', '/course/']].forEach(([key, name, url]) => {
       if (!sd[key]) return;
       inner += '<details class="panel" style="margin-bottom:10px"><summary>' + name + '　<span style="opacity:.6">' + url + '</span></summary><div class="panel-body">'
         + '<div class="field"><label>瀏覽器分頁／Google 搜尋結果的藍色標題</label>'

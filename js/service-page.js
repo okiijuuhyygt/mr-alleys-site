@@ -95,12 +95,11 @@
     // 2026-11-24：線上影片課整個先收起來，由 content.json 的 pageBlocks["courseOnline.enabled"] 控制（總開關，預設關）。
     // 回台中打開總開關後，這裡自動換回三種上法；tools/prerender.py 的 render_service 同一邏輯，要一起改。
     const onlineOn = !!(pageBlocks['courseOnline.enabled'] && String(pageBlocks['courseOnline.enabled'].enabled) === 'true');
-    course.appendChild(el('p', 'svc-course-text', onlineOn
-      ? '沒寫過歌也可以：初學者實體小班、線上影片課、一對一，三種上法。'
-      : '沒寫過歌也可以：初學者實體小班、一對一，兩種上法。'));
+    // 2027-01-02 整站收斂：教學只剩一對一寫歌課，這裡固定一行連到 /course/（小班、線上課、總覽都收了；onlineOn 先留著沒用到）。
+    course.appendChild(el('p', 'svc-course-text', '還沒有歌？想自己學寫，有一對一寫歌課。'));
     const courseRow = el('div', 'svc-others-row');
-    const courseLink = el('a', 'svc-other', onlineOn ? '看寫歌課的三種上法 →' : '看寫歌課的兩種上法 →');
-    courseLink.href = '/course-hub/';
+    const courseLink = el('a', 'svc-other', '一對一寫歌課 →');
+    courseLink.href = '/course/';
     courseRow.appendChild(courseLink);
     course.appendChild(courseRow);
     (document.getElementById('svcOthers') || body).appendChild(course);
@@ -110,7 +109,7 @@
     nav.appendChild(el('div', 'svc-others-label', '其他服務'));
     const row = el('div', 'svc-others-row');
     (allPages || []).forEach((p) => {
-      if (p.id === page.id) return;
+      if (p.id === page.id || p.retired) return; // retired：收掉的頁（人聲修整、一日工作坊）不列
       const a = el('a', 'svc-other', p.title);
       a.href = '../' + p.slug + '/';
       row.appendChild(a);
