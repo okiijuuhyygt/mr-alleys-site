@@ -34,12 +34,10 @@
 
 <!-- 2027-01-02 手繪皮膚（耗耗：整個官網換成〈33ㄉ酒〉那種手繪）。舊樣式 css/styles.css 一行沒動、照樣載；
      皮膚檔 css/skin-sketch.css 載在它後面，先把舊外觀歸零再畫新的。class="sk" 是皮膚才有的圖，沒載皮膚時不出現。
-     這頁用到的字抽成小檔（assets/sketch/fonts/）。後台改字多出來的新字，js/skin-sketch.js 發現小檔裡沒有，才去載 Google 字型補（平常不載，那份光清單就 100KB）。 -->
-<link rel="preload" as="font" type="font/woff2" href="assets/sketch/fonts/marker.woff2?v=20270102p" crossorigin>
-
+     字是黑體（2027-01-03）：iPhone、Mac 用系統的蘋方，不用下載；其他手機、電腦才抓小字型檔（assets/sketch/fonts/noto-*）。後台改字多出來的新字，js/skin-sketch.js 發現小檔裡沒有，才去載 Google 字型補（平常不載，那份光清單就 100KB）。 -->
 <link rel="stylesheet" href="css/styles.css?v=20261126h">
 <style>.sk{display:none}</style>
-<link rel="stylesheet" href="css/skin-sketch.css?v=20270102p">
+<link rel="stylesheet" href="css/skin-sketch.css?v=20270103b">
 <link rel="preload" as="image" href="/assets/title-hand-20270102b.svg">
 <link rel="stylesheet" href="css/skin-hand.css?v=20270102b">
 <script type="application/ld+json">
@@ -103,6 +101,7 @@
   ]
 }
 </script>
+<script src="/js/tidy-lines.js?v=20270103a" defer></script>
 </head>
 <body data-scene="loading">
 
@@ -176,9 +175,9 @@
   </div>
 
   <div class="services" id="servicesGrid">
-    <button type="button" class="service-card reveal" data-service-id="consult" aria-label="諮詢｜服務入口"><div class="service-card__head"><span class="service-card__code">CH-01</span><span class="service-card__status ">可預約</span></div><h3 class="service-card__title"><span class="nb">諮詢</span>｜<span class="nb">服務入口</span></h3><p class="service-card__sub">從想法、demo、宅錄，拆解音樂難題</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">▶ 預約諮詢</span></div></button>
-    <button type="button" class="service-card reveal" data-service-id="vocal-production" aria-label="人聲製作｜Vocal Production"><div class="service-card__head"><span class="service-card__code">CH-02</span><span class="service-card__status ">可預約</span></div><h3 class="service-card__title"><span class="nb">人聲製作</span>｜Vocal Production</h3><p class="service-card__sub">配唱錄音、表演塑形、深度 Editing 一條龍</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">→ 透過諮詢預約</span></div></button>
-    <button type="button" class="service-card reveal" data-service-id="full-prod" aria-label="完整製作｜詞曲・編曲・錄音・混音・母帶"><div class="service-card__head"><span class="service-card__code">CH-03</span><span class="service-card__status service-card__status--quote">諮詢報價</span></div><h3 class="service-card__title"><span class="nb">完整製作</span>｜<span class="nb">詞曲</span>・<span class="nb">編曲</span>・<span class="nb">錄音</span>・<span class="nb">混音</span>・<span class="nb">母帶</span></h3><p class="service-card__sub">全製作流程，從 0 到母帶到上架發行</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">→ 索取報價</span></div></button>
+    <button type="button" class="service-card reveal" data-service-id="consult" aria-label="諮詢｜服務入口"><div class="service-card__head"><span class="service-card__code">CH-01</span><span class="service-card__status ">可預約</span></div><h3 class="service-card__title"><span class="nb">諮詢｜</span><span class="nb">服務入口</span></h3><p class="service-card__sub">從想法、demo、宅錄，拆解音樂難題</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">▶ 預約諮詢</span></div></button>
+    <button type="button" class="service-card reveal" data-service-id="vocal-production" aria-label="人聲製作｜Vocal Production"><div class="service-card__head"><span class="service-card__code">CH-02</span><span class="service-card__status ">可預約</span></div><h3 class="service-card__title"><span class="nb">人聲製作｜</span>Vocal Production</h3><p class="service-card__sub">配唱錄音、表演塑形、深度 Editing 一條龍</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">→ 透過諮詢預約</span></div></button>
+    <button type="button" class="service-card reveal" data-service-id="full-prod" aria-label="完整製作｜詞曲・編曲・錄音・混音・母帶"><div class="service-card__head"><span class="service-card__code">CH-03</span><span class="service-card__status service-card__status--quote">諮詢報價</span></div><h3 class="service-card__title"><span class="nb">完整製作｜</span><span class="nb">詞曲・</span><span class="nb">編曲・</span><span class="nb">錄音・</span><span class="nb">混音・</span><span class="nb">母帶</span></h3><p class="service-card__sub">全製作流程，從 0 到母帶到上架發行</p><div class="service-card__foot"><span class="service-card__price"></span><span class="service-card__cta">→ 索取報價</span></div></button>
   </div>
   <p class="services-more" id="homeCourseLine" data-block="home.courseLine">還沒有歌？想自己學寫 → <a href="/course/">一對一寫歌課</a></p>
 </section>
@@ -330,7 +329,7 @@
   </div>
 </div>
 
-<script src="js/main.js?v=20270102i"></script>
+<script src="js/main.js?v=20270103a"></script>
 <script>
 // Real visitor counter via abacus.jasoncameron.dev (free, no key).
 // Hits once per browser, then only fetches total. Shows YOU=XXXX = your visit number.
@@ -406,12 +405,10 @@
 <style>
 .chat-fab{position:fixed;right:14px;bottom:16px;z-index:9;font-family:"Cubic 11","Press Start 2P","Noto Sans TC",monospace;font-size:.86rem;letter-spacing:.06em;color:#2a1f12;background:#ede2c4;border:0;margin:4px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.16),inset 3px 3px 0 rgba(255,255,255,.45),4px 0 0 #b8801f,-4px 0 0 #b8801f,0 4px 0 #b8801f,0 -4px 0 #b8801f,8px 4px 0 #6e4d10,4px 8px 0 #6e4d10;padding:9px 14px;text-decoration:none;transition:transform .25s,opacity .25s}
 .chat-fab:hover{background:#d4a13a}
-.chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
 </style>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
-<script>(function(){var f=document.getElementById('chatFab');if(!f)return;var y=window.scrollY||0;window.addEventListener('scroll',function(){var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});})();</script>
 <script src="/js/page-blocks.js?v=20261109" defer></script>
-<script src="/js/skin-sketch.js?v=20270102p" defer></script>
+<script src="/js/skin-sketch.js?v=20270103a" defer></script>
 </body>
 </html>

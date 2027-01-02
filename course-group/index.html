@@ -24,15 +24,14 @@
 <!-- 2027-01-02 手繪皮膚：舊樣式（service-page.css、course.css／course-online.css）一行沒動、照樣載；皮膚檔載在它們後面。
      退回舊樣子：拿掉下面兩行皮膚 <link>（開頭的手繪圖 .sks-fig 會自己藏起來）。這一段由 組課程頁.py 產生。 -->
 <style>.sks-fig{display:none}
-@font-face{font-family:"Sk Marker";src:url(/assets/sketch/svc/course-group-marker.woff2?v=20270102c) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-group-noto-400.woff2?v=20270102c) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-group-noto-700.woff2?v=20270102c) format("woff2");font-weight:700;font-display:swap}</style>
-<link rel="preload" as="font" type="font/woff2" href="/assets/sketch/svc/course-group-marker.woff2?v=20270102c" crossorigin>
-<link rel="stylesheet" href="/css/skin-service.css?v=20270102a">
-<link rel="stylesheet" href="/css/skin-course.css?v=20270102c">
+@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-group-noto-400.woff2?v=20270103a) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20-2FF,U+2000-206F,U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Sk Noto";src:url(/assets/sketch/svc/course-group-noto-700.woff2?v=20270103a) format("woff2");font-weight:700;font-display:swap;unicode-range:U+20-2FF,U+2000-206F,U+3000-9FFF,U+FF00-FFEF}</style>
+<link rel="stylesheet" href="/css/skin-service.css?v=20270103a">
+<link rel="stylesheet" href="/css/skin-course.css?v=20270103a">
 <meta name="theme-color" content="#efe3c9">
-<script>window.SKS_HAVE="、。「」・一七三上下不中也事交人什他付以任伴何作你來信個們候像先入內全兩公共其再冰出初別到則前功務化去取句可同名告呢和品員哪哼問單嗎器四回在地址堂報填多失好始子學它安完定室家容寄實寫對小就山工差己已巷師帶常幫幾店延弄式張影往很律後得從想懂成我或手才找把押捷排接支故敗整數料新方旋日易是時暫最會有服期東案業樂機款歌段每比決沒法消滿照片班理環用畫的直看知碰確碼私程稍種空站第筆節紙細絡給經網線總老者聊聯聽能自與處表補裡西要見規視覺覽觀訊詞試詳認誤課調請論證譜讀費資走起跟路較近退送這通連週進遇運過選還都重量錄錯門開間需面音韻頁題額館饋首驗體麼點齊！（）＋，／：；？｜"</script>
+<script>window.SKS_HAVE="、。「」・一七三上下不中也事交人什他付以任伴何作你來信個們候像先入內全兩公共其再冰出初別到則前功務化去取句另可同名告呢和品員哪哼問單嗎器四回在地址堂報填外多失好始子學它安完定室家容寄實寫對小就山工差己已巷師帶常幫幾店延弄式張影往很律後得從想懂成我或手才找把押捷排接支放故敗整數料新方旋日易是時暫最會有服期東案業樂機款歌段每比決沒法消滿照片班理環用畫的目直看知碰確碼私程稍種空站第筆節紙細絡給經網線總老者聊聯聽能自與處表補裡西要見規視覺覽觀訊詞試詳認誤課調請論證譜讀費資走起跟路較近退送這通連週進遇運過選還都重量錄錯門開間需面音韻頁題額館饋首驗體麼點齊",window.SKS_HAVE_B="、。「」・一七三上下不中也事交人什他付以任伴何作你來信個們候像先入內全兩公共其再冰出初別到則前功務化去取句另可同名告呢和品員哪哼問單嗎器四回在地址堂報填外多失好始子學它安完定室家容寄實寫對小就山工差己已巷師帶常幫幾店延弄式張影往很律後得從想懂成我或手才找把押捷排接支放故敗整數料新方旋日易是時暫最會有服期東案業樂機款歌段每比決沒法消滿照片班理環用畫的目直看知碰確碼私程稍種空站第筆節紙細絡給經網線總老者聊聯聽能自與處表補裡西要見規視覺覽觀訊詞試詳認誤課調請論證譜讀費資走起跟路較近退送這通連週進遇運過選還都重量錄錯門開間需面音韻頁題額館饋首驗體麼點齊"</script>
 <!-- /SKS:head -->
+<script src="/js/tidy-lines.js?v=20270103a" defer></script>
 </head>
 <body data-page="course-group">
 <div class="svc-wrap">
@@ -132,15 +131,13 @@
 <style>
 .chat-fab{position:fixed;right:14px;bottom:16px;z-index:9;font-family:"Cubic 11","Press Start 2P","Noto Sans TC",monospace;font-size:.86rem;letter-spacing:.06em;color:#2a1f12;background:#ede2c4;border:2px solid #b8801f;box-shadow:3px 3px 0 #6e4d10;padding:9px 14px;text-decoration:none;transition:transform .25s,opacity .25s}
 .chat-fab:hover{background:#d4a13a}
-.chat-fab.hide{transform:translateY(80px);opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.chat-fab{transition:none}}
 </style>
 <a class="chat-fab" id="chatFab" href="https://line.me/R/ti/p/@285qszgm" target="_blank" rel="noopener" aria-label="用 LINE 找製作人聊聊">LINE 聊聊</a>
 <script src="../js/page-blocks.js?v=20261124a" defer></script>
-<script>(function(){var f=document.getElementById('chatFab');if(!f)return;var y=window.scrollY||0;window.addEventListener('scroll',function(){var n=window.scrollY||0;if(n>y+8&&n>120)f.classList.add('hide');else if(n<y-8)f.classList.remove('hide');y=n;},{passive:true});})();</script>
 <!-- GoatCounter 訪客追蹤 → 後台 https://haohao.goatcounter.com(與 /drunk 發行頁同帳號,path 區分) -->
 <script data-goatcounter="https://haohao.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<!-- SKS:js --><script src="/js/skin-service.js?v=20270102a" defer></script><!-- /SKS:js -->
+<!-- SKS:js --><script src="/js/skin-service.js?v=20270103a" defer></script><!-- /SKS:js -->
 </body>
 </html>

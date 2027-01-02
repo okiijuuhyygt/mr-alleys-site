@@ -230,7 +230,7 @@ def render_home(c):
             f'<button type="button" class="service-card reveal" data-service-id="{attr(svc.get("id"))}" aria-label="{attr(svc.get("title"))}">'
             f'<div class="service-card__head"><span class="service-card__code">{esc(svc.get("code") or "")}</span>'
             f'<span class="service-card__status {attr(cls)}">{esc(label)}</span></div>'
-            '<h3 class="service-card__title">' + ''.join((f'<span class="nb">{esc(t)}</span>' if 1 < len(t) <= 6 else esc(t)) for t in re.split('([｜・])', str(svc.get('title') or ''))) + '</h3>'
+            '<h3 class="service-card__title">' + ''.join((f'<span class="nb">{esc(t)}</span>' if 1 < len(t) <= 7 else esc(t)) for t in re.findall('[^｜・]+[｜・]?|[｜・]', str(svc.get('title') or ''))) + '</h3>'
             f'<p class="service-card__sub">{esc(svc.get("subtitle") or "")}</p>'
             f'<div class="service-card__foot"><span class="service-card__price"></span>'
             f'<span class="service-card__cta">{esc(svc.get("ctaLabel") or "→ 詳情")}</span></div></button>')
