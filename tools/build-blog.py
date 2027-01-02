@@ -262,8 +262,8 @@ def head(title, desc, url, extra='', image=None):
 <meta property="og:image" content="{image or (BASE + "/assets/og-hand-20270102.jpg?v=20270102a")}">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon-tape.png?v=20270102b">
-<link rel="apple-touch-icon" href="/apple-touch-icon-tape.png?v=20270102b">
+<link rel="icon" href="/favicon-classic.png?v=20270102c">
+<link rel="apple-touch-icon" href="/apple-touch-icon-classic.png?v=20270102c">
 <link rel="alternate" type="application/rss+xml" title="巷弄故事館 音樂製作專欄" href="{BASE}/blog/feed.xml">
 <link rel="stylesheet" href="/css/blog.css?v=20261202k">
 {extra}{SKIN}</head>'''
