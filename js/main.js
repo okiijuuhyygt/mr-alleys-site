@@ -124,7 +124,7 @@ function renderServices() {
         <span class="service-card__code">${svc.code || ''}</span>
         <span class="service-card__status ${status.className}">${status.label}</span>
       </div>
-      <h3 class="service-card__title">${String(svc.title || '').split(/([｜・])/).map((t) => (t.length > 1 && t.length <= 6 ? `<span class="nb">${t}</span>` : t)).join('')}</h3><!-- 2027-01-02：用｜・分開的短詞（「編曲」這種，6 個字以內）不拆成兩行；prerender.py 同 -->
+      <h3 class="service-card__title">${(String(svc.title || '').match(/[^｜・]+[｜・]?|[｜・]/g) || []).map((t) => (t.length > 1 && t.length <= 7 ? `<span class="nb">${t}</span>` : t)).join('')}</h3><!-- 2027-01-02：用｜・分開的短詞（「編曲」這種，6 個字以內）不拆成兩行，｜・跟著前面的詞、不放在行首（2027-01-03）；prerender.py 同 -->
       <p class="service-card__sub">${svc.subtitle || ''}</p>
       <div class="service-card__foot">
         <span class="service-card__price"></span><!-- 2026-11-24 耗耗：首頁卡片不顯示價錢（原 ${svc.priceLabel}），詳情彈窗照舊 -->

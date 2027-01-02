@@ -1,7 +1,7 @@
 /* =========================================================
    巷弄故事館 付款、登入、學員頁 輕換皮（2027-01-02）
    原稿：workspace/drafts/20270102-官網換皮/工具-服務頁/skin-lite.src.css（組其他頁.py 複製過來）
-   只換底色、字色、按鈕色、紙紋；結構、字型、表單欄位、程式都沒動。舊 css 照樣載，這支載在最後。
+   只換底色、字色、按鈕色、紙紋，2027-01-03 起字也從像素字換成黑體；結構、表單欄位、程式都沒動。舊 css 照樣載，這支載在最後。
    吃到的頁（<html class="skl">）：course/pay、course-online/learn/{index,login,unit}、course-online/thanks
    退回：拿掉那頁 <!-- SKL:head --> 裡的 <link>。
    ========================================================= */
@@ -16,3 +16,16 @@
 .skl .svc-badge{color:#f0e4c8}
 .skl .crs-msg.err{border-color:#a33a26;color:#7d2c1c}
 .skl :is(a,button,input):focus-visible{outline:3px solid #c14a33;outline-offset:3px}
+
+/* 字（2027-01-03 耗耗定）：跟專欄同一套黑體。iPhone、Mac 用系統的蘋方，不用下載；Android、Windows 才抓小字型檔 */
+@font-face{font-family:"Sk Noto";src:url(../assets/sketch/svc/lite-noto-400.woff2?v=20270103a) format("woff2");font-weight:400;font-display:swap;unicode-range:U+20-2FF,U+2000-206F,U+3000-9FFF,U+FF00-FFEF}
+@font-face{font-family:"Sk Noto";src:url(../assets/sketch/svc/lite-noto-700.woff2?v=20270103a) format("woff2");font-weight:700;font-display:swap;unicode-range:U+20-2FF,U+2000-206F,U+3000-9FFF,U+FF00-FFEF}
+.skl{--title:#3a312c;--text:"Noto Sans TC","PingFang TC","Sk Noto","Heiti TC","Microsoft JhengHei",sans-serif}
+.skl body{font-family:var(--text);-webkit-font-smoothing:antialiased}
+.skl :is(h1,h2,h3){font-weight:800;letter-spacing:.015em;color:var(--title);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.skl .svc-head h1{font-size:clamp(23px,3vw,28px);line-height:1.45}
+.skl .crs-sec h2{font-size:19px;line-height:1.5;letter-spacing:.015em;color:var(--title)}
+.skl .svc-badge{font-weight:700;letter-spacing:.06em}
+.skl .pay-opt .name{font-size:17px}
+.skl .crs-btn{font-weight:700;word-break:keep-all}
+.skl :is(.pay-opt .price,.crs-price .now){font-weight:800;color:var(--brass-deep);white-space:nowrap}

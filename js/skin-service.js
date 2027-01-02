@@ -11,21 +11,24 @@
     }, { rootMargin: '40px 0px' });
     document.querySelectorAll('.sk-anim').forEach(function (el) { seen.observe(el); });
   }
-  var have = window.SKS_HAVE || '', asked = false;
+  // iPhone、iPad、Mac 有內建的蘋方（含真的粗體），字型檔一個都不用載
+  var APPLE = /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent);
+  var have = window.SKS_HAVE || '', haveB = window.SKS_HAVE_B || have, asked = false;
   function missing() {
     var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var e = n.parentElement, t = n.nodeValue;
       if (!e || !t.trim() || e.closest('script,style,svg,[hidden]')) continue;
-      for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); if (c > 0x2E7F && c < 0xD800 && have.indexOf(t[i]) < 0) return true; }
+      var h = parseInt(getComputedStyle(e).fontWeight, 10) >= 600 ? haveB : have;
+      for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i); if (c > 0x2E7F && c < 0xD800 && h.indexOf(t[i]) < 0) return true; }
     }
     return false;
   }
   function patch() {
-    if (asked || !have || !missing()) return;
+    if (APPLE || asked || !have || !missing()) return;
     asked = true;
     var l = document.createElement('link'); l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=LXGW+Marker+Gothic&family=Noto+Sans+TC:wght@400;700&display=swap';
+    l.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap';
     document.head.appendChild(l);
   }
   function later(f, ms) { if (document.readyState === 'complete') setTimeout(f, ms); else window.addEventListener('load', function () { setTimeout(f, ms); }); }
